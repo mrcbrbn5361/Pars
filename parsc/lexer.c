@@ -127,6 +127,8 @@ const char *token_turu_adi(TokenTuru tur)
     case TOKEN_SOL_PARANTEZ: return "'('";
     case TOKEN_SAG_PARANTEZ: return "')'";
     case TOKEN_VIRGUL: return "','";
+    case TOKEN_SOL_KOSELI: return "'['";
+    case TOKEN_SAG_KOSELI: return "']'";
     case TOKEN_SATIR_SONU: return "satir sonu";
     case TOKEN_GIRINTI: return "girinti";
     case TOKEN_GERI_GIRINTI: return "geri girinti";
@@ -353,6 +355,14 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
         case '%': l.konum++; token_ekle(&l, TOKEN_YUZDE); break;
         case ':': l.konum++; token_ekle(&l, TOKEN_IKI_NOKTA); break;
         case ',': l.konum++; token_ekle(&l, TOKEN_VIRGUL); break;
+        case '[': l.konum++; l.parantez_derinligi++; token_ekle(&l, TOKEN_SOL_KOSELI); break;
+        case ']':
+            l.konum++;
+            if (l.parantez_derinligi > 0) {
+                l.parantez_derinligi--;
+            }
+            token_ekle(&l, TOKEN_SAG_KOSELI);
+            break;
         case '(':
             l.konum++;
             l.parantez_derinligi++;

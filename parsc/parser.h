@@ -17,7 +17,12 @@ typedef enum {
     DUGUM_ATAMA,
     DUGUM_YAZ,
     DUGUM_EGER,
-    DUGUM_IKEN
+    DUGUM_IKEN,
+    DUGUM_FONKSIYON,
+    DUGUM_DONDUR,
+    DUGUM_CAGRII,
+    DUGUM_LISTE,
+    DUGUM_INDEKS
 } DugumTuru;
 
 typedef struct Dugum Dugum;
@@ -33,7 +38,7 @@ struct Dugum {
     Dugum *kosul;             /* eger / iken kosulu */
     Dugum *govde;             /* blok deyim listesi (ilk deyim) */
     Dugum *degilse_govde;     /* degilse blok deyim listesi */
-    Dugum *argumanlar;        /* yaz argumanlari (sonraki ile zincirli) */
+    Dugum *argumanlar;        /* yaz/cagri argumanlari, liste ogeleri ya da fonksiyon parametreleri (sonraki ile zincirli) */
     Dugum *sonraki;           /* listedeki sonraki deyim */
 };
 

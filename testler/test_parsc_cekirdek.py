@@ -231,6 +231,25 @@ def _pars_programini_calistir(parsc_ortami: ParscOrtami, kod: str) -> str:
     return sonuc.stdout.strip()
 
 
+def _parsc_calistir(parsc_ortami: ParscOrtami, kod: str) -> subprocess.CompletedProcess[str]:
+    """PARS kodunu yalnızca C'ye çevirir (derleyip çalıştırmaz) ve sonucu döndürür."""
+    ortam = parsc_ortami.ortam
+    calisma_dizini = parsc_ortami.calisma_dizini
+    pars_dosyasi = calisma_dizini / "hata.pars"
+    c_dosyasi = calisma_dizini / "hata.c"
+    pars_dosyasi.write_text(kod, encoding="utf-8")
+    return komut_calistir(
+        ortam,
+        [
+            ortam_yolu(ortam, parsc_ortami.parsc),
+            ortam_yolu(ortam, pars_dosyasi),
+            "-o",
+            ortam_yolu(ortam, c_dosyasi),
+        ],
+        calisma_dizini,
+    )
+
+
 def test_parsc_aritmetik_ucdan_uca(parsc_ortami: ParscOrtami) -> None:
     """x = 15, y = 27, yaz(x + y) programı 42 yazmalı."""
     cikti = _pars_programini_calistir(parsc_ortami, "x = 15\ny = 27\nyaz(x + y)\n")
@@ -252,3 +271,71 @@ def test_parsc_dongu_ve_kosul(parsc_ortami: ParscOrtami) -> None:
     )
     cikti = _pars_programini_calistir(parsc_ortami, kod)
     assert cikti == "tamam", "beklenen 'tamam', alınan '{}'".format(cikti)
+
+
+def test_parsc_fonksiyon_parametreli_ve_ozyinelemeli(parsc_ortami: ParscOrtami) -> None:
+    """Parametreli ve özyinelemeli fonksiyonlar doğru sonuç üretmeli."""
+    kod = (
+        "fonksiyon topla(a, b):\n"
+        "    döndür a + b\n"
+        "\n"
+        "fonksiyon faktoriyel(n):\n"
+        "    eğer n <= 1:\n"
+        "        döndür 1\n"
+        "    döndür n * faktoriyel(n - 1)\n"
+        "\n"
+        "yaz(topla(10, 20))\n"
+        "yaz(faktoriyel(5))\n"
+    )
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "30\n120", "beklenen '30\\n120', alınan {!r}".format(cikti)
+
+
+def test_parsc_metin_liste_ve_uzunluk(parsc_ortami: ParscOrtami) -> None:
+    """Metin birleştirme, liste indeksleme ve uzunluk doğru çalışmalı."""
+    kod = (
+        'isim = "PARS"\n'
+        'yaz("Merhaba " + isim)\n'
+        "sayilar = [10, 20, 30]\n"
+        "yaz(sayilar[1])\n"
+        "yaz(uzunluk(sayilar))\n"
+    )
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "Merhaba PARS\n20\n3", "beklenmeyen çıktı: {!r}".format(cikti)
+
+
+@pytest.mark.parametrize(
+    ("ad", "kod", "beklenen_satir", "beklenen_parca"),
+    [
+        (
+            "yanlis-parametre-sayisi",
+            "fonksiyon topla(a, b):\n    döndür a + b\n\nyaz(topla(1))\n",
+            4,
+            "2 parametre bekliyor",
+        ),
+        (
+            "tanimsiz-fonksiyon",
+            "x = 1\nyaz(yok(1))\n",
+            2,
+            "tanimsiz fonksiyon",
+        ),
+    ],
+)
+def test_parsc_hata_yolu(
+    parsc_ortami: ParscOrtami,
+    ad: str,
+    kod: str,
+    beklenen_satir: int,
+    beklenen_parca: str,
+) -> None:
+    """Hatalı programda parsc 0 dışı çıkış vermeli ve satır numaralı Türkçe hata yazmalı."""
+    sonuc = _parsc_calistir(parsc_ortami, kod)
+    assert sonuc.returncode != 0, "{}: parsc hata vermedi\n{}".format(ad, hata_mesaji(sonuc))
+    bilesik_cikti = (sonuc.stdout or "") + (sonuc.stderr or "")
+    assert "derleme hatasi" in bilesik_cikti, "{}: hata metni yok: {!r}".format(ad, bilesik_cikti)
+    assert "satir {}".format(beklenen_satir) in bilesik_cikti, (
+        "{}: satır numarası yok: {!r}".format(ad, bilesik_cikti)
+    )
+    assert beklenen_parca in bilesik_cikti, (
+        "{}: beklenen parça {!r} yok: {!r}".format(ad, beklenen_parca, bilesik_cikti)
+    )

@@ -1,10 +1,13 @@
 /*
  * parsc codegen: AST'yi temiz bir C11 programina cevirir.
  *
- * Degerler tek bir yardimci tiple temsil edilir (tam / ondalik / metin).
+ * Degerler tek bir yardimci tiple temsil edilir (tam / ondalik / metin / liste).
  * Boylece yaz(42) "42" basar, yaz(42.0) ise "42.0" basar.
  * Turkce tanimlayicilar ASCII guvenli adlara eslenir; cakisma olursa
  * son ek eklenir (or. v_x, v_x_2).
+ *
+ * Kullanicinin fonksiyonlari main() ustunde uretilir; ozyineleme icin
+ * once ileri bildirimler (prototype) yazilir.
  */
 #include "codegen.h"
 
@@ -12,6 +15,7 @@
 #include <string.h>
 
 #define EN_FAZLA_DEGISKEN 4096
+#define EN_FAZLA_FONKSIYON 1024
 #define HAM_AD_UZUNLUGU 96
 #define ASCII_AD_UZUNLUGU 128
 
@@ -25,18 +29,55 @@ typedef struct {
     size_t adet;
 } DegiskenTablosu;
 
+typedef struct {
+    const char *turkce;
+    char ascii[ASCII_AD_UZUNLUGU];
+    size_t parametre_sayisi;
+    const Dugum *tanim;
+} Fonksiyon;
+
+typedef struct {
+    Fonksiyon ogeler[EN_FAZLA_FONKSIYON];
+    size_t adet;
+} FonksiyonTablosu;
+
+/* Uretim sirasinda tasinan baglam: kapsamlar, cikti akimi ve hata. */
+typedef struct {
+    DegiskenTablosu *genel;      /* en ust duzey degiskenler */
+    DegiskenTablosu *yerel;      /* fonksiyon ici degiskenler (main'de NULL) */
+    FonksiyonTablosu *fonksiyonlar;
+    int fonksiyon_icinde;
+    FILE *cikti;
+    Hata *hata;
+} Uretim;
 static const char *const ON_BOLUM =
     "#include <stdio.h>\n"
     "#include <stdlib.h>\n"
     "#include <string.h>\n"
     "\n"
     "/* parsc tarafindan uretilen yardimci deger turu. */\n"
+    "typedef struct Liste Liste;\n"
+    "\n"
     "typedef struct {\n"
-    "    int tur; /* 0: tam, 1: ondalik, 2: metin */\n"
+    "    int tur; /* 0: tam, 1: ondalik, 2: metin, 3: liste */\n"
     "    long long tam_deger;\n"
     "    double ondalik_deger;\n"
     "    const char *metin_deger;\n"
+    "    Liste *liste_deger;\n"
     "} Deger;\n"
+    "\n"
+    "struct Liste {\n"
+    "    Deger *ogeler;\n"
+    "    size_t adet;\n"
+    "    size_t kapasite;\n"
+    "};\n"
+    "\n"
+    "static Liste **AyrilanListeler = NULL;\n"
+    "static size_t AyrilanListeSayisi = 0;\n"
+    "static size_t AyrilanListeKapasitesi = 0;\n"
+    "static char **AyrilanMetinler = NULL;\n"
+    "static size_t AyrilanMetinSayisi = 0;\n"
+    "static size_t AyrilanMetinKapasitesi = 0;\n"
     "\n"
     "static inline Deger Tam(long long v)\n"
     "{\n"
@@ -45,6 +86,7 @@ static const char *const ON_BOLUM =
     "    d.tam_deger = v;\n"
     "    d.ondalik_deger = (double)v;\n"
     "    d.metin_deger = NULL;\n"
+    "    d.liste_deger = NULL;\n"
     "    return d;\n"
     "}\n"
     "\n"
@@ -55,6 +97,7 @@ static const char *const ON_BOLUM =
     "    d.tam_deger = (long long)v;\n"
     "    d.ondalik_deger = v;\n"
     "    d.metin_deger = NULL;\n"
+    "    d.liste_deger = NULL;\n"
     "    return d;\n"
     "}\n"
     "\n"
@@ -65,6 +108,18 @@ static const char *const ON_BOLUM =
     "    d.tam_deger = 0;\n"
     "    d.ondalik_deger = 0.0;\n"
     "    d.metin_deger = v;\n"
+    "    d.liste_deger = NULL;\n"
+    "    return d;\n"
+    "}\n"
+    "\n"
+    "static inline Deger ListeDeger(Liste *l)\n"
+    "{\n"
+    "    Deger d;\n"
+    "    d.tur = 3;\n"
+    "    d.tam_deger = (long long)l->adet;\n"
+    "    d.ondalik_deger = 0.0;\n"
+    "    d.metin_deger = NULL;\n"
+    "    d.liste_deger = l;\n"
     "    return d;\n"
     "}\n"
     "\n"
@@ -72,6 +127,8 @@ static const char *const ON_BOLUM =
     "{\n"
     "    if (d.tur == 2)\n"
     "        return d.metin_deger != NULL && d.metin_deger[0] != '\\0';\n"
+    "    if (d.tur == 3)\n"
+    "        return d.liste_deger != NULL && d.liste_deger->adet > 0;\n"
     "    if (d.tur == 0)\n"
     "        return d.tam_deger != 0;\n"
     "    return d.ondalik_deger != 0.0;\n"
@@ -81,6 +138,15 @@ static const char *const ON_BOLUM =
     "{\n"
     "    if (d.tur == 2) {\n"
     "        printf(\"%s\", d.metin_deger);\n"
+    "    } else if (d.tur == 3) {\n"
+    "        size_t i;\n"
+    "        printf(\"[\");\n"
+    "        for (i = 0; i < d.liste_deger->adet; i++) {\n"
+    "            if (i > 0)\n"
+    "                printf(\", \");\n"
+    "            Yaz(d.liste_deger->ogeler[i]);\n"
+    "        }\n"
+    "        printf(\"]\");\n"
     "    } else if (d.tur == 0) {\n"
     "        printf(\"%lld\", d.tam_deger);\n"
     "    } else {\n"
@@ -102,7 +168,13 @@ static const char *const ON_BOLUM =
     "        fprintf(stderr, \"parsc hatasi: metin ile aritmetik islem yapilamaz\\n\");\n"
     "        exit(1);\n"
     "    }\n"
+    "    if (d.tur == 3) {\n"
+    "        fprintf(stderr, \"parsc hatasi: liste ile aritmetik islem yapilamaz\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
     "}\n"
+    "\n"
+    "static inline const char *MetinSahiplen(char *m);\n"
     "\n"
     "static inline Deger Ekle(Deger a, Deger b)\n"
     "{\n"
@@ -115,7 +187,7 @@ static const char *const ON_BOLUM =
     "        }\n"
     "        strcpy(sonuc, a.metin_deger);\n"
     "        strcat(sonuc, b.metin_deger);\n"
-    "        return Metin(sonuc);\n"
+    "        return Metin(MetinSahiplen(sonuc));\n"
     "    }\n"
     "    SayiBekle(a);\n"
     "    SayiBekle(b);\n"
@@ -178,6 +250,10 @@ static const char *const ON_BOLUM =
     "\n"
     "static inline int Karsilastir(Deger a, Deger b)\n"
     "{\n"
+    "    if (a.tur == 3 || b.tur == 3) {\n"
+    "        fprintf(stderr, \"parsc hatasi: listeler karsilastirilamaz\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
     "    if (a.tur == 2 || b.tur == 2) {\n"
     "        if (a.tur != 2 || b.tur != 2) {\n"
     "            fprintf(stderr, \"parsc hatasi: metin ve sayi karsilastirilamaz\\n\");\n"
@@ -205,8 +281,122 @@ static const char *const ON_BOLUM =
     "static inline Deger Buyuk(Deger a, Deger b) { return Tam(Karsilastir(a, b) > 0); }\n"
     "static inline Deger KucukEsit(Deger a, Deger b) { return Tam(Karsilastir(a, b) <= 0); }\n"
     "static inline Deger BuyukEsit(Deger a, Deger b) { return Tam(Karsilastir(a, b) >= 0); }\n"
+    "\n"
+    "static inline Liste *ListeOlustur(void)\n"
+    "{\n"
+    "    Liste *l = (Liste *)malloc(sizeof *l);\n"
+    "    if (l == NULL) {\n"
+    "        fprintf(stderr, \"parsc hatasi: bellek yetersiz\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    l->ogeler = NULL;\n"
+    "    l->adet = 0;\n"
+    "    l->kapasite = 0;\n"
+    "    if (AyrilanListeSayisi == AyrilanListeKapasitesi) {\n"
+    "        size_t yeni = AyrilanListeKapasitesi == 0 ? 16 : AyrilanListeKapasitesi * 2;\n"
+    "        Liste **yeni_listeler = (Liste **)realloc(AyrilanListeler, yeni * sizeof *yeni_listeler);\n"
+    "        if (yeni_listeler == NULL) {\n"
+    "            fprintf(stderr, \"parsc hatasi: bellek yetersiz\\n\");\n"
+    "            exit(1);\n"
+    "        }\n"
+    "        AyrilanListeler = yeni_listeler;\n"
+    "        AyrilanListeKapasitesi = yeni;\n"
+    "    }\n"
+    "    AyrilanListeler[AyrilanListeSayisi++] = l;\n"
+    "    return l;\n"
+    "}\n"
+    "\n"
+    "static inline void ListeEkle(Liste *l, Deger d)\n"
+    "{\n"
+    "    if (l->adet == l->kapasite) {\n"
+    "        size_t yeni = l->kapasite == 0 ? 8 : l->kapasite * 2;\n"
+    "        Deger *yeni_ogeler = (Deger *)realloc(l->ogeler, yeni * sizeof *yeni_ogeler);\n"
+    "        if (yeni_ogeler == NULL) {\n"
+    "            fprintf(stderr, \"parsc hatasi: bellek yetersiz\\n\");\n"
+    "            exit(1);\n"
+    "        }\n"
+    "        l->ogeler = yeni_ogeler;\n"
+    "        l->kapasite = yeni;\n"
+    "    }\n"
+    "    l->ogeler[l->adet++] = d;\n"
+    "}\n"
+    "\n"
+    "static inline Deger ListeYap(int adet, const Deger *ogeler)\n"
+    "{\n"
+    "    Liste *l = ListeOlustur();\n"
+    "    int i;\n"
+    "    for (i = 0; i < adet; i++)\n"
+    "        ListeEkle(l, ogeler[i]);\n"
+    "    return ListeDeger(l);\n"
+    "}\n"
+    "\n"
+    "static inline Deger IndeksAl(Deger hedef, Deger indeks)\n"
+    "{\n"
+    "    long long i;\n"
+    "    if (hedef.tur != 3) {\n"
+    "        fprintf(stderr, \"parsc hatasi: indeksleme yalnizca listelerde yapilabilir\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    if (indeks.tur == 2 || indeks.tur == 3) {\n"
+    "        fprintf(stderr, \"parsc hatasi: liste indeksi sayi olmalidir\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    i = indeks.tur == 0 ? indeks.tam_deger : (long long)indeks.ondalik_deger;\n"
+    "    if (i < 0)\n"
+    "        i += (long long)hedef.liste_deger->adet;\n"
+    "    if (i < 0 || (size_t)i >= hedef.liste_deger->adet) {\n"
+    "        fprintf(stderr, \"parsc hatasi: liste indeksi sinir disinda (%lld)\\n\", i);\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    return hedef.liste_deger->ogeler[i];\n"
+    "}\n"
+    "\n"
+    "static inline Deger Uzunluk(Deger d)\n"
+    "{\n"
+    "    if (d.tur == 2)\n"
+    "        return Tam((long long)strlen(d.metin_deger));\n"
+    "    if (d.tur != 3) {\n"
+    "        fprintf(stderr, \"parsc hatasi: uzunluk yalnizca metin ve listelerde kullanilabilir\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    return Tam((long long)d.liste_deger->adet);\n"
+    "}\n"
+    "\n"
+    "static inline const char *MetinSahiplen(char *m)\n"
+    "{\n"
+    "    if (AyrilanMetinSayisi == AyrilanMetinKapasitesi) {\n"
+    "        size_t yeni = AyrilanMetinKapasitesi == 0 ? 16 : AyrilanMetinKapasitesi * 2;\n"
+    "        char **yeni_metinler = (char **)realloc(AyrilanMetinler, yeni * sizeof *yeni_metinler);\n"
+    "        if (yeni_metinler == NULL) {\n"
+    "            fprintf(stderr, \"parsc hatasi: bellek yetersiz\\n\");\n"
+    "            exit(1);\n"
+    "        }\n"
+    "        AyrilanMetinler = yeni_metinler;\n"
+    "        AyrilanMetinKapasitesi = yeni;\n"
+    "    }\n"
+    "    AyrilanMetinler[AyrilanMetinSayisi++] = m;\n"
+    "    return m;\n"
+    "}\n"
+    "\n"
+    "static inline void Temizle(void)\n"
+    "{\n"
+    "    size_t i;\n"
+    "    for (i = 0; i < AyrilanListeSayisi; i++) {\n"
+    "        free(AyrilanListeler[i]->ogeler);\n"
+    "        free(AyrilanListeler[i]);\n"
+    "    }\n"
+    "    free(AyrilanListeler);\n"
+    "    AyrilanListeler = NULL;\n"
+    "    AyrilanListeSayisi = 0;\n"
+    "    AyrilanListeKapasitesi = 0;\n"
+    "    for (i = 0; i < AyrilanMetinSayisi; i++)\n"
+    "        free(AyrilanMetinler[i]);\n"
+    "    free(AyrilanMetinler);\n"
+    "    AyrilanMetinler = NULL;\n"
+    "    AyrilanMetinSayisi = 0;\n"
+    "    AyrilanMetinKapasitesi = 0;\n"
+    "}\n"
     "\n";
-
 static void girinti_yaz(FILE *cikti, int derinlik)
 {
     int i;
@@ -320,7 +510,7 @@ static int ascii_ad_kullaniliyor(const DegiskenTablosu *tablo, const char *ascii
     return 0;
 }
 
-static int degisken_ekle(DegiskenTablosu *tablo, const char *ad, Hata *hata)
+static int degisken_ekle(DegiskenTablosu *tablo, const char *ad, char onek, Hata *hata)
 {
     char ham[HAM_AD_UZUNLUGU];
     char aday[ASCII_AD_UZUNLUGU];
@@ -334,9 +524,9 @@ static int degisken_ekle(DegiskenTablosu *tablo, const char *ad, Hata *hata)
         return 0;
     }
     ascii_ada_cevir(ad, ham, sizeof ham);
-    snprintf(aday, sizeof aday, "v_%s", ham);
+    snprintf(aday, sizeof aday, "%c_%s", onek, ham);
     while (ascii_ad_kullaniliyor(tablo, aday)) {
-        snprintf(aday, sizeof aday, "v_%s_%d", ham, son_ek);
+        snprintf(aday, sizeof aday, "%c_%s_%d", onek, ham, son_ek);
         son_ek++;
     }
     tablo->ogeler[tablo->adet].turkce = ad;
@@ -345,49 +535,107 @@ static int degisken_ekle(DegiskenTablosu *tablo, const char *ad, Hata *hata)
     return 1;
 }
 
-static const char *degisken_ascii(const DegiskenTablosu *tablo, const char *ad)
+static Fonksiyon *fonksiyon_bul(FonksiyonTablosu *tablo, const char *ad)
 {
     size_t i;
 
     for (i = 0; i < tablo->adet; i++) {
         if (strcmp(tablo->ogeler[i].turkce, ad) == 0) {
-            return tablo->ogeler[i].ascii;
+            return &tablo->ogeler[i];
         }
     }
-    return "v_bilinmeyen";
+    return NULL;
 }
 
-static int degiskenleri_topla(const Dugum *d, DegiskenTablosu *tablo, Hata *hata)
+static int fonksiyon_ascii_kullaniliyor(const FonksiyonTablosu *tablo, const char *ascii)
 {
-    if (d == NULL) {
-        return 1;
+    size_t i;
+
+    for (i = 0; i < tablo->adet; i++) {
+        if (strcmp(tablo->ogeler[i].ascii, ascii) == 0) {
+            return 1;
+        }
     }
-    if (d->tur == DUGUM_DEGISKEN || d->tur == DUGUM_ATAMA) {
-        if (!degisken_ekle(tablo, d->metin, hata)) {
+    return 0;
+}
+
+static int fonksiyon_ekle(FonksiyonTablosu *tablo, const Dugum *tanim, Hata *hata)
+{
+    char ham[HAM_AD_UZUNLUGU];
+    char aday[ASCII_AD_UZUNLUGU];
+    int son_ek = 2;
+    size_t parametre = 0;
+    const Dugum *p;
+
+    if (fonksiyon_bul(tablo, tanim->metin) != NULL) {
+        hata_ayarla(hata, tanim->satir, "fonksiyon zaten tanimli: '%s'", tanim->metin);
+        return 0;
+    }
+    if (tablo->adet >= EN_FAZLA_FONKSIYON) {
+        hata_ayarla(hata, tanim->satir, "cok fazla fonksiyon (en fazla %d)", EN_FAZLA_FONKSIYON);
+        return 0;
+    }
+    ascii_ada_cevir(tanim->metin, ham, sizeof ham);
+    snprintf(aday, sizeof aday, "f_%s", ham);
+    while (fonksiyon_ascii_kullaniliyor(tablo, aday)) {
+        snprintf(aday, sizeof aday, "f_%s_%d", ham, son_ek);
+        son_ek++;
+    }
+    for (p = tanim->argumanlar; p != NULL; p = p->sonraki) {
+        parametre++;
+    }
+    tablo->ogeler[tablo->adet].turkce = tanim->metin;
+    snprintf(tablo->ogeler[tablo->adet].ascii, sizeof tablo->ogeler[tablo->adet].ascii, "%s", aday);
+    tablo->ogeler[tablo->adet].parametre_sayisi = parametre;
+    tablo->ogeler[tablo->adet].tanim = tanim;
+    tablo->adet++;
+    return 1;
+}
+
+/*
+ * Bir agactaki atamalari toplar. Fonksiyon tanimlari atlanir; cunku onlarin
+ * govdeleri kendi yerel kapsaminda ayrica toplanir.
+ */
+static int agac_degiskenleri_topla(const Dugum *d, DegiskenTablosu *tablo, char onek, Hata *hata)
+{
+    for (; d != NULL; d = d->sonraki) {
+        if (d->tur == DUGUM_FONKSIYON) {
+            continue;
+        }
+        if (d->tur == DUGUM_ATAMA && !degisken_ekle(tablo, d->metin, onek, hata)) {
+            return 0;
+        }
+        if (!agac_degiskenleri_topla(d->sol, tablo, onek, hata)) {
+            return 0;
+        }
+        if (!agac_degiskenleri_topla(d->sag, tablo, onek, hata)) {
+            return 0;
+        }
+        if (!agac_degiskenleri_topla(d->kosul, tablo, onek, hata)) {
+            return 0;
+        }
+        if (!agac_degiskenleri_topla(d->govde, tablo, onek, hata)) {
+            return 0;
+        }
+        if (!agac_degiskenleri_topla(d->degilse_govde, tablo, onek, hata)) {
+            return 0;
+        }
+        if (!agac_degiskenleri_topla(d->argumanlar, tablo, onek, hata)) {
             return 0;
         }
     }
-    if (!degiskenleri_topla(d->sol, tablo, hata)) {
-        return 0;
-    }
-    if (!degiskenleri_topla(d->sag, tablo, hata)) {
-        return 0;
-    }
-    if (!degiskenleri_topla(d->kosul, tablo, hata)) {
-        return 0;
-    }
-    if (!degiskenleri_topla(d->govde, tablo, hata)) {
-        return 0;
-    }
-    if (!degiskenleri_topla(d->degilse_govde, tablo, hata)) {
-        return 0;
-    }
-    if (!degiskenleri_topla(d->argumanlar, tablo, hata)) {
-        return 0;
-    }
-    return degiskenleri_topla(d->sonraki, tablo, hata);
+    return 1;
 }
 
+static int fonksiyonlari_topla(const Dugum *d, FonksiyonTablosu *tablo, Hata *hata)
+{
+    for (; d != NULL; d = d->sonraki) {
+        if (d->tur == DUGUM_FONKSIYON && !fonksiyon_ekle(tablo, d, hata)) {
+            return 0;
+        }
+    }
+    return 1;
+}
 static const char *islem_fonksiyonu(const char *islec)
 {
     if (strcmp(islec, "+") == 0) return "Ekle";
@@ -427,137 +675,266 @@ static void metin_yaz_guvenli(const char *metin, FILE *cikti)
     }
 }
 
-static int ifade_uret(const Dugum *d, FILE *cikti, const DegiskenTablosu *tablo, Hata *hata)
+/* Adi once yerel kapsamda, sonra genel kapsamda arar. */
+static const char *degisken_coz(const Uretim *u, const char *ad, int satir)
+{
+    Degisken *d;
+
+    if (u->yerel != NULL) {
+        d = degisken_bul(u->yerel, ad);
+        if (d != NULL) {
+            return d->ascii;
+        }
+    }
+    d = degisken_bul(u->genel, ad);
+    if (d != NULL) {
+        return d->ascii;
+    }
+    hata_ayarla(u->hata, satir, "tanimsiz degisken: '%s'", ad);
+    return NULL;
+}
+
+static int ifade_uret(const Dugum *d, Uretim *u);
+
+static int cagri_uret(const Dugum *d, Uretim *u)
+{
+    Fonksiyon *f = fonksiyon_bul(u->fonksiyonlar, d->metin);
+    size_t verilen = 0;
+    const Dugum *arg;
+
+    for (arg = d->argumanlar; arg != NULL; arg = arg->sonraki) {
+        verilen++;
+    }
+    if (f != NULL) {
+        if (verilen != f->parametre_sayisi) {
+            hata_ayarla(u->hata, d->satir, "fonksiyon '%s' %d parametre bekliyor, %d verildi",
+                        d->metin, (int)f->parametre_sayisi, (int)verilen);
+            return 0;
+        }
+        fprintf(u->cikti, "%s(", f->ascii);
+        for (arg = d->argumanlar; arg != NULL; arg = arg->sonraki) {
+            if (!ifade_uret(arg, u)) {
+                return 0;
+            }
+            if (arg->sonraki != NULL) {
+                fputs(", ", u->cikti);
+            }
+        }
+        fputs(")", u->cikti);
+        return 1;
+    }
+    if (strcmp(d->metin, "uzunluk") == 0) {
+        if (verilen != 1) {
+            hata_ayarla(u->hata, d->satir, "'uzunluk' 1 parametre bekliyor, %d verildi",
+                        (int)verilen);
+            return 0;
+        }
+        fputs("Uzunluk(", u->cikti);
+        if (!ifade_uret(d->argumanlar, u)) {
+            return 0;
+        }
+        fputs(")", u->cikti);
+        return 1;
+    }
+    hata_ayarla(u->hata, d->satir, "tanimsiz fonksiyon: '%s'", d->metin);
+    return 0;
+}
+
+static int liste_uret(const Dugum *d, Uretim *u)
+{
+    size_t adet = 0;
+    const Dugum *oge;
+
+    for (oge = d->argumanlar; oge != NULL; oge = oge->sonraki) {
+        adet++;
+    }
+    if (adet == 0) {
+        fputs("ListeYap(0, NULL)", u->cikti);
+        return 1;
+    }
+    fprintf(u->cikti, "ListeYap(%d, (Deger[]){", (int)adet);
+    for (oge = d->argumanlar; oge != NULL; oge = oge->sonraki) {
+        if (!ifade_uret(oge, u)) {
+            return 0;
+        }
+        if (oge->sonraki != NULL) {
+            fputs(", ", u->cikti);
+        }
+    }
+    fputs("})", u->cikti);
+    return 1;
+}
+
+static int ifade_uret(const Dugum *d, Uretim *u)
 {
     switch (d->tur) {
     case DUGUM_SAYI:
-        fprintf(cikti, "Tam(%lldLL)", d->tam_deger);
+        fprintf(u->cikti, "Tam(%lldLL)", d->tam_deger);
         return 1;
     case DUGUM_ONDALIK:
-        fprintf(cikti, "Ondalik(%.17g)", d->ondalik_deger);
+        fprintf(u->cikti, "Ondalik(%.17g)", d->ondalik_deger);
         return 1;
     case DUGUM_METIN:
-        fputs("Metin(\"", cikti);
-        metin_yaz_guvenli(d->metin, cikti);
-        fputs("\")", cikti);
+        fputs("Metin(\"", u->cikti);
+        metin_yaz_guvenli(d->metin, u->cikti);
+        fputs("\")", u->cikti);
         return 1;
-    case DUGUM_DEGISKEN:
-        fputs(degisken_ascii(tablo, d->metin), cikti);
+    case DUGUM_DEGISKEN: {
+        const char *ad = degisken_coz(u, d->metin, d->satir);
+
+        if (ad == NULL) {
+            return 0;
+        }
+        fputs(ad, u->cikti);
         return 1;
+    }
     case DUGUM_IKILI_ISLEM: {
         const char *islev = islem_fonksiyonu(d->metin);
 
         if (islev == NULL) {
-            hata_ayarla(hata, d->satir, "bilinmeyen islec: %s", d->metin);
+            hata_ayarla(u->hata, d->satir, "bilinmeyen islec: %s", d->metin);
             return 0;
         }
-        fprintf(cikti, "%s(", islev);
-        if (!ifade_uret(d->sol, cikti, tablo, hata)) {
+        fprintf(u->cikti, "%s(", islev);
+        if (!ifade_uret(d->sol, u)) {
             return 0;
         }
-        fputs(", ", cikti);
-        if (!ifade_uret(d->sag, cikti, tablo, hata)) {
+        fputs(", ", u->cikti);
+        if (!ifade_uret(d->sag, u)) {
             return 0;
         }
-        fputs(")", cikti);
+        fputs(")", u->cikti);
         return 1;
     }
     case DUGUM_TEKLI_EKSI:
-        fputs("Eksi(", cikti);
-        if (!ifade_uret(d->sol, cikti, tablo, hata)) {
+        fputs("Eksi(", u->cikti);
+        if (!ifade_uret(d->sol, u)) {
             return 0;
         }
-        fputs(")", cikti);
+        fputs(")", u->cikti);
+        return 1;
+    case DUGUM_CAGRII:
+        return cagri_uret(d, u);
+    case DUGUM_LISTE:
+        return liste_uret(d, u);
+    case DUGUM_INDEKS:
+        fputs("IndeksAl(", u->cikti);
+        if (!ifade_uret(d->sol, u)) {
+            return 0;
+        }
+        fputs(", ", u->cikti);
+        if (!ifade_uret(d->sag, u)) {
+            return 0;
+        }
+        fputs(")", u->cikti);
         return 1;
     default:
-        hata_ayarla(hata, d->satir, "ifade bekleniyordu");
+        hata_ayarla(u->hata, d->satir, "ifade bekleniyordu");
         return 0;
     }
 }
 
-static int blok_uret(const Dugum *ilk, FILE *cikti, int derinlik,
-                     const DegiskenTablosu *tablo, Hata *hata);
+static int blok_uret(const Dugum *ilk, Uretim *u, int derinlik);
 
-static int deyim_uret(const Dugum *d, FILE *cikti, int derinlik,
-                      const DegiskenTablosu *tablo, Hata *hata)
+static int deyim_uret(const Dugum *d, Uretim *u, int derinlik)
 {
     switch (d->tur) {
-    case DUGUM_ATAMA:
-        girinti_yaz(cikti, derinlik);
-        fprintf(cikti, "%s = ", degisken_ascii(tablo, d->metin));
-        if (!ifade_uret(d->sol, cikti, tablo, hata)) {
+    case DUGUM_ATAMA: {
+        const char *ad = degisken_coz(u, d->metin, d->satir);
+
+        if (ad == NULL) {
             return 0;
         }
-        fputs(";\n", cikti);
+        girinti_yaz(u->cikti, derinlik);
+        fprintf(u->cikti, "%s = ", ad);
+        if (!ifade_uret(d->sol, u)) {
+            return 0;
+        }
+        fputs(";\n", u->cikti);
         return 1;
+    }
     case DUGUM_YAZ: {
         const Dugum *arg = d->argumanlar;
         int ilk = 1;
 
         while (arg != NULL) {
             if (!ilk) {
-                girinti_yaz(cikti, derinlik);
-                fputs("printf(\" \");\n", cikti);
+                girinti_yaz(u->cikti, derinlik);
+                fputs("printf(\" \");\n", u->cikti);
             }
-            girinti_yaz(cikti, derinlik);
-            fputs("Yaz(", cikti);
-            if (!ifade_uret(arg, cikti, tablo, hata)) {
+            girinti_yaz(u->cikti, derinlik);
+            fputs("Yaz(", u->cikti);
+            if (!ifade_uret(arg, u)) {
                 return 0;
             }
-            fputs(");\n", cikti);
+            fputs(");\n", u->cikti);
             ilk = 0;
             arg = arg->sonraki;
         }
-        girinti_yaz(cikti, derinlik);
-        fputs("printf(\"\\n\");\n", cikti);
+        girinti_yaz(u->cikti, derinlik);
+        fputs("printf(\"\\n\");\n", u->cikti);
         return 1;
     }
     case DUGUM_EGER:
-        girinti_yaz(cikti, derinlik);
-        fputs("if (Dogru(", cikti);
-        if (!ifade_uret(d->kosul, cikti, tablo, hata)) {
+        girinti_yaz(u->cikti, derinlik);
+        fputs("if (Dogru(", u->cikti);
+        if (!ifade_uret(d->kosul, u)) {
             return 0;
         }
-        fputs(")) {\n", cikti);
-        if (!blok_uret(d->govde, cikti, derinlik + 1, tablo, hata)) {
+        fputs(")) {\n", u->cikti);
+        if (!blok_uret(d->govde, u, derinlik + 1)) {
             return 0;
         }
         if (d->degilse_govde != NULL) {
-            girinti_yaz(cikti, derinlik);
-            fputs("} else {\n", cikti);
-            if (!blok_uret(d->degilse_govde, cikti, derinlik + 1, tablo, hata)) {
+            girinti_yaz(u->cikti, derinlik);
+            fputs("} else {\n", u->cikti);
+            if (!blok_uret(d->degilse_govde, u, derinlik + 1)) {
                 return 0;
             }
         }
-        girinti_yaz(cikti, derinlik);
-        fputs("}\n", cikti);
+        girinti_yaz(u->cikti, derinlik);
+        fputs("}\n", u->cikti);
         return 1;
     case DUGUM_IKEN:
-        girinti_yaz(cikti, derinlik);
-        fputs("while (Dogru(", cikti);
-        if (!ifade_uret(d->kosul, cikti, tablo, hata)) {
+        girinti_yaz(u->cikti, derinlik);
+        fputs("while (Dogru(", u->cikti);
+        if (!ifade_uret(d->kosul, u)) {
             return 0;
         }
-        fputs(")) {\n", cikti);
-        if (!blok_uret(d->govde, cikti, derinlik + 1, tablo, hata)) {
+        fputs(")) {\n", u->cikti);
+        if (!blok_uret(d->govde, u, derinlik + 1)) {
             return 0;
         }
-        girinti_yaz(cikti, derinlik);
-        fputs("}\n", cikti);
+        girinti_yaz(u->cikti, derinlik);
+        fputs("}\n", u->cikti);
         return 1;
+    case DUGUM_DONDUR:
+        if (!u->fonksiyon_icinde) {
+            hata_ayarla(u->hata, d->satir, "'dondur' yalnizca fonksiyon icinde kullanilabilir");
+            return 0;
+        }
+        girinti_yaz(u->cikti, derinlik);
+        fputs("return ", u->cikti);
+        if (!ifade_uret(d->sol, u)) {
+            return 0;
+        }
+        fputs(";\n", u->cikti);
+        return 1;
+    case DUGUM_FONKSIYON:
+        hata_ayarla(u->hata, d->satir, "fonksiyon tanimi yalnizca en ust duzeyde yapilabilir");
+        return 0;
     default:
-        hata_ayarla(hata, d->satir, "beklenmeyen deyim turu");
+        hata_ayarla(u->hata, d->satir, "beklenmeyen deyim turu");
         return 0;
     }
 }
 
-static int blok_uret(const Dugum *ilk, FILE *cikti, int derinlik,
-                     const DegiskenTablosu *tablo, Hata *hata)
+static int blok_uret(const Dugum *ilk, Uretim *u, int derinlik)
 {
     const Dugum *d = ilk;
 
     while (d != NULL) {
-        if (!deyim_uret(d, cikti, derinlik, tablo, hata)) {
+        if (!deyim_uret(d, u, derinlik)) {
             return 0;
         }
         d = d->sonraki;
@@ -565,26 +942,139 @@ static int blok_uret(const Dugum *ilk, FILE *cikti, int derinlik,
     return 1;
 }
 
-int c_kodu_uret(const Dugum *kok, FILE *cikti, Hata *hata)
+static int ana_govde_uret(const Dugum *ilk, Uretim *u, int derinlik)
 {
-    DegiskenTablosu tablo;
+    const Dugum *d;
+
+    for (d = ilk; d != NULL; d = d->sonraki) {
+        if (d->tur == DUGUM_FONKSIYON) {
+            continue;
+        }
+        if (!deyim_uret(d, u, derinlik)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static int fonksiyon_uret(const Fonksiyon *f, DegiskenTablosu *genel,
+                          FonksiyonTablosu *fonksiyonlar, FILE *cikti, Hata *hata)
+{
+    DegiskenTablosu yerel;
+    Uretim u;
+    const Dugum *param;
     size_t i;
 
-    tablo.adet = 0;
-    if (!degiskenleri_topla(kok, &tablo, hata)) {
+    yerel.adet = 0;
+    for (param = f->tanim->argumanlar; param != NULL; param = param->sonraki) {
+        if (degisken_bul(&yerel, param->metin) != NULL) {
+            hata_ayarla(hata, param->satir, "parametre adi yinelenmis: '%s'", param->metin);
+            return 0;
+        }
+        if (!degisken_ekle(&yerel, param->metin, 'l', hata)) {
+            return 0;
+        }
+    }
+    if (!agac_degiskenleri_topla(f->tanim->govde, &yerel, 'l', hata)) {
         return 0;
     }
-    fputs(ON_BOLUM, cikti);
-    fputs("int main(void)\n{\n", cikti);
-    for (i = 0; i < tablo.adet; i++) {
-        fprintf(cikti, "    Deger %s = Tam(0);\n", tablo.ogeler[i].ascii);
+
+    fprintf(cikti, "static Deger %s(", f->ascii);
+    for (i = 0; i < f->parametre_sayisi; i++) {
+        if (i > 0) {
+            fputs(", ", cikti);
+        }
+        fprintf(cikti, "Deger %s", yerel.ogeler[i].ascii);
     }
-    if (tablo.adet > 0) {
+    if (f->parametre_sayisi == 0) {
+        fputs("void", cikti);
+    }
+    fputs(")\n{\n", cikti);
+    for (i = f->parametre_sayisi; i < yerel.adet; i++) {
+        fprintf(cikti, "    Deger %s = Tam(0);\n", yerel.ogeler[i].ascii);
+    }
+
+    u.genel = genel;
+    u.yerel = &yerel;
+    u.fonksiyonlar = fonksiyonlar;
+    u.fonksiyon_icinde = 1;
+    u.cikti = cikti;
+    u.hata = hata;
+
+    if (!blok_uret(f->tanim->govde, &u, 1)) {
+        return 0;
+    }
+    fputs("    return Tam(0);\n}\n\n", cikti);
+    return 1;
+}
+
+int c_kodu_uret(const Dugum *kok, FILE *cikti, Hata *hata)
+{
+    DegiskenTablosu genel;
+    FonksiyonTablosu fonksiyonlar;
+    Uretim u;
+    size_t i;
+
+    genel.adet = 0;
+    fonksiyonlar.adet = 0;
+
+    if (!agac_degiskenleri_topla(kok, &genel, 'v', hata)) {
+        return 0;
+    }
+    if (!fonksiyonlari_topla(kok, &fonksiyonlar, hata)) {
+        return 0;
+    }
+
+    fputs(ON_BOLUM, cikti);
+
+    /* Ozyinelemeyi desteklemek icin once tum fonksiyonlarin ileri bildirimi. */
+    for (i = 0; i < fonksiyonlar.adet; i++) {
+        const Fonksiyon *f = &fonksiyonlar.ogeler[i];
+        size_t p;
+
+        fprintf(cikti, "static Deger %s(", f->ascii);
+        if (f->parametre_sayisi == 0) {
+            fputs("void", cikti);
+        } else {
+            for (p = 0; p < f->parametre_sayisi; p++) {
+                if (p > 0) {
+                    fputs(", ", cikti);
+                }
+                fputs("Deger", cikti);
+            }
+        }
+        fputs(");\n", cikti);
+    }
+    if (fonksiyonlar.adet > 0) {
         fputc('\n', cikti);
     }
-    if (!blok_uret(kok, cikti, 1, &tablo, hata)) {
+
+    /* En ust duzey degiskenler dosya kapsaminda: fonksiyonlar da erisebilsin. */
+    for (i = 0; i < genel.adet; i++) {
+        fprintf(cikti, "static Deger %s;\n", genel.ogeler[i].ascii);
+    }
+    if (genel.adet > 0) {
+        fputc('\n', cikti);
+    }
+
+    for (i = 0; i < fonksiyonlar.adet; i++) {
+        if (!fonksiyon_uret(&fonksiyonlar.ogeler[i], &genel, &fonksiyonlar, cikti, hata)) {
+            return 0;
+        }
+    }
+
+    u.genel = &genel;
+    u.yerel = NULL;
+    u.fonksiyonlar = &fonksiyonlar;
+    u.fonksiyon_icinde = 0;
+    u.cikti = cikti;
+    u.hata = hata;
+
+    fputs("int main(void)\n{\n", cikti);
+    if (!ana_govde_uret(kok, &u, 1)) {
         return 0;
     }
+    fputs("    Temizle();\n", cikti);
     fputs("    return 0;\n}\n", cikti);
     return 1;
 }
