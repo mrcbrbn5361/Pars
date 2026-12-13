@@ -376,11 +376,40 @@ def test_parsc_dongu_aralik_liste_ve_mantik(parsc_ortami: ParscOrtami) -> None:
     assert cikti == KAPSAMLI_CIKTI, "beklenmeyen çıktı: {!r}".format(cikti)
 
 
+def _sanitizer_destekli_mi(ortam: DerleyiciOrtami, calisma_dizini: Path) -> tuple[bool, str]:
+    """Sanitizer bayraklarıyla küçük bir C dosyası derlemeyi dener.
+
+    ASan/UBSan çalışma zamanı (ör. MinGW'de -lasan/-lubsan) yoksa derleme
+    bağlama aşamasında başarısız olur; bu durumda çağıran test atlanır.
+    """
+    kaynak = calisma_dizini / "sanitizer_deneme.c"
+    cikti = calisma_dizini / ("sanitizer_deneme.exe" if ortam.windows_mu else "sanitizer_deneme")
+    kaynak.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    try:
+        sonuc = komut_calistir(
+            ortam,
+            c_derle_komutu(
+                ortam,
+                [ortam_yolu(ortam, kaynak)],
+                ortam_yolu(ortam, cikti),
+                SANITIZER_BAYRAKLARI,
+            ),
+            calisma_dizini,
+        )
+    except subprocess.TimeoutExpired:
+        return False, "derleme zaman asimina ugradi"
+    ayrinti = (sonuc.stderr or sonuc.stdout or "").strip()
+    return sonuc.returncode == 0, ayrinti
+
+
 def test_parsc_sanitizer_temiz(parsc_ortami: ParscOrtami, tmp_path: Path) -> None:
     """Hem parsc hem üretilen C programı ASan/UBSan altında temiz çalışmalı."""
     ortam = parsc_ortami.ortam
     if ortam.ad == "cl":
         pytest.skip("MSVC cl ile address/undefined sanitizer bayrakları desteklenmiyor")
+    destekli, ayrinti = _sanitizer_destekli_mi(ortam, tmp_path)
+    if not destekli:
+        pytest.skip("sanitizer calisma zamani yok: {}".format(ayrinti or "derleme basarisiz"))
     kaynaklar = sorted(PARSC_DIZINI.glob("*.c"))
     parsc = tmp_path / ("parsc.exe" if ortam.windows_mu else "parsc")
     sonuc = komut_calistir(
