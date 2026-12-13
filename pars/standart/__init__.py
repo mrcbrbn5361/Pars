@@ -2,7 +2,7 @@
 PARS Standart Kütüphane
 
 Türkçe programlama dilinin standart kütüphane modülleri.
-v1.0.1 ile 28 modül.
+v1.0.4 ile 34 modül.
 """
 
 __all__ = [
@@ -34,4 +34,10 @@ __all__ = [
     'arguman',
     'deneme',
     'kopru',
+    'ikili_arama',
+    'islemci',
+    'karmasik',
+    'kesir',
+    'oncelikli_kuyruk',
+    'ondalik',
 ]

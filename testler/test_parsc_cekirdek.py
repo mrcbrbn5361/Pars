@@ -198,8 +198,8 @@ def parsc_ortami(tmp_path_factory: pytest.TempPathFactory) -> ParscOrtami:
     return ParscOrtami(ortam=ortam, calisma_dizini=calisma_dizini, parsc=parsc)
 
 
-def _pars_programini_calistir(parsc_ortami: ParscOrtami, kod: str) -> str:
-    """PARS kodunu derleyip çalıştırır ve standart çıktısını döndürür."""
+def _pars_ikilisi_uret(parsc_ortami: ParscOrtami, kod: str) -> Path:
+    """PARS kodunu C'ye çevirip derler; çalıştırılabilir dosyanın yolunu döndürür."""
     ortam = parsc_ortami.ortam
     calisma_dizini = parsc_ortami.calisma_dizini
     pars_dosyasi = calisma_dizini / "program.pars"
@@ -230,8 +230,16 @@ def _pars_programini_calistir(parsc_ortami: ParscOrtami, kod: str) -> str:
         calisma_dizini,
     )
     assert sonuc.returncode == 0, "üretilen C kodu derlenemedi:\n" + hata_mesaji(sonuc)
+    return calistirilabilir
 
-    sonuc = komut_calistir(ortam, [ortam_yolu(ortam, calistirilabilir)], calisma_dizini)
+
+def _pars_programini_calistir(parsc_ortami: ParscOrtami, kod: str) -> str:
+    """PARS kodunu derleyip çalıştırır ve standart çıktısını döndürür."""
+    ortam = parsc_ortami.ortam
+    calistirilabilir = _pars_ikilisi_uret(parsc_ortami, kod)
+    sonuc = komut_calistir(
+        ortam, [ortam_yolu(ortam, calistirilabilir)], parsc_ortami.calisma_dizini
+    )
     assert sonuc.returncode == 0, "üretilen program çalıştırılamadı:\n" + hata_mesaji(sonuc)
     return sonuc.stdout.strip()
 
@@ -322,7 +330,7 @@ def test_parsc_metin_liste_ve_uzunluk(parsc_ortami: ParscOrtami) -> None:
             "tanimsiz-fonksiyon",
             "x = 1\nyaz(yok(1))\n",
             2,
-            "tanimsiz fonksiyon",
+            "tanımsız fonksiyon",
         ),
     ],
 )
@@ -337,8 +345,8 @@ def test_parsc_hata_yolu(
     sonuc = _parsc_calistir(parsc_ortami, kod)
     assert sonuc.returncode != 0, "{}: parsc hata vermedi\n{}".format(ad, hata_mesaji(sonuc))
     bilesik_cikti = (sonuc.stdout or "") + (sonuc.stderr or "")
-    assert "derleme hatasi" in bilesik_cikti, "{}: hata metni yok: {!r}".format(ad, bilesik_cikti)
-    assert "satir {}".format(beklenen_satir) in bilesik_cikti, (
+    assert "derleme hatası" in bilesik_cikti, "{}: hata metni yok: {!r}".format(ad, bilesik_cikti)
+    assert "satır {}".format(beklenen_satir) in bilesik_cikti, (
         "{}: satır numarası yok: {!r}".format(ad, bilesik_cikti)
     )
     assert beklenen_parca in bilesik_cikti, (
@@ -470,17 +478,72 @@ def test_pars_derle_native_cli(parsc_ortami: ParscOrtami, tmp_path: Path) -> Non
         timeout=NATIVE_ZAMAN_ASIMI,
     )
     assert sonuc.returncode == 0, "pars derle --native basarisiz:\n" + hata_mesaji(sonuc)
-    assert hedef.exists(), "native ikili üretilmedi: {}".format(hedef)
-    if ortam.wsl_mi:
-        kosum = komut_calistir(ortam, [ortam_yolu(ortam, hedef)], tmp_path)
-    else:
+    # MSVC /Fe hedefe .exe uzantısı ekleyebilir; gerçek çıktı yolunu çöz.
+    ikili = hedef if hedef.exists() else Path(str(hedef) + ".exe")
+    assert ikili.exists(), "native ikili üretilmedi: {}".format(hedef)
+    if ikili.suffix.lower() == ".exe" or not ortam.wsl_mi:
         kosum = subprocess.run(
-            [str(hedef)],
+            [str(ikili)],
             cwd=str(tmp_path),
             capture_output=True,
             encoding="utf-8",
             errors="replace",
             timeout=ZAMAN_ASIMI,
         )
+    else:
+        kosum = komut_calistir(ortam, [ortam_yolu(ortam, ikili)], tmp_path)
     assert kosum.returncode == 0, "native ikili çalıştırılamadı:\n" + hata_mesaji(kosum)
     assert kosum.stdout.strip() == KAPSAMLI_CIKTI, "beklenmeyen çıktı: {!r}".format(kosum.stdout)
+
+
+def test_parsc_aralik_adimli(parsc_ortami: ParscOrtami) -> None:
+    """aralık pozitif ve negatif adımla Python range gibi davranmalı."""
+    kod = (
+        "için i içinde aralık(2, 10, 2):\n"
+        "    yaz(i)\n"
+        "için i içinde aralık(5, 0, -2):\n"
+        "    yaz(i)\n"
+    )
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "2\n4\n6\n8\n5\n3\n1", "beklenmeyen çıktı: {!r}".format(cikti)
+
+
+def test_parsc_aralik_sifir_adim_hatasi(parsc_ortami: ParscOrtami) -> None:
+    """aralık adımı 0 olursa üretilen program Türkçe hatayla sonlanmalı."""
+    ortam = parsc_ortami.ortam
+    calistirilabilir = _pars_ikilisi_uret(
+        parsc_ortami, "için i içinde aralık(0, 5, 0):\n    yaz(i)\n"
+    )
+    sonuc = komut_calistir(
+        ortam, [ortam_yolu(ortam, calistirilabilir)], parsc_ortami.calisma_dizini
+    )
+    assert sonuc.returncode != 0, "adım 0 hata vermedi:\n" + hata_mesaji(sonuc)
+    assert "adımı 0 olamaz" in (sonuc.stderr or ""), hata_mesaji(sonuc)
+
+
+def test_parsc_genel_ust_duzey_degiskeni_gunceller(parsc_ortami: ParscOrtami) -> None:
+    """Fonksiyon içinde `genel x` üst düzeydeki x'i güncellemeli."""
+    kod = (
+        "fonksiyon guncelle():\n"
+        "    genel x\n"
+        "    x = 42\n"
+        "    döndür 0\n"
+        "\n"
+        "x = 0\n"
+        "yaz(guncelle())\n"
+        "yaz(x)\n"
+    )
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "0\n42", "beklenen '0\\n42', alınan {!r}".format(cikti)
+
+
+def test_parsc_ondalikli_mod(parsc_ortami: ParscOrtami) -> None:
+    """Ondalıklı % Python semantiğiyle, tam sayı % ise eskisi gibi çalışmalı."""
+    kod = (
+        "yaz(7.5 % 2)\n"
+        "yaz(-7.5 % 2)\n"
+        "yaz(7 % 2)\n"
+        "yaz(8 % 3)\n"
+    )
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "1.5\n0.5\n1\n2", "beklenmeyen çıktı: {!r}".format(cikti)

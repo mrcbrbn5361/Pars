@@ -11,6 +11,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "codegen.h"
 #include "lexer.h"
 #include "parser.h"
@@ -18,10 +22,10 @@
 
 static void kullanim(FILE *akim, const char *program)
 {
-    fprintf(akim, "Kullanim: %s <girdi.pars> -o <cikti.c|calistirilabilir>\n", program);
-    fprintf(akim, "  Cikti .c ile biterse C kodu uretilir;\n");
-    fprintf(akim, "  aksi halde sistemdeki C derleyicisiyle calistirilabilir dosya uretilir.\n");
-    fprintf(akim, "  Secenekler: -o, --cikti <dosya>; -h, --yardim\n");
+    fprintf(akim, "Kullanım: %s <girdi.pars> -o <çıktı.c|çalıştırılabilir>\n", program);
+    fprintf(akim, "  Çıktı .c ile biterse C kodu üretilir;\n");
+    fprintf(akim, "  aksi halde sistemdeki C derleyicisiyle çalıştırılabilir dosya üretilir.\n");
+    fprintf(akim, "  Seçenekler: -o, --cikti <dosya>; -h, --yardim\n");
 }
 
 static char *dosya_oku(const char *yol, size_t *uzunluk)
@@ -31,7 +35,7 @@ static char *dosya_oku(const char *yol, size_t *uzunluk)
     char *icerik;
 
     if (dosya == NULL) {
-        fprintf(stderr, "parsc: '%s' acilamadi: %s\n", yol, strerror(errno));
+        fprintf(stderr, "parsc: '%s' açılamadı: %s\n", yol, strerror(errno));
         return NULL;
     }
     if (fseek(dosya, 0, SEEK_END) != 0) {
@@ -41,7 +45,7 @@ static char *dosya_oku(const char *yol, size_t *uzunluk)
     }
     boyut = ftell(dosya);
     if (boyut < 0) {
-        fprintf(stderr, "parsc: '%s' dosya boyutu okunamadi\n", yol);
+        fprintf(stderr, "parsc: '%s' dosya boyutu okunamadı\n", yol);
         fclose(dosya);
         return NULL;
     }
@@ -53,7 +57,7 @@ static char *dosya_oku(const char *yol, size_t *uzunluk)
         return NULL;
     }
     if (fread(icerik, 1, (size_t)boyut, dosya) != (size_t)boyut) {
-        fprintf(stderr, "parsc: '%s' dosyasi tam okunamadi\n", yol);
+        fprintf(stderr, "parsc: '%s' dosyası tam okunamadı\n", yol);
         free(icerik);
         fclose(dosya);
         return NULL;
@@ -106,29 +110,33 @@ static int c_derle(const char *c_kaynak, const char *cikti)
             yazilan = snprintf(komut, sizeof komut, "%s \"%s\" -o \"%s\"", aday, c_kaynak, cikti);
         }
         if (yazilan < 0 || (size_t)yazilan >= sizeof komut) {
-            fprintf(stderr, "parsc: derleyici komutu cok uzun\n");
+            fprintf(stderr, "parsc: derleyici komutu çok uzun\n");
             return 0;
         }
         fprintf(stderr, "parsc: C derleyicisi: %s\n", aday);
         durum = system(komut);
         if (durum != 0) {
-            fprintf(stderr, "parsc: C derleyicisi basarisiz oldu (cikis kodu %d)\n", durum);
+            fprintf(stderr, "parsc: C derleyicisi başarısız oldu (çıkış kodu %d)\n", durum);
             return 0;
         }
         return 1;
     }
-    fprintf(stderr, "parsc: sistemde C derleyicisi bulunamadi (cc, gcc, clang, zig cc, cl).\n");
+    fprintf(stderr, "parsc: sistemde C derleyicisi bulunamadı (cc, gcc, clang, zig cc, cl).\n");
     return 0;
 }
 
 static int hatayi_bildir(const Hata *hata)
 {
-    fprintf(stderr, "parsc: derleme hatasi: satir %d: %s\n", hata->satir, hata->mesaj);
+    fprintf(stderr, "parsc: derleme hatası: satır %d: %s\n", hata->satir, hata->mesaj);
     return 1;
 }
 
 int main(int argc, char **argv)
 {
+#ifdef _WIN32
+    /* UTF-8 ciktisinin Windows konsolunda bozulmamasini saglar. */
+    SetConsoleOutputCP(65001);
+#endif
     const char *girdi;
     const char *cikti = NULL;
     char *kaynak;
@@ -151,18 +159,18 @@ int main(int argc, char **argv)
     for (i = 2; i < argc; i++) {
         if (strcmp(argv[i], "-o") == 0 || strcmp(argv[i], "--cikti") == 0) {
             if (i + 1 >= argc) {
-                fprintf(stderr, "parsc: -o icin dosya adi belirtilmedi\n");
+                fprintf(stderr, "parsc: -o için dosya adı belirtilmedi\n");
                 return 2;
             }
             cikti = argv[++i];
         } else {
-            fprintf(stderr, "parsc: bilinmeyen secenek: %s\n", argv[i]);
+            fprintf(stderr, "parsc: bilinmeyen seçenek: %s\n", argv[i]);
             kullanim(stderr, argv[0]);
             return 2;
         }
     }
     if (cikti == NULL) {
-        fprintf(stderr, "parsc: cikti dosyasi belirtilmedi (-o <dosya>)\n");
+        fprintf(stderr, "parsc: çıktı dosyası belirtilmedi (-o <dosya>)\n");
         return 2;
     }
 
@@ -189,7 +197,7 @@ int main(int argc, char **argv)
         FILE *dosya = fopen(cikti, "wb");
 
         if (dosya == NULL) {
-            fprintf(stderr, "parsc: '%s' yazilamadi: %s\n", cikti, strerror(errno));
+            fprintf(stderr, "parsc: '%s' yazılamadı: %s\n", cikti, strerror(errno));
         } else if (!c_kodu_uret(kok, dosya, &hata)) {
             sonuc = hatayi_bildir(&hata);
         } else {
@@ -208,12 +216,12 @@ int main(int argc, char **argv)
             int yazilan = snprintf(gecici, gecici_uzunluk, "%s.parsc-gecici.c", cikti);
 
             if (yazilan < 0 || (size_t)yazilan >= gecici_uzunluk) {
-                fprintf(stderr, "parsc: gecici dosya adi cok uzun\n");
+                fprintf(stderr, "parsc: geçici dosya adı çok uzun\n");
             } else {
                 FILE *dosya = fopen(gecici, "wb");
 
                 if (dosya == NULL) {
-                    fprintf(stderr, "parsc: '%s' yazilamadi: %s\n", gecici, strerror(errno));
+                    fprintf(stderr, "parsc: '%s' yazılamadı: %s\n", gecici, strerror(errno));
                 } else {
                     int uretildi = c_kodu_uret(kok, dosya, &hata);
 

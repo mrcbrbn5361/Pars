@@ -47,6 +47,8 @@ def test_wsl_yolu_windows_yolunu_cevirir(tmp_path: Path) -> None:
 def test_yerel_derleyici_arama(monkeypatch: pytest.MonkeyPatch) -> None:
     """PATH'te derleyici yoksa None, varsa adı döner."""
     monkeypatch.setattr(komutlar.shutil, "which", lambda ad: None)
+    monkeypatch.setattr(komutlar, "_mingw_derleyicisi", lambda: None)
+    monkeypatch.setattr(komutlar, "_msvc_vcvars", lambda: None)
     assert komutlar._yerel_derleyici() is None
     monkeypatch.setattr(komutlar.shutil, "which", lambda ad: "gcc.exe" if ad == "gcc" else None)
     assert komutlar._yerel_derleyici() == "gcc"
@@ -262,3 +264,226 @@ def test_wsl_dagitimi_gcc_yoksa_none(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(komutlar.shutil, "which", lambda ad: "wsl.exe")
     monkeypatch.setattr(komutlar.subprocess, "run", sahte_run)
     assert komutlar._wsl_dagitimi() is None
+
+
+# ── Windows derleyici keşfi ───────────────────────────────────────────────
+
+def test_mingw_derleyicisi_arama(monkeypatch: pytest.MonkeyPatch) -> None:
+    """MinGW adayları PATH'te ve kurulum konumlarında aranır."""
+    aday = r"C:\Program Files\mingw-w64\x\mingw64\bin\gcc.exe"
+
+    class SahteYol:
+        def __init__(self, *_args: object) -> None:
+            pass
+
+        def glob(self, _desen: str) -> list[str]:
+            return [aday]
+
+    monkeypatch.setattr(komutlar, "_MINGW_ADAYLARI", ())
+    monkeypatch.setattr(komutlar, "Path", SahteYol)
+    monkeypatch.setattr(komutlar.shutil, "which", lambda ad: None)
+    assert komutlar._mingw_derleyicisi() is None
+    monkeypatch.setattr(komutlar.shutil, "which", lambda ad: aday if ad == aday else None)
+    assert komutlar._mingw_derleyicisi() == aday
+
+
+def test_msvc_vcvars_vswhere_yoksa_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    """vswhere yoksa MSVC vcvars bulunamaz."""
+    monkeypatch.setattr(komutlar.shutil, "which", lambda ad: None)
+    assert komutlar._msvc_vcvars() is None
+
+
+def test_msvc_vcvars_bulunur(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """vswhere kurulum yolunu verirse vcvars64.bat döner."""
+    vcvars = tmp_path / "VC" / "Auxiliary" / "Build" / "vcvars64.bat"
+    vcvars.parent.mkdir(parents=True)
+    vcvars.write_text("@echo off\n", encoding="utf-8")
+
+    class Sonuc:
+        returncode = 0
+        stdout = str(tmp_path) + "\n"
+
+    monkeypatch.setattr(komutlar.shutil, "which", lambda ad: "vswhere.exe")
+    monkeypatch.setattr(komutlar.subprocess, "run", lambda komut, **kwargs: Sonuc())
+    assert komutlar._msvc_vcvars() == str(vcvars)
+
+
+def test_msvc_ortami_ciktidan_okur(monkeypatch: pytest.MonkeyPatch) -> None:
+    """vcvars çıktısındaki ortam değişkenleri büyük harfe çevrilerek alınır."""
+    class Sonuc:
+        returncode = 0
+        stdout = "Path=C:\\msvc\\bin\nINCLUDE=C:\\msvc\\include\nGECERSIZ\n"
+
+    monkeypatch.setattr(komutlar.subprocess, "run", lambda komut, **kwargs: Sonuc())
+    ortam = komutlar._msvc_ortami(r"C:\fake\vcvars64.bat")
+    assert ortam is not None
+    assert ortam["PATH"].startswith("C:\\msvc\\bin")
+    assert ortam["INCLUDE"] == "C:\\msvc\\include"
+
+
+def test_msvc_ortami_basarisizsa_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    """vcvars başarısız olursa ortam döndürülmez."""
+    class Sonuc:
+        returncode = 1
+        stdout = ""
+
+    monkeypatch.setattr(komutlar.subprocess, "run", lambda komut, **kwargs: Sonuc())
+    assert komutlar._msvc_ortami("vcvars") is None
+
+
+# ── parsc önbelleği ──────────────────────────────────────────────────────
+
+def test_onbellek_etkin_durumlar(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Önbellek normal koşuda açık, pytest altında kapalıdır."""
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    monkeypatch.delitem(sys.modules, "pytest", raising=False)
+    assert komutlar._onbellek_etkin() is True
+    monkeypatch.setitem(sys.modules, "pytest", pytest)
+    assert komutlar._onbellek_etkin() is False
+
+
+def test_parsc_onbellek_dizini(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Önbellek dizini geçici dizin altında sabit adla oluşur."""
+    monkeypatch.setattr(komutlar.tempfile, "gettempdir", lambda: str(tmp_path))
+    assert komutlar._parsc_onbellek_dizini() == tmp_path / komutlar.PARSC_ONBELLEK_ADI
+
+
+def test_parsc_kaynak_ozeti_deterministik(tmp_path) -> None:
+    """Kaynak özeti içerik değişince değişir, aksi halde sabittir."""
+    (tmp_path / "a.c").write_text("int a;\n", encoding="utf-8")
+    (tmp_path / "b.h").write_text("#define B 1\n", encoding="utf-8")
+    ozet = komutlar._parsc_kaynak_ozeti(tmp_path)
+    assert ozet == komutlar._parsc_kaynak_ozeti(tmp_path)
+    assert len(ozet) == 16 and all(c in "0123456789abcdef" for c in ozet)
+    (tmp_path / "a.c").write_text("int a = 2;\n", encoding="utf-8")
+    assert komutlar._parsc_kaynak_ozeti(tmp_path) != ozet
+
+
+def test_arac_zinciri_etiketi() -> None:
+    """Etiket yerel derleyici ile WSL araç zincirini ayırır."""
+    assert komutlar._arac_zinciri_etiketi(None, "pars-ubuntu") == "wsl-pars-ubuntu"
+    etiket = komutlar._arac_zinciri_etiketi(r"C:\msys64\mingw64\bin\gcc.exe", None)
+    assert etiket == f"gcc-{sys.platform}"
+
+
+def test_onbellek_gecerli_dosya_kontrolleri(tmp_path) -> None:
+    """Olmayan ya da boş dosya önbellek için geçerli değildir."""
+    hedef = tmp_path / "parsc"
+    assert komutlar._onbellek_gecerli(hedef, None) is False
+    hedef.write_bytes(b"")
+    assert komutlar._onbellek_gecerli(hedef, None) is False
+
+
+def test_onbellek_gecerli_calistirilabilir(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Çalıştırılabilir önbellek ikilisi geçerli sayılır."""
+    hedef = tmp_path / "parsc"
+    hedef.write_bytes(b"ikili")
+    monkeypatch.setattr(
+        komutlar.subprocess,
+        "run",
+        lambda komut, **kwargs: subprocess.CompletedProcess(komut, 0),
+    )
+    assert komutlar._onbellek_gecerli(hedef, None) is True
+
+
+def test_onbellek_gecerli_wsl_ile(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """WSL dağıtımı verilince ikili wsl üzerinden sınanır."""
+    hedef = tmp_path / "parsc"
+    hedef.write_bytes(b"ikili")
+    calistirilan: list[list[str]] = []
+
+    def sahte_run(komut, **kwargs):
+        calistirilan.append(komut)
+        return subprocess.CompletedProcess(komut, 0)
+
+    monkeypatch.setattr(komutlar.subprocess, "run", sahte_run)
+    assert komutlar._onbellek_gecerli(hedef, "pars-ubuntu") is True
+    assert calistirilan[0][:4] == ["wsl", "-d", "pars-ubuntu", "--"]
+
+
+def test_onbellek_gecerli_zaman_asiminda_false(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """İkili yanıt vermezse önbellek geçersiz sayılır."""
+    hedef = tmp_path / "parsc"
+    hedef.write_bytes(b"ikili")
+
+    def sahte_run(komut, **kwargs):
+        raise subprocess.TimeoutExpired(komut, 60)
+
+    monkeypatch.setattr(komutlar.subprocess, "run", sahte_run)
+    assert komutlar._onbellek_gecerli(hedef, None) is False
+
+
+def test_onbellege_yaz_kopyalar(tmp_path) -> None:
+    """Önbelleğe yazma içeriği birebir kopyalar."""
+    kaynak = tmp_path / "parsc"
+    kaynak.write_bytes(b"ikili")
+    hedef = tmp_path / "onbellek" / "parsc-kopya"
+    komutlar._onbellege_yaz(kaynak, hedef)
+    assert hedef.read_bytes() == b"ikili"
+
+
+def test_onbellege_yaz_hatayi_yutar(tmp_path) -> None:
+    """Kopyalama başarısız olsa bile önbellek yazımı istisna fırlatmaz."""
+    kaynak = tmp_path / "parsc"
+    kaynak.write_bytes(b"ikili")
+    engel = tmp_path / "engel"
+    engel.write_text("dosya", encoding="utf-8")
+    komutlar._onbellege_yaz(kaynak, engel / "alt" / "parsc")
+
+
+def test_derle_native_msvc_yolu(tmp_path, monkeypatch: pytest.MonkeyPatch,
+                                capsys: pytest.CaptureFixture[str]) -> None:
+    """MSVC bulunduğunda vcvars ortamıyla derlenir ve .exe hedefi çözülür."""
+    dosya = tmp_path / "p.pars"
+    dosya.write_text("yaz(1)\n", encoding="utf-8")
+    hedef = tmp_path / "program"
+    calistirilan: list[list[str]] = []
+
+    def sahte_run(komut, **kwargs):
+        calistirilan.append(komut)
+        Path(str(hedef) + ".exe").write_bytes(b"MZ")
+        return subprocess.CompletedProcess(komut, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(komutlar, "_yerel_derleyici", lambda: "cl")
+    monkeypatch.setattr(komutlar, "_msvc_vcvars", lambda: r"C:\VS\vcvars64.bat")
+    monkeypatch.setattr(komutlar, "_msvc_ortami", lambda vcvars: {"PATH": r"C:\VS\bin"})
+    monkeypatch.setattr(komutlar.shutil, "which", lambda ad, *a, **k: None)
+    monkeypatch.setattr(komutlar.subprocess, "run", sahte_run)
+    komutlar._derle_native(str(dosya), str(hedef))
+    assert len(calistirilan) == 3
+    assert calistirilan[0][0] == "cl"
+    assert "program.exe" in capsys.readouterr().out
+
+
+def test_derle_native_onbellek_isabeti(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Önbellekte geçerli parsc varsa yeniden derlenmez."""
+    dosya = tmp_path / "p.pars"
+    dosya.write_text("yaz(1)\n", encoding="utf-8")
+    calistirilan: list[list[str]] = []
+
+    def sahte_run(komut, **kwargs):
+        calistirilan.append(komut)
+        return subprocess.CompletedProcess(komut, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(komutlar, "_onbellek_etkin", lambda: True)
+    monkeypatch.setattr(komutlar, "_parsc_onbellek_dizini", lambda: tmp_path)
+    monkeypatch.setattr(komutlar, "_onbellek_gecerli", lambda yol, dagitim: True)
+    monkeypatch.setattr(komutlar.shutil, "copy2", lambda kaynak, hedef: None)
+    monkeypatch.setattr(komutlar, "_yerel_derleyici", lambda: "gcc")
+    monkeypatch.setattr(komutlar.subprocess, "run", sahte_run)
+    komutlar._derle_native(str(dosya), str(tmp_path / "p"))
+    # parsc derlemesi önbellekten geldiği için yalnızca PARS -> C ve C -> ikili çalışır.
+    assert len(calistirilan) == 2
+
+
+def test_vsix_snippet_icerir() -> None:
+    """VSIX paketi varsa snippet katkısı paket içinde olmalı."""
+    import zipfile
+
+    proje_koku = Path(__file__).resolve().parents[1]
+    paketler = sorted((proje_koku / "vscode-uzantisi").glob("*.vsix"))
+    if not paketler:
+        pytest.skip("VSIX paketi yok")
+    with zipfile.ZipFile(paketler[-1]) as paket:
+        adlar = paket.namelist()
+    assert any(ad.endswith("snippets/pars.json") for ad in adlar), adlar

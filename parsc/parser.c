@@ -106,7 +106,7 @@ static int satir_sonu_bekle(Ayristirici *a)
         ilerle(a);
         return 1;
     }
-    hata_ayarla(a->hata, simdiki(a)->satir, "satir sonu bekleniyordu, '%s' bulundu",
+    hata_ayarla(a->hata, simdiki(a)->satir, "satır sonu bekleniyordu, '%s' bulundu",
                 token_turu_adi(simdiki(a)->tur));
     return 0;
 }
@@ -311,7 +311,7 @@ static Dugum *temel_ayristir(Ayristirici *a)
             ilerle(a);
             return cagri_ayristir(a, t);
         }
-        hata_ayarla(a->hata, t->satir, "'%s' bir ifade konumunda kullanilamaz", t->metin);
+        hata_ayarla(a->hata, t->satir, "'%s' bir ifade konumunda kullanılamaz", t->metin);
         return NULL;
     }
     hata_ayarla(a->hata, t->satir, "ifade bekleniyordu, '%s' bulundu", token_turu_adi(t->tur));
@@ -351,14 +351,14 @@ static Dugum *birincil_ayristir(Ayristirici *a)
 
             if (ad->tur != TOKEN_TANIMLATICI) {
                 hata_ayarla(a->hata, ad->satir,
-                            "'.' sonrasi metot adi bekleniyordu, '%s' bulundu",
+                            "'.' sonrası metot adı bekleniyordu, '%s' bulundu",
                             token_turu_adi(ad->tur));
                 dugumu_serbest_birak(d);
                 return NULL;
             }
             ilerle(a);
             if (!kontrol(a, TOKEN_SOL_PARANTEZ)) {
-                hata_ayarla(a->hata, nokta->satir, "'.' sonrasi '(' bekleniyordu");
+                hata_ayarla(a->hata, nokta->satir, "'.' sonrası '(' bekleniyordu");
                 dugumu_serbest_birak(d);
                 return NULL;
             }
@@ -533,7 +533,7 @@ static Dugum *blok_ayristir(Ayristirici *a)
     Dugum *ilk = NULL;
     Dugum *son = NULL;
 
-    if (!bekle(a, TOKEN_GIRINTI, "girinti (blok govdesi)")) {
+    if (!bekle(a, TOKEN_GIRINTI, "girinti (blok gövdesi)")) {
         return NULL;
     }
     for (;;) {
@@ -695,7 +695,7 @@ static Dugum *fonksiyon_ayristir(Ayristirici *a)
     const Token *ad = simdiki(a);
 
     if (ad->tur != TOKEN_TANIMLATICI) {
-        hata_ayarla(a->hata, ad->satir, "fonksiyon adi bekleniyordu, '%s' bulundu",
+        hata_ayarla(a->hata, ad->satir, "fonksiyon adı bekleniyordu, '%s' bulundu",
                     token_turu_adi(ad->tur));
         dugumu_serbest_birak(d);
         return NULL;
@@ -712,7 +712,7 @@ static Dugum *fonksiyon_ayristir(Ayristirici *a)
             Dugum *param;
 
             if (p->tur != TOKEN_TANIMLATICI) {
-                hata_ayarla(a->hata, p->satir, "parametre adi bekleniyordu, '%s' bulundu",
+                hata_ayarla(a->hata, p->satir, "parametre adı bekleniyordu, '%s' bulundu",
                             token_turu_adi(p->tur));
                 dugumu_serbest_birak(ilk);
                 dugumu_serbest_birak(d);
@@ -776,7 +776,7 @@ static Dugum *icin_ayristir(Ayristirici *a)
 
     if (ad->tur != TOKEN_TANIMLATICI) {
         hata_ayarla(a->hata, ad->satir,
-                    "dongu degiskeni adi bekleniyordu, '%s' bulundu",
+                    "döngü değişkeni adı bekleniyordu, '%s' bulundu",
                     token_turu_adi(ad->tur));
         dugumu_serbest_birak(d);
         return NULL;
@@ -822,6 +822,43 @@ static Dugum *kir_ayristir(Ayristirici *a, DugumTuru tur)
     return d;
 }
 
+static Dugum *genel_ayristir(Ayristirici *a)
+{
+    const Token *anahtar = ilerle(a);
+    Dugum *d = dugum_olustur(DUGUM_GENEL, anahtar->satir);
+    Dugum *ilk = NULL;
+    Dugum *son = NULL;
+
+    for (;;) {
+        const Token *ad = simdiki(a);
+        Dugum *oge;
+
+        if (ad->tur != TOKEN_TANIMLATICI) {
+            hata_ayarla(a->hata, ad->satir,
+                        "genel sonrası değişken adı bekleniyordu, '%s' bulundu",
+                        token_turu_adi(ad->tur));
+            dugumu_serbest_birak(ilk);
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+        ilerle(a);
+        oge = dugum_olustur(DUGUM_DEGISKEN, ad->satir);
+        oge->metin = metin_kopyala(ad->metin);
+        listeye_ekle(&ilk, &son, oge);
+        if (kontrol(a, TOKEN_VIRGUL)) {
+            ilerle(a);
+            continue;
+        }
+        break;
+    }
+    d->argumanlar = ilk;
+    if (!satir_sonu_bekle(a)) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    return d;
+}
+
 static Dugum *deyim_ayristir(Ayristirici *a)
 {
     const Token *t = simdiki(a);
@@ -845,12 +882,15 @@ static Dugum *deyim_ayristir(Ayristirici *a)
             d->sol = ifade;
             return d;
         }
-        hata_ayarla(a->hata, t->satir, "tanimlayicidan sonra '=' bekleniyordu");
+        hata_ayarla(a->hata, t->satir, "tanımlayıcıdan sonra '=' bekleniyordu");
         return NULL;
     }
     if (t->tur == TOKEN_ANAHTAR && t->metin != NULL) {
         if (strcmp(t->metin, "yaz") == 0) {
             return yaz_ayristir(a);
+        }
+        if (strcmp(t->metin, "genel") == 0) {
+            return genel_ayristir(a);
         }
         if (strcmp(t->metin, "eğer") == 0) {
             return eger_ayristir(a);
@@ -874,10 +914,10 @@ static Dugum *deyim_ayristir(Ayristirici *a)
             return kir_ayristir(a, DUGUM_DEVAM);
         }
         if (strcmp(t->metin, "değilse") == 0) {
-            hata_ayarla(a->hata, t->satir, "beklenmeyen 'değilse' (once bir 'eğer' blogu gerekir)");
+            hata_ayarla(a->hata, t->satir, "beklenmeyen 'değilse' (önce bir 'eğer' bloğu gerekir)");
             return NULL;
         }
-        hata_ayarla(a->hata, t->satir, "'%s' henuz parsc cekirdeginde desteklenmiyor", t->metin);
+        hata_ayarla(a->hata, t->satir, "'%s' henüz parsc çekirdeğinde desteklenmiyor", t->metin);
         return NULL;
     }
     if (t->tur == TOKEN_GIRINTI) {

@@ -1,4 +1,4 @@
-"""Standart kütüphane duman testleri: 28 modül yüklenir + temel çağrılar."""
+"""Standart kütüphane duman testleri: 34 modül yüklenir + temel çağrılar."""
 
 import importlib
 
@@ -10,6 +10,7 @@ MODULLER = [
     'sistem', 'isletim', 'surec', 'iplik', 'gunluk', 'rastgele',
     'sifreleme', 'sikistirma', 'sayi', 'kopya', 'veri', 'veri_siniflari',
     'ag', 'veritabani', 'arguman', 'deneme', 'kopru',
+    'ikili_arama', 'islemci', 'karmasik', 'kesir', 'oncelikli_kuyruk', 'ondalik',
 ]
 
 
@@ -66,3 +67,12 @@ def test_zaman_temel():
 def test_kopru_turkce_ad():
     from pars.standart import kopru
     assert kopru.turkce_ad('status_code') == 'durum_kodu'
+
+
+def test_all_listesi_dosyalarla_eslesir():
+    from pathlib import Path
+    import pars.standart as standart
+    assert len(standart.__all__) == 34
+    dizin = Path(standart.__file__).parent
+    dosyalar = {p.stem for p in dizin.glob('*.py')} - {'__init__'}
+    assert set(standart.__all__) == dosyalar

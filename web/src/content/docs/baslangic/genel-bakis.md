@@ -14,9 +14,9 @@ kullanılabilir.
 - Python 3.10+ uyumluluğu ve tüm Python kütüphaneleri
 - Türkçe hata mesajları ve ipuçları
 - Etkileşimli REPL
-- 28 modüllü Türkçe standart kütüphane
+- 34 modüllü Türkçe standart kütüphane
 - `parskur` (pip yerine) ve `parspy` (python yerine)
-- 31 örnek program
+- 33 örnek program
 
 ## Kısa bir örnek
 

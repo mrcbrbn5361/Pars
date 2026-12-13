@@ -4,6 +4,12 @@
 > Tarih: 2026-12-09
 > Kapsam: PARS dili + resmî web sitesi + paket indeksi
 
+> **Güncel durum notu (2026-12-13):** Bu belge 1.0.3 sürüm planıdır ve
+> tarihsel kayıt olarak korunur. Bugünkü sürüm 1.0.4'tür; standart kütüphane
+> **34 modüldür**, `ornekler/` altında **33** `.pars` programı ve **10**
+> `.kolay` çocuk örneği bulunur. Metin içindeki "28 modül" gibi ifadeler
+> planın yazıldığı döneme aittir.
+
 ---
 
 ## 0. Yönetici Özeti

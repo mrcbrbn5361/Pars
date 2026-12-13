@@ -1,6 +1,6 @@
 # Örnekler
 
-PARS ile yazılmış 31 örnek program (`ornekler/*.pars`) ve 10 çocuk örneği
+PARS ile yazılmış 33 örnek program (`ornekler/*.pars`) ve 10 çocuk örneği
 (`ornekler/cocuklar/*.kolay`).
 
 ## 01 — Merhaba Dünya

@@ -9,7 +9,8 @@ PARS, Türkçe adlarla 34 standart modül sunar:
 `yinelenebilirler`, `fonksiyonel`, `dosya`, `yol`, `zaman`, `takvim`,
 `sistem`, `isletim`, `surec`, `iplik`, `gunluk`, `rastgele`, `sifreleme`,
 `sikistirma`, `sayi`, `kopya`, `veri`, `veri_siniflari`, `ag`, `veritabani`,
-`arguman`, `deneme`, `kopru`.
+`arguman`, `deneme`, `kopru`, `ikili_arama`, `islemci`, `karmasik`, `kesir`,
+`oncelikli_kuyruk`, `ondalik`.
 
 ## Örnek
 

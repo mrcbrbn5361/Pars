@@ -10,7 +10,7 @@ PARS'ın dil yapısına hızlı başvuru.
 - [Anahtar Kelimeler](anahtar-kelimeler/) — PARS ↔ Python karşılıkları
 - [Operatörler ve Değerler](operatorler/) — mantıksal operatörler, sabitler
 - [Yerleşik Fonksiyonlar](yerlesik-fonksiyonlar/) — hazır gelen fonksiyonlar
-- [Standart Kütüphane](standart-kutuphane/) — 28 Türkçe modül
+- [Standart Kütüphane](standart-kutuphane/) — 34 Türkçe modül
 
 Daha ayrıntılı anlatım için depodaki `dokuman/SOZDIZIMI_REHBERI.md` ve
 `dokuman/BUILTIN_FONKSIYONLAR.md` dosyalarına bakabilirsin.

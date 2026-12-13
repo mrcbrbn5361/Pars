@@ -154,13 +154,14 @@ ile açık("veri.txt", "w") olarak f:
 
 ASCII alternatifleri de geçerlidir (`tam_sayi`, `sirala` …).
 
-## 6. Standart kütüphane (28 modül)
+## 6. Standart kütüphane (34 modül)
 
 `matematik`, `istatistik`, `metin`, `liste`, `koleksiyonlar`,
 `yinelenebilirler`, `fonksiyonel`, `dosya`, `yol`, `zaman`, `takvim`,
 `sistem`, `isletim`, `surec`, `iplik`, `gunluk`, `rastgele`, `sifreleme`,
 `sikistirma`, `sayi`, `kopya`, `veri`, `veri_siniflari`, `ag`, `veritabani`,
-`arguman`, `deneme`, `kopru`.
+`arguman`, `deneme`, `kopru`, `ikili_arama`, `islemci`, `karmasik`, `kesir`,
+`oncelikli_kuyruk`, `ondalik`.
 
 ```pars
 içe_aktar matematik

@@ -21,12 +21,14 @@ Kullanım:
   pars çalıştır <komut>      → Sistem komutu çalıştır
 """
 
+import argparse
+import hashlib
+import os
 import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
-import argparse
 from pathlib import Path
 
 from pars import __version__
@@ -239,11 +241,92 @@ def _wsl_dagitimi() -> str | None:
     return None
 
 
+# Windows'ta yaygın derleyici konumları
+_VSWHERE_YOLU = r"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
+_MINGW_ADAYLARI = (
+    r"C:\msys64\mingw64\bin\gcc.exe",
+    r"C:\msys64\ucrt64\bin\gcc.exe",
+    r"C:\msys64\clang64\bin\clang.exe",
+    r"C:\mingw64\bin\gcc.exe",
+    r"C:\mingw32\bin\gcc.exe",
+)
+
+
+def _mingw_derleyicisi() -> str | None:
+    """MinGW-w64 derleyicisini yaygın kurulum konumlarında arar."""
+    adaylar = list(_MINGW_ADAYLARI)
+    for kok in (r"C:\Program Files\mingw-w64", r"C:\Program Files (x86)\mingw-w64"):
+        try:
+            adaylar.extend(
+                str(yol) for yol in sorted(Path(kok).glob(r"*\mingw64\bin\gcc.exe"))
+            )
+        except OSError:
+            continue
+    for aday in adaylar:
+        if shutil.which(aday) is not None:
+            return aday
+    return None
+
+
+def _msvc_vcvars() -> str | None:
+    """MSVC kuruluysa vcvars64.bat yolunu döndürür."""
+    vswhere = shutil.which(_VSWHERE_YOLU) or shutil.which("vswhere")
+    if vswhere is None:
+        return None
+    try:
+        sonuc = subprocess.run(
+            [vswhere, "-latest", "-products", "*",
+             "-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+             "-property", "installationPath"],
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if sonuc.returncode != 0 or not sonuc.stdout:
+        return None
+    for satir in sonuc.stdout.splitlines():
+        aday = satir.strip()
+        vcvars = Path(aday) / "VC" / "Auxiliary" / "Build" / "vcvars64.bat"
+        if aday and vcvars.is_file():
+            return str(vcvars)
+    return None
+
+
+def _msvc_ortami(vcvars: str) -> dict[str, str] | None:
+    """vcvars64.bat sonrası ortamı (PATH, INCLUDE, LIB...) döndürür."""
+    try:
+        sonuc = subprocess.run(
+            ["cmd", "/c", "call", vcvars, ">nul", "&&", "set"],
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if sonuc.returncode != 0:
+        return None
+    # Windows ortam değişkenleri büyük/küçük harfe duyarsızdır; "Path"/"PATH"
+    # çiftlenmesini önlemek için anahtarları tek biçime getir.
+    ortam = {ad.upper(): deger for ad, deger in os.environ.items()}
+    for satir in (sonuc.stdout or "").splitlines():
+        ad, ayirac, deger = satir.partition("=")
+        if ayirac and ad:
+            ortam[ad.upper()] = deger
+    return ortam
+
+
 def _yerel_derleyici() -> str | None:
-    """PATH'teki yerel C derleyicisini döndürür (varsa)."""
-    for ad in ("cc", "gcc", "clang"):
+    """Kullanılabilir yerel C derleyicisini döndürür (varsa).
+
+    Sıra: PATH (cc/gcc/clang/cl/zig) → MinGW-w64 konumları → MSVC (vswhere).
+    MSVC bulunduğunda "cl" döner; derleme vcvars64 ortamıyla yapılır.
+    """
+    for ad in ("cc", "gcc", "clang", "cl", "zig"):
         if shutil.which(ad) is not None:
             return ad
+    mingw = _mingw_derleyicisi()
+    if mingw is not None:
+        return mingw
+    if _msvc_vcvars() is not None:
+        return "cl"
     return None
 
 
@@ -258,6 +341,68 @@ def _wsl_yolu(yol: str | Path) -> str:
 def _parsc_dizini() -> Path:
     """Depodaki parsc C kaynak dizinini bulur."""
     return Path(__file__).resolve().parents[2] / "parsc"
+
+
+PARSC_ONBELLEK_ADI = "pars-parsc-onbellek"
+
+
+def _onbellek_etkin() -> bool:
+    """Birim testleri alt süreçleri taklit ettiğinden önbellek testte kapalı."""
+    return "PYTEST_CURRENT_TEST" not in os.environ and "pytest" not in sys.modules
+
+
+def _parsc_onbellek_dizini() -> Path:
+    """parsc ikililerinin önbelleklendiği kullanıcı geçici dizini."""
+    return Path(tempfile.gettempdir()) / PARSC_ONBELLEK_ADI
+
+
+def _parsc_kaynak_ozeti(parsc_dizini: Path) -> str:
+    """parsc'nin tüm .c/.h dosyalarının içerik özeti (sha256, kısaltılmış)."""
+    ozet = hashlib.sha256()
+    for dosya in sorted(parsc_dizini.glob("*.c")) + sorted(parsc_dizini.glob("*.h")):
+        ozet.update(dosya.name.encode("utf-8"))
+        ozet.update(dosya.read_bytes())
+    return ozet.hexdigest()[:16]
+
+
+def _arac_zinciri_etiketi(derleyici: str | None, dagitim: str | None) -> str:
+    """Önbellek anahtarına araç zincirini ekler (yerel gcc/cl ile WSL karışmasın)."""
+    if derleyici is None:
+        return f"wsl-{dagitim}"
+    ad = Path(derleyici).name.lower()
+    if ad.endswith(".exe"):
+        ad = ad[:-4]
+    return f"{ad}-{sys.platform}"
+
+
+def _onbellek_gecerli(yol: Path, dagitim: str | None) -> bool:
+    """Önbellekteki parsc ikilisi mevcut ve çalıştırılabilir mi?"""
+    try:
+        if not yol.is_file() or yol.stat().st_size == 0:
+            return False
+    except OSError:
+        return False
+    try:
+        if dagitim is not None:
+            sonuc = subprocess.run(
+                ["wsl", "-d", dagitim, "--", _wsl_yolu(yol), "-h"],
+                capture_output=True, timeout=60)
+        else:
+            sonuc = subprocess.run([str(yol), "-h"], capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return sonuc.returncode == 0
+
+
+def _onbellege_yaz(ikili: Path, hedef: Path) -> None:
+    """Derlenen parsc ikilisini önbelleğe atomik olarak kopyalar."""
+    try:
+        hedef.parent.mkdir(parents=True, exist_ok=True)
+        gecici = hedef.with_name(hedef.name + ".tmp")
+        shutil.copy2(ikili, gecici)
+        os.replace(gecici, hedef)
+    except OSError:
+        pass
 
 
 def _derle_native(dosya_yolu: str, hedef: str | None = None) -> None:
@@ -277,7 +422,7 @@ def _derle_native(dosya_yolu: str, hedef: str | None = None) -> None:
     if derleyici is None and dagitim is None:
         print(
             'Native derleme için C derleyicisi bulunamadı. '
-            'Windows\'ta WSL (pars-ubuntu) ve gcc gerekir.',
+            'Windows\'ta MSVC, MinGW veya WSL (pars-ubuntu) gcc gerekir.',
             file=sys.stderr,
         )
         sys.exit(1)
@@ -290,12 +435,32 @@ def _derle_native(dosya_yolu: str, hedef: str | None = None) -> None:
         parsc_adi = "parsc.exe" if derleyici is not None and sys.platform == "win32" else "parsc"
         parsc_ikili = gecici / parsc_adi
         c_dosyasi = gecici / "uretilen.c"
+        gecici_wsl = shlex.quote(_wsl_yolu(gecici))
 
-        def calistir(komut: list[str], aciklama: str) -> None:
+        def wsl(komut: str) -> list[str]:
+            assert dagitim is not None
+            return ["wsl", "-d", dagitim, "--", "bash", "-c", komut]
+
+        derleyici_adi = Path(derleyici).name.lower() if derleyici is not None else ""
+        msvc = derleyici_adi in ("cl", "cl.exe")
+        msvc_ortami = None
+        msvc_derleyici = derleyici
+        if msvc:
+            vcvars = _msvc_vcvars()
+            if vcvars is not None:
+                msvc_ortami = _msvc_ortami(vcvars)
+                if msvc_ortami is not None:
+                    msvc_derleyici = (
+                        shutil.which("cl", path=msvc_ortami.get("PATH", ""))
+                        or derleyici
+                    )
+
+        def calistir(komut: list[str], aciklama: str, cwd: str | None = None,
+                     env: dict[str, str] | None = None) -> None:
             try:
                 sonuc = subprocess.run(
                     komut, capture_output=True, text=True, encoding="utf-8",
-                    errors="replace", timeout=PARSC_ZAMAN_ASIMI)
+                    errors="replace", timeout=PARSC_ZAMAN_ASIMI, cwd=cwd, env=env)
             except subprocess.TimeoutExpired:
                 print(f'Native derleme zaman aşımına uğradı: {aciklama}',
                       file=sys.stderr)
@@ -307,29 +472,70 @@ def _derle_native(dosya_yolu: str, hedef: str | None = None) -> None:
                     print(ayrinti, file=sys.stderr)
                 sys.exit(1)
 
-        if derleyici is not None:
-            calistir([derleyici, "-std=c11", "-O2",
-                      *map(str, kaynaklar), "-o", str(parsc_ikili)],
-                     "parsc derleniyor")
-            calistir([str(parsc_ikili), str(kaynak), "-o", str(c_dosyasi)],
-                     "PARS -> C")
-            calistir([derleyici, "-std=c11", "-O2", str(c_dosyasi),
-                      "-o", str(hedef_yolu)], "C -> ikili")
+        # parsc ikilisi: kaynak içerik özeti + araç zinciri anahtarıyla önbelleklenir.
+        onbellek_ikili = None
+        if _onbellek_etkin():
+            etiket = _arac_zinciri_etiketi(derleyici, dagitim)
+            uzanti = ".exe" if parsc_adi.endswith(".exe") else ""
+            onbellek_ikili = (
+                _parsc_onbellek_dizini()
+                / f"parsc-{_parsc_kaynak_ozeti(parsc_dizini)}-{etiket}{uzanti}"
+            )
+
+        if onbellek_ikili is not None and _onbellek_gecerli(onbellek_ikili, dagitim):
+            shutil.copy2(onbellek_ikili, parsc_ikili)
         else:
-            assert dagitim is not None  # yukarida ikisinin de yoklugu elendi
+            if derleyici is not None:
+                derleyici_komutu = [derleyici]
+                if derleyici_adi in ("zig", "zig.exe"):
+                    derleyici_komutu.append("cc")
+                if msvc:
+                    # parsc ayrıştırıcısı MSVC'nin varsayılan 1 MB yığınını aşar.
+                    msvc_komutu = [
+                        str(msvc_derleyici), "/nologo", "/O2", "/std:c11",
+                        *map(str, kaynaklar), f"/Fe:{parsc_ikili}",
+                        "/link", "/STACK:33554432",
+                    ]
+                    calistir(msvc_komutu, "parsc derleniyor (MSVC)",
+                             cwd=str(gecici), env=msvc_ortami)
+                else:
+                    calistir([*derleyici_komutu, "-std=c11", "-O2",
+                              *map(str, kaynaklar), "-o", str(parsc_ikili)],
+                             "parsc derleniyor")
+            else:
+                kaynaklar_wsl = " ".join(shlex.quote(_wsl_yolu(k)) for k in kaynaklar)
+                calistir(wsl(
+                    f"cd {gecici_wsl} && gcc -std=c11 -O2 {kaynaklar_wsl} -o parsc"
+                ), "parsc derleniyor (WSL)")
+            if onbellek_ikili is not None:
+                _onbellege_yaz(parsc_ikili, onbellek_ikili)
 
-            def wsl(komut: str) -> list[str]:
-                return ["wsl", "-d", dagitim, "--", "bash", "-c", komut]
-
-            gecici_wsl = shlex.quote(_wsl_yolu(gecici))
-            kaynaklar_wsl = " ".join(shlex.quote(_wsl_yolu(k)) for k in kaynaklar)
-            calistir(wsl(
-                f"cd {gecici_wsl} && gcc -std=c11 -O2 {kaynaklar_wsl} -o parsc"
-            ), "parsc derleniyor (WSL)")
+        if derleyici is not None:
+            calistir([str(parsc_ikili), str(kaynak), "-o", str(c_dosyasi)], "PARS -> C")
+        else:
             calistir(wsl(
                 f"cd {gecici_wsl} && ./parsc {shlex.quote(_wsl_yolu(kaynak))} "
                 f"-o uretilen.c"
             ), "PARS -> C (WSL)")
+
+        if derleyici is not None:
+            if msvc:
+                msvc_komutu = [str(msvc_derleyici), "/nologo", "/O2",
+                               str(c_dosyasi), f"/Fe:{hedef_yolu}"]
+                calistir(msvc_komutu, "C -> ikili (MSVC)",
+                         cwd=str(gecici), env=msvc_ortami)
+                if not hedef_yolu.exists():
+                    # cl, uzantısız /Fe hedefine .exe ekleyebilir.
+                    alternatif = Path(str(hedef_yolu) + ".exe")
+                    if alternatif.exists():
+                        hedef_yolu = alternatif
+            else:
+                derleyici_komutu = [derleyici]
+                if derleyici_adi in ("zig", "zig.exe"):
+                    derleyici_komutu.append("cc")
+                calistir([*derleyici_komutu, "-std=c11", "-O2", str(c_dosyasi),
+                          "-o", str(hedef_yolu)], "C -> ikili")
+        else:
             calistir(wsl(
                 f"cd {gecici_wsl} && gcc -std=c11 -O2 uretilen.c "
                 f"-o {shlex.quote(_wsl_yolu(hedef_yolu))}"
@@ -337,7 +543,7 @@ def _derle_native(dosya_yolu: str, hedef: str | None = None) -> None:
     finally:
         shutil.rmtree(gecici, ignore_errors=True)
 
-    print(f'Native derlendi: {hedef}')
+    print(f'Native derlendi: {hedef_yolu}')
     if dagitim is not None:
         print(f'Not: üretilen ikili Linux (ELF). Çalıştırmak için: '
               f'wsl -d {dagitim} -e {_wsl_yolu(hedef_yolu)}')
@@ -571,7 +777,6 @@ def _ortami_hazirla() -> None:
         except (AttributeError, ValueError):
             pass
     try:
-        import os
         from pars.cekirdek.ice_aktarma import kur, yol_ekle
         kur()
         yol_ekle(os.getcwd())

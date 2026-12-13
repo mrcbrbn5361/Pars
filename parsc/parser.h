@@ -15,6 +15,7 @@ typedef enum {
     DUGUM_IKILI_ISLEM,
     DUGUM_TEKLI_EKSI,
     DUGUM_ATAMA,
+    DUGUM_GENEL,
     DUGUM_YAZ,
     DUGUM_EGER,
     DUGUM_IKEN,

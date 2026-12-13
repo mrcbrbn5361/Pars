@@ -79,10 +79,11 @@ pars dosya.py               # Python dosyasını çalıştırma
 
 ## Standart kütüphanede neler var?
 
-v1.0.1 ile 28 modül: matematik, istatistik, metin, liste, koleksiyonlar,
-yinelenebilirler, fonksiyonel, dosya, yol, zaman, takvim, sistem, isletim,
-surec, iplik, gunluk, rastgele, sifreleme, sikistirma, sayi, kopya, veri,
-veri_siniflari, ag, veritabani, arguman, deneme, kopru.
+1.0.4 itibarıyla 34 modül (v1.0.1'de 28 modül vardı): matematik, istatistik,
+metin, liste, koleksiyonlar, yinelenebilirler, fonksiyonel, dosya, yol, zaman,
+takvim, sistem, isletim, surec, iplik, gunluk, rastgele, sifreleme, sikistirma,
+sayi, kopya, veri, veri_siniflari, ag, veritabani, arguman, deneme, kopru,
+ikili_arama, islemci, karmasik, kesir, oncelikli_kuyruk, ondalik.
 
 ## PARS ücretsiz mi?
 

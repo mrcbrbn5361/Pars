@@ -24,7 +24,7 @@ deposundaki orijinal çalışmadan devralınmış ve geliştirilmeye devam
 edilmektedir. Orijinal proje sahibi: **Omerfaruk Aydın** (Omerfaruk-aydn).
 
 Sürüm **1.0.1** ile birlikte çekirdek hatalar giderildi, standart
-kütüphane 10 modülden 28 modüle çıkarıldı ve `pip`/`python` yerine
+kütüphane 10 modülden 28 modüle çıkarıldı (1.0.4 itibarıyla 34 modül) ve `pip`/`python` yerine
 kendi komutları (`parskur`, `parskopru` vb.) eklendi. PARS kaynak
 uzantısı artık **`.pars`** (eski `.prs` uyumlu). Python kütüphanelerini
 Türkçe sözdizimine uyarlayan bir **köprü** sistemi de eklendi.
@@ -145,7 +145,7 @@ yaz(np.mean(a))
 
 Kurulum: `parskur yükle numpy pandas flask`
 
-## Standart Kütüphane (28 modül)
+## Standart Kütüphane (34 modül)
 
 | Modül | Açıklama |
 |---|---|
@@ -153,9 +153,12 @@ Kurulum: `parskur yükle numpy pandas flask`
 | `istatistik` | Ortalama, medyan, varyans, korelasyon, regresyon |
 | `metin` | Metin işlemleri, regex, slug, HTML, benzerlik |
 | `liste` | Liste/sözlük/küme yardımcıları, pencereler |
+| `ikili_arama` | bisect: sıralı listede arama ve ekleme |
 | `koleksiyonlar` | Counter, deque, namedtuple, ChainMap |
+| `oncelikli_kuyruk` | heapq: yığın/öncelikli kuyruk |
 | `yinelenebilirler` | itertools: kombinasyon, permütasyon, zincir |
 | `fonksiyonel` | partial, reduce, lru_cache, pipe |
+| `islemci` | operator: topla, çıkar, çarp, böl, karşılaştırma |
 | `dosya` | Dosya G/Ç, JSON, CSV |
 | `yol` | pathlib: yol nesneleri ve dosya işlemleri |
 | `zaman` | Tarih/saat, biçimlendirme, süre ölçümü |
@@ -169,6 +172,9 @@ Kurulum: `parskur yükle numpy pandas flask`
 | `sifreleme` / `şifreleme` | hashlib, hmac, base64, UUID |
 | `sikistirma` / `sıkıştırma` | gzip, zlib, zip, tar arşivleri |
 | `sayi` / `sayı` | Decimal, Fraction, kesin hesaplama |
+| `karmasik` | cmath: karmaşık kök, faz açısı, kutupsal |
+| `kesir` | fractions: kesir oluşturma ve işlemler |
+| `ondalik` | decimal: ondalık hassasiyet ayarı |
 | `kopya` | Sığ/derin kopya |
 | `veri` | JSON/CSV/pickle/base64 |
 | `veri_siniflari` / `veri_sınıfları` | dataclasses |
@@ -186,7 +192,7 @@ yaz(matematik.asal_mi(97))              # doğru
 yaz(koleksiyonlar.en_sik("pars gibi pars"))  # pars
 ```
 
-## Örnekler (31 program)
+## Örnekler (33 program)
 
 ```bash
 pars ornekler/01_merhaba_dunya.pars

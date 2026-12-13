@@ -47,7 +47,7 @@ jobs:
 
     - name: Kapsam eşiği
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
-      run: pytest testler/ --cov=pars --cov-report=xml --cov-fail-under=81
+      run: pytest testler/ --cov=pars --cov-report=xml --cov-fail-under=84
 
     - name: Kapsam raporu yükle
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
@@ -75,3 +75,47 @@ jobs:
 
     - name: Testleri çalıştır
       run: pytest testler/ -v
+
+  parsc:
+    # Saf C11 çekirdeğini hızlıca derleyip örnek programı çalıştırır.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: parsc derle (C11, uyarılar hata)
+      run: gcc -std=c11 -Wall -Wextra -Werror parsc/*.c -o parsc
+
+    - name: Örnek PARS programını derle ve çalıştır
+      run: |
+        ./parsc ornekler/native_c11_ornek.pars -o ornek.c
+        gcc -std=c11 -O2 ornek.c -o ornek
+        ./ornek | grep -q "5! = 120"
+
+  parsc-windows:
+    # Opsiyonel: Windows runner'ında cc varsa aynı derleme denenir.
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: cc var mı
+      id: cc
+      shell: pwsh
+      run: |
+        if (Get-Command cc -ErrorAction SilentlyContinue) {
+          "var=1" >> $env:GITHUB_OUTPUT
+        } else {
+          Write-Host "cc bulunamadı; Windows parsc derlemesi atlanıyor."
+        }
+
+    - name: parsc derle
+      if: steps.cc.outputs.var == '1'
+      run: cc -std=c11 parsc/*.c -o parsc.exe
+
+    - name: Örnek PARS programını derle ve çalıştır
+      if: steps.cc.outputs.var == '1'
+      run: |
+        ./parsc.exe ornekler/native_c11_ornek.pars -o ornek.c
+        cc -std=c11 ornek.c -o ornek.exe
+        ./ornek.exe

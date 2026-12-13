@@ -54,8 +54,11 @@ mantıksal işleçler desteklenir:
 pars derle program.pars --native -o program
 ```
 
-Windows'ta yerel C derleyicisi yoksa WSL (`pars-ubuntu`) içindeki `gcc`
-kullanılır; ayrıntılar için `dokuman/PARSC_C11_DERLEYICI.md` dosyasına bakın.
+Windows'ta yerel derleyici arayışı `PATH` → MinGW-w64 → MSVC sırasıyla yapılır;
+hiçbiri yoksa WSL (`pars-ubuntu`) içindeki `gcc` kullanılır. parsc ikilisi
+kullanıcı geçici dizininde önbelleklenir; `aralık(baş, bitiş, adım)`, `genel`
+bildirimi ve ondalıklı `%` de parsc'de desteklenir. Ayrıntılar için
+`dokuman/PARSC_C11_DERLEYICI.md` dosyasına bakın.
 
 ## Otomatik dinamik çeviri köprüsü
 

@@ -19,7 +19,9 @@ Akış: **kaynak → lexer → tokenlar → parser → AST → codegen → C11 �
 
 - Tam sayı ve ondalıklı sayı sabitleri, çift tırnaklı metinler
 - Değişken atama: `x = 10`
-- Aritmetik: `+`, `-`, `*`, `/`, `%` (parantezler dahil)
+- Aritmetik: `+`, `-`, `*`, `/`, `%` (parantezler dahil); `%` tam sayı-tam sayı
+  işleminde C kalanını verir, en az biri ondalıklıysa Python'daki gibi sonuç
+  bölenin işaretini izler
 - Karşılaştırma: `==`, `!=`, `<`, `>`, `<=`, `>=`
 - Mantıksal: `ve`, `veya`, `değil`
 - Yazdırma: `yaz(...)` (birden çok argüman boşlukla ayrılır)
@@ -29,7 +31,10 @@ Akış: **kaynak → lexer → tokenlar → parser → AST → codegen → C11 �
 - Fonksiyon: `fonksiyon ad(parametreler):` ve `döndür ...`
 - Liste: `[1, 2, 3]`, indeksleme `liste[0]`, `liste.ekle(deger)`, `uzunluk(liste)`
 - Metin: birleştirme (`+`) ve `uzunluk(metin)`
-- `aralık(n)` ve `aralık(baslangıc, bitiş)`
+- `aralık(n)`, `aralık(baş, bitiş)` ve `aralık(baş, bitiş, adım)` (bitiş hariç;
+  negatif adım desteklenir, adım 0 çalışma zamanı hatasıdır)
+- `genel ad[, ad2, ...]`: fonksiyon içinden üst düzey (global) değişkene erişim
+  ve atama
 - `#` ile yorum satırları; 4 boşluklu girinti
 
 Henüz desteklenmeyen: sınıf/nesne, sözlük/küme, `içe_aktar`, f-dizeleri,
@@ -68,6 +73,25 @@ pars derle ornekler/native_c11_ornek.pars --native -o program
   `gcc` kullanılır. Bu durumda üretilen ikili Linux (ELF) olur ve
   `wsl -d pars-ubuntu -e ./program` ile çalıştırılır.
 - Windows'ta yerel `gcc`/`clang`/`cl` varsa ikili doğrudan Windows üzerinde çalışır.
+- Windows'ta yerel derleyici arayışı şu sırayla yapılır: `PATH` (`cc`, `gcc`,
+  `clang`, `cl`, `zig`) → MinGW-w64 yaygın konumları (`C:\msys64\mingw64\bin`,
+  `C:\msys64\ucrt64\bin`, `C:\mingw64\bin` vb.) → MSVC (`vswhere` ile bulunan
+  `vcvars64.bat` ortamı). MSVC 14.51 ile doğrulanmıştır.
+- MSVC ile derlerken parsc ayrıştırıcısı varsayılan 1 MB yığını aştığı için
+  bağlayıcıya `/STACK:33554432` (32 MB) verilir.
+
+### parsc ikili önbelleği
+
+`pars derle --native` her seferinde parsc'yi yeniden derlemez; derlenen ikili
+kullanıcı geçici dizininde (`%TEMP%\pars-parsc-onbellek`) saklanır:
+
+- Önbellek anahtarı = parsc `.c/.h` kaynaklarının SHA-256 özetinin ilk 16
+  karakteri + araç zinciri etiketi (ör. `gcc-win32`, `cl-win32`,
+  `wsl-pars-ubuntu`). Böylece yerel derleyici ve WSL ikilileri karışmaz.
+- Girdi kullanılmadan önce `parsc -h` ile çalıştırılabilirliği doğrulanır; yeni
+  ikili atomik olarak (geçici dosya + `os.replace`) yazılır.
+- Kaynaklar değişmediği sürece sonraki derlemeler önbellekten anında yapılır.
+- Birim testlerinde (`pytest`) önbellek kapalıdır.
 
 ## Örnek
 
@@ -110,12 +134,16 @@ Tek sayı: 7
 
 ## Hata raporlama
 
-Derleme hataları satır numarası ve Türkçe mesajla `stderr`'e yazılır; süreç
-sıfırdan farklı çıkış koduyla sonlanır. Örnek:
+Derleme hataları satır numarası ve düz Türkçe karakterli mesajla `stderr`'e
+yazılır; süreç sıfırdan farklı çıkış koduyla sonlanır. Örnek:
 
 ```
-parsc: derleme hatasi: satir 4: tanimsiz fonksiyon: 'yok'
+parsc: derleme hatası: satır 4: tanımsız fonksiyon: 'yok'
 ```
+
+Çalışma zamanı hataları da Türkçedir ve `parsc hatası:` önekiyle bildirilir:
+`parsc hatası: sıfıra bölme`, `parsc hatası: aralık adımı 0 olamaz`,
+`parsc hatası: liste indeksi sınır dışında (5)`.
 
 Testler: `testler/test_parsc_cekirdek.py` parsc'yi derleyip uçtan uca
 (lexer → C → ikili → çıktı) doğrular; `testler/test_cli_native.py` ise

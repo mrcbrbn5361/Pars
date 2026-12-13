@@ -18,7 +18,7 @@
 static const char *const ANAHTAR_SOZCUKLER[] = {
     "yaz", "eğer", "değilse", "iken", "fonksiyon", "döndür",
     "için", "içinde", "aralık", "kır", "kes", "devam_et", "devam",
-    "ve", "veya", "değil"
+    "genel", "ve", "veya", "değil"
 };
 
 typedef struct {
@@ -108,11 +108,11 @@ static int anahtar_mi(const char *metin)
 const char *token_turu_adi(TokenTuru tur)
 {
     switch (tur) {
-    case TOKEN_SAYI: return "tam sayi";
-    case TOKEN_ONDALIK: return "ondalikli sayi";
+    case TOKEN_SAYI: return "tam sayı";
+    case TOKEN_ONDALIK: return "ondalıklı sayı";
     case TOKEN_METIN: return "metin";
-    case TOKEN_TANIMLATICI: return "tanimlayici";
-    case TOKEN_ANAHTAR: return "anahtar sozcuk";
+    case TOKEN_TANIMLATICI: return "tanımlayıcı";
+    case TOKEN_ANAHTAR: return "anahtar sözcük";
     case TOKEN_ARTI: return "'+'";
     case TOKEN_EKSI: return "'-'";
     case TOKEN_YILDIZ: return "'*'";
@@ -132,7 +132,7 @@ const char *token_turu_adi(TokenTuru tur)
     case TOKEN_NOKTA: return "'.'";
     case TOKEN_SOL_KOSELI: return "'['";
     case TOKEN_SAG_KOSELI: return "']'";
-    case TOKEN_SATIR_SONU: return "satir sonu";
+    case TOKEN_SATIR_SONU: return "satır sonu";
     case TOKEN_GIRINTI: return "girinti";
     case TOKEN_GERI_GIRINTI: return "geri girinti";
     case TOKEN_DOSYA_SONU: return "dosya sonu";
@@ -201,7 +201,7 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
             }
             if (bosluk > l.girinti_yigin[l.girinti_derinligi - 1]) {
                 if (l.girinti_derinligi >= GIRINTI_YIGIN_KAPASITESI) {
-                    hata_ayarla(hata, l.satir, "girinti cok derin (en fazla %d duzey)",
+                    hata_ayarla(hata, l.satir, "girinti çok derin (en fazla %d düzey)",
                                 GIRINTI_YIGIN_KAPASITESI);
                     return 0;
                 }
@@ -216,7 +216,7 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
                 if (l.girinti_derinligi == 0 ||
                     l.girinti_yigin[l.girinti_derinligi - 1] != bosluk) {
                     hata_ayarla(hata, l.satir,
-                                "tutarsiz girinti: %d bosluk hicbir blok duzeyiyle eslesmiyor",
+                                "tutarsız girinti: %d boşluk hiçbir blok düzeyiyle eşleşmiyor",
                                 (int)bosluk);
                     return 0;
                 }
@@ -275,7 +275,7 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
 
             while (l.konum < l.uzunluk && kaynak[l.konum] >= '0' && kaynak[l.konum] <= '9') {
                 if (uzunluk_t >= EN_UZUN_SAYI) {
-                    hata_ayarla(hata, l.satir, "sayi cok uzun");
+                    hata_ayarla(hata, l.satir, "sayı çok uzun");
                     return 0;
                 }
                 tampon[uzunluk_t++] = kaynak[l.konum++];
@@ -286,7 +286,7 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
                 tampon[uzunluk_t++] = kaynak[l.konum++];
                 while (l.konum < l.uzunluk && kaynak[l.konum] >= '0' && kaynak[l.konum] <= '9') {
                     if (uzunluk_t >= EN_UZUN_SAYI) {
-                        hata_ayarla(hata, l.satir, "sayi cok uzun");
+                        hata_ayarla(hata, l.satir, "sayı çok uzun");
                         return 0;
                     }
                     tampon[uzunluk_t++] = kaynak[l.konum++];
@@ -314,7 +314,7 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
 
                 if (k == '\n') {
                     free(tampon);
-                    hata_ayarla(hata, baslangic_satir, "metin satir sonunda kapatilmadi");
+                    hata_ayarla(hata, baslangic_satir, "metin satır sonunda kapatılmadı");
                     return 0;
                 }
                 if (k == '\\' && l.konum + 1 < l.uzunluk) {
@@ -340,7 +340,7 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
             }
             if (l.konum >= l.uzunluk) {
                 free(tampon);
-                hata_ayarla(hata, baslangic_satir, "metin dosya sonunda kapatilmadi");
+                hata_ayarla(hata, baslangic_satir, "metin dosya sonunda kapatılmadı");
                 return 0;
             }
             l.konum++; /* kapanis tirnagi */

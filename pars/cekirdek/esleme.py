@@ -67,6 +67,7 @@ KELIME_ESLEME: Dict[str, str] = {
 
     # ── KAPSAM ────────────────────────────────────────────────────────────
     'global':           'global',
+    'genel':            'global',
     'yerel_değil':      'nonlocal',
     'yerel_degil':      'nonlocal',
 
@@ -185,6 +186,15 @@ def _modul_al(ad: str, takma: Optional[str] = None) -> Any:
     return modul
 
 
+def _aralik(*argumanlar: Any) -> range:
+    """Türkçe range: aralık(n), aralık(baş, bitiş) ve adımlı biçimi destekler."""
+    if len(argumanlar) == 3:
+        adim = argumanlar[2]
+        if adim == 0:
+            raise ValueError("aralık() adımı 0 olamaz")
+    return range(*argumanlar)
+
+
 PARS_BUILTINS: Dict[str, Any] = {
 
     # ── GİRİŞ / ÇIKIŞ ─────────────────────────────────────────────────────
@@ -228,8 +238,8 @@ PARS_BUILTINS: Dict[str, Any] = {
     'sozluge_cevir':        dict,
 
     # ── İTERASYON ─────────────────────────────────────────────────────────
-    'aralık':               range,
-    'aralik':               range,
+    'aralık':               _aralik,
+    'aralik':               _aralik,
     'numaralandır':         enumerate,
     'numaralandir':         enumerate,
     'sıkıştır':             zip,
