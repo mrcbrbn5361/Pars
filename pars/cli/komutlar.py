@@ -21,7 +21,11 @@ Kullanım:
   pars çalıştır <komut>      → Sistem komutu çalıştır
 """
 
+import shlex
+import shutil
+import subprocess
 import sys
+import tempfile
 import argparse
 from pathlib import Path
 
@@ -194,6 +198,151 @@ def _yeni_proje_olustur(proje_adi: str, kutuphane: bool = False) -> None:
     print('  pars ana.pars')
 
 
+PARSC_ZAMAN_ASIMI = 180
+
+
+def _wsl_ciktisini_coz(ham: bytes) -> str:
+    """`wsl -l -q` çıktısını çözer; Windows'ta çıktı UTF-16 olabilir."""
+    if ham.startswith(b"\xff\xfe") or ham.startswith(b"\xfe\xff"):
+        return ham.decode("utf-16", errors="replace")
+    if b"\x00" in ham:
+        return ham.decode("utf-16-le", errors="replace")
+    return ham.decode("utf-8", errors="replace")
+
+
+def _wsl_dagitimi() -> str | None:
+    """gcc bulunan bir WSL dağıtımı döndürür; yoksa None."""
+    if shutil.which("wsl") is None:
+        return None
+    try:
+        sonuc = subprocess.run(["wsl", "-l", "-q"], capture_output=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if sonuc.returncode != 0:
+        return None
+    adlar = []
+    for satir in _wsl_ciktisini_coz(sonuc.stdout).splitlines():
+        ad = satir.replace("\x00", "").strip().strip("\ufeff")
+        if ad:
+            adlar.append(ad)
+    # PARS'in kendi dağıtımı önce denenir.
+    adlar.sort(key=lambda ad: ad != "pars-ubuntu")
+    for ad in adlar:
+        try:
+            kontrol = subprocess.run(
+                ["wsl", "-d", ad, "--", "bash", "-c", "command -v gcc"],
+                capture_output=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if kontrol.returncode == 0:
+            return ad
+    return None
+
+
+def _yerel_derleyici() -> str | None:
+    """PATH'teki yerel C derleyicisini döndürür (varsa)."""
+    for ad in ("cc", "gcc", "clang"):
+        if shutil.which(ad) is not None:
+            return ad
+    return None
+
+
+def _wsl_yolu(yol: str | Path) -> str:
+    """Windows yolunu WSL'in /mnt/<sürücü>/... biçimine çevirir."""
+    posix = Path(yol).resolve().as_posix()
+    if len(posix) >= 2 and posix[1] == ":":
+        return "/mnt/" + posix[0].lower() + posix[2:]
+    return posix
+
+
+def _parsc_dizini() -> Path:
+    """Depodaki parsc C kaynak dizinini bulur."""
+    return Path(__file__).resolve().parents[2] / "parsc"
+
+
+def _derle_native(dosya_yolu: str, hedef: str | None = None) -> None:
+    """parsc ile C'ye çevirip yerel C derleyicisi (yoksa WSL gcc) ile ikili üret."""
+    kaynak = Path(dosya_yolu)
+    if not kaynak.exists():
+        print(f'Dosya bulunamadı: {dosya_yolu}', file=sys.stderr)
+        sys.exit(1)
+    parsc_dizini = _parsc_dizini()
+    kaynaklar = sorted(parsc_dizini.glob("*.c"))
+    if not kaynaklar:
+        print(f'parsc C kaynakları bulunamadı: {parsc_dizini}', file=sys.stderr)
+        sys.exit(1)
+
+    derleyici = _yerel_derleyici()
+    dagitim = None if derleyici else _wsl_dagitimi()
+    if derleyici is None and dagitim is None:
+        print(
+            'Native derleme için C derleyicisi bulunamadı. '
+            'Windows\'ta WSL (pars-ubuntu) ve gcc gerekir.',
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    if hedef is None:
+        hedef = str(kaynak.with_suffix(""))
+    hedef_yolu = Path(hedef)
+    gecici = Path(tempfile.mkdtemp(prefix="parsc-"))
+    try:
+        parsc_adi = "parsc.exe" if derleyici is not None and sys.platform == "win32" else "parsc"
+        parsc_ikili = gecici / parsc_adi
+        c_dosyasi = gecici / "uretilen.c"
+
+        def calistir(komut: list[str], aciklama: str) -> None:
+            try:
+                sonuc = subprocess.run(
+                    komut, capture_output=True, text=True, encoding="utf-8",
+                    errors="replace", timeout=PARSC_ZAMAN_ASIMI)
+            except subprocess.TimeoutExpired:
+                print(f'Native derleme zaman aşımına uğradı: {aciklama}',
+                      file=sys.stderr)
+                sys.exit(1)
+            if sonuc.returncode != 0:
+                ayrinti = (sonuc.stderr or sonuc.stdout or "").strip()
+                print(f'Native derleme başarısız: {aciklama}', file=sys.stderr)
+                if ayrinti:
+                    print(ayrinti, file=sys.stderr)
+                sys.exit(1)
+
+        if derleyici is not None:
+            calistir([derleyici, "-std=c11", "-O2",
+                      *map(str, kaynaklar), "-o", str(parsc_ikili)],
+                     "parsc derleniyor")
+            calistir([str(parsc_ikili), str(kaynak), "-o", str(c_dosyasi)],
+                     "PARS -> C")
+            calistir([derleyici, "-std=c11", "-O2", str(c_dosyasi),
+                      "-o", str(hedef_yolu)], "C -> ikili")
+        else:
+            assert dagitim is not None  # yukarida ikisinin de yoklugu elendi
+
+            def wsl(komut: str) -> list[str]:
+                return ["wsl", "-d", dagitim, "--", "bash", "-c", komut]
+
+            gecici_wsl = shlex.quote(_wsl_yolu(gecici))
+            kaynaklar_wsl = " ".join(shlex.quote(_wsl_yolu(k)) for k in kaynaklar)
+            calistir(wsl(
+                f"cd {gecici_wsl} && gcc -std=c11 -O2 {kaynaklar_wsl} -o parsc"
+            ), "parsc derleniyor (WSL)")
+            calistir(wsl(
+                f"cd {gecici_wsl} && ./parsc {shlex.quote(_wsl_yolu(kaynak))} "
+                f"-o uretilen.c"
+            ), "PARS -> C (WSL)")
+            calistir(wsl(
+                f"cd {gecici_wsl} && gcc -std=c11 -O2 uretilen.c "
+                f"-o {shlex.quote(_wsl_yolu(hedef_yolu))}"
+            ), "C -> ikili (WSL)")
+    finally:
+        shutil.rmtree(gecici, ignore_errors=True)
+
+    print(f'Native derlendi: {hedef}')
+    if dagitim is not None:
+        print(f'Not: üretilen ikili Linux (ELF). Çalıştırmak için: '
+              f'wsl -d {dagitim} -e {_wsl_yolu(hedef_yolu)}')
+
+
 def _derle(dosya_yolu: str, hedef: str | None = None) -> None:
     """PARS dosyasını Python dosyasına derle."""
     kod = _dosya_oku(dosya_yolu)
@@ -218,6 +367,7 @@ Kullanım:
   pars göster <dosya.pars>    Çalıştır + Python kodunu göster
   pars -kontrol <dosya.pars>  Sözdizimi kontrolü
   pars derle <dosya.pars>     Python dosyasına derle
+  pars derle <dosya.pars> --native   Native ikili üret (parsc + C derleyicisi/WSL)
   pars köprü <modül>          Python kütüphanesini PARS'a uyarla
   pars köprü dışa <modül>     PARS sarmalayıcı (.pars) dosyası üret
   pars --sürüm                Sürüm bilgisi
@@ -351,16 +501,32 @@ def _komutlari_calistir(argv=None) -> None:
 
     # Derle
     if komut in ('derle', 'compile'):
-        if not kalan:
-            print('Kullanım: pars derle <dosya.pars> [-o çıktı.py]',
-                  file=sys.stderr)
-            sys.exit(1)
+        native = '--native' in kalan or '--yerel' in kalan
         hedef = None
         if '-o' in kalan:
             i = kalan.index('-o')
             if i + 1 < len(kalan):
                 hedef = kalan[i + 1]
-        _derle(kalan[0], hedef)
+        girdiler = []
+        atla = False
+        for arg in kalan:
+            if atla:
+                atla = False
+                continue
+            if arg == '-o':
+                atla = True
+                continue
+            if arg in ('--native', '--yerel'):
+                continue
+            girdiler.append(arg)
+        if not girdiler:
+            print('Kullanım: pars derle <dosya.pars> [-o çıktı] [--native]',
+                  file=sys.stderr)
+            sys.exit(1)
+        if native:
+            _derle_native(girdiler[0], hedef)
+        else:
+            _derle(girdiler[0], hedef)
         return
 
     # .kolay dosyası çalıştır

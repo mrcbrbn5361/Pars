@@ -164,13 +164,18 @@ def hata_mesaji(sonuc: subprocess.CompletedProcess[str]) -> str:
     )
 
 
-def c_derle_komutu(ortam: DerleyiciOrtami, kaynaklar: list[str], cikti: str) -> list[str]:
-    """Derleyiciye göre C derleme komutunu üretir."""
+def c_derle_komutu(
+    ortam: DerleyiciOrtami,
+    kaynaklar: list[str],
+    cikti: str,
+    ek_bayraklar: tuple[str, ...] = (),
+) -> list[str]:
+    """Derleyiciye göre C derleme komutunu üretir; ek bayraklar araya eklenir."""
     if ortam.ad == "zig":
-        return ["zig", "cc", "-std=c11", "-O2", "-o", cikti, *kaynaklar]
+        return ["zig", "cc", "-std=c11", "-O2", *ek_bayraklar, "-o", cikti, *kaynaklar]
     if ortam.ad == "cl":
-        return ["cl", "/nologo", "/std:c11", "/Fe:{}".format(cikti), *kaynaklar]
-    return [ortam.ad, "-std=c11", "-O2", "-o", cikti, *kaynaklar]
+        return ["cl", "/nologo", "/std:c11", *ek_bayraklar, "/Fe:{}".format(cikti), *kaynaklar]
+    return [ortam.ad, "-std=c11", "-O2", *ek_bayraklar, "-o", cikti, *kaynaklar]
 
 
 @pytest.fixture(scope="module")
@@ -339,3 +344,114 @@ def test_parsc_hata_yolu(
     assert beklenen_parca in bilesik_cikti, (
         "{}: beklenen parça {!r} yok: {!r}".format(ad, beklenen_parca, bilesik_cikti)
     )
+
+
+# Kapsamlı örnek: liste metodu, için/aralık, devam_et ve ve/veya/değil.
+KAPSAMLI_PROGRAM = (
+    "sayilar = [10, 20]\n"
+    "sayilar.ekle(30)\n"
+    "için x içinde sayilar:\n"
+    "    eğer x == 20:\n"
+    "        devam_et\n"
+    "    yaz(x)\n"
+    "toplam = 0\n"
+    "için i içinde aralık(5):\n"
+    "    toplam = toplam + i\n"
+    "yaz(toplam)\n"
+    "eğer 1 < 2 ve 3 > 2:\n"
+    '    yaz("ve dogru")\n'
+    "eğer 1 > 2 veya 3 > 2:\n"
+    '    yaz("veya dogru")\n'
+    "eğer değil 0:\n"
+    '    yaz("degil dogru")\n'
+)
+KAPSAMLI_CIKTI = "10\n30\n10\nve dogru\nveya dogru\ndegil dogru"
+SANITIZER_BAYRAKLARI = ("-g", "-fsanitize=address,undefined", "-fno-omit-frame-pointer")
+NATIVE_ZAMAN_ASIMI = ZAMAN_ASIMI * 3
+
+
+def test_parsc_dongu_aralik_liste_ve_mantik(parsc_ortami: ParscOrtami) -> None:
+    """için/aralık, liste .ekle, devam_et ve ve/veya/değil birlikte doğru çalışmalı."""
+    cikti = _pars_programini_calistir(parsc_ortami, KAPSAMLI_PROGRAM)
+    assert cikti == KAPSAMLI_CIKTI, "beklenmeyen çıktı: {!r}".format(cikti)
+
+
+def test_parsc_sanitizer_temiz(parsc_ortami: ParscOrtami, tmp_path: Path) -> None:
+    """Hem parsc hem üretilen C programı ASan/UBSan altında temiz çalışmalı."""
+    ortam = parsc_ortami.ortam
+    if ortam.ad == "cl":
+        pytest.skip("MSVC cl ile address/undefined sanitizer bayrakları desteklenmiyor")
+    kaynaklar = sorted(PARSC_DIZINI.glob("*.c"))
+    parsc = tmp_path / ("parsc.exe" if ortam.windows_mu else "parsc")
+    sonuc = komut_calistir(
+        ortam,
+        c_derle_komutu(
+            ortam,
+            [ortam_yolu(ortam, kaynak) for kaynak in kaynaklar],
+            ortam_yolu(ortam, parsc),
+            SANITIZER_BAYRAKLARI,
+        ),
+        tmp_path,
+    )
+    assert sonuc.returncode == 0, "parsc sanitizer ile derlenemedi:\n" + hata_mesaji(sonuc)
+
+    pars_dosyasi = tmp_path / "sanitizer.pars"
+    c_dosyasi = tmp_path / "sanitizer.c"
+    ikili = tmp_path / ("sanitizer.exe" if ortam.windows_mu else "sanitizer")
+    pars_dosyasi.write_text(KAPSAMLI_PROGRAM, encoding="utf-8")
+    sonuc = komut_calistir(
+        ortam,
+        [
+            ortam_yolu(ortam, parsc),
+            ortam_yolu(ortam, pars_dosyasi),
+            "-o",
+            ortam_yolu(ortam, c_dosyasi),
+        ],
+        tmp_path,
+    )
+    assert sonuc.returncode == 0, "PARS -> C (sanitizer) basarisiz:\n" + hata_mesaji(sonuc)
+    sonuc = komut_calistir(
+        ortam,
+        c_derle_komutu(
+            ortam,
+            [ortam_yolu(ortam, c_dosyasi)],
+            ortam_yolu(ortam, ikili),
+            SANITIZER_BAYRAKLARI,
+        ),
+        tmp_path,
+    )
+    assert sonuc.returncode == 0, "üretilen C sanitizer ile derlenemedi:\n" + hata_mesaji(sonuc)
+    sonuc = komut_calistir(ortam, [ortam_yolu(ortam, ikili)], tmp_path)
+    assert sonuc.returncode == 0, "sanitizer hatası (ASan/UBSan çıktısı):\n" + hata_mesaji(sonuc)
+    assert sonuc.stdout.strip() == KAPSAMLI_CIKTI, "beklenmeyen çıktı: {!r}".format(sonuc.stdout)
+
+
+def test_pars_derle_native_cli(parsc_ortami: ParscOrtami, tmp_path: Path) -> None:
+    """`pars derle --native` ikili üretmeli ve ikili doğru çıktı vermeli."""
+    ortam = parsc_ortami.ortam
+    kaynak = tmp_path / "prog.pars"
+    hedef = tmp_path / ("prog.exe" if ortam.windows_mu else "prog")
+    kaynak.write_text(KAPSAMLI_PROGRAM, encoding="utf-8")
+    sonuc = subprocess.run(
+        [sys.executable, "-m", "pars", "derle", str(kaynak), "--native", "-o", str(hedef)],
+        cwd=str(PROJE_KOKU),
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=NATIVE_ZAMAN_ASIMI,
+    )
+    assert sonuc.returncode == 0, "pars derle --native basarisiz:\n" + hata_mesaji(sonuc)
+    assert hedef.exists(), "native ikili üretilmedi: {}".format(hedef)
+    if ortam.wsl_mi:
+        kosum = komut_calistir(ortam, [ortam_yolu(ortam, hedef)], tmp_path)
+    else:
+        kosum = subprocess.run(
+            [str(hedef)],
+            cwd=str(tmp_path),
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=ZAMAN_ASIMI,
+        )
+    assert kosum.returncode == 0, "native ikili çalıştırılamadı:\n" + hata_mesaji(kosum)
+    assert kosum.stdout.strip() == KAPSAMLI_CIKTI, "beklenmeyen çıktı: {!r}".format(kosum.stdout)

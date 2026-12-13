@@ -307,6 +307,10 @@ static Dugum *temel_ayristir(Ayristirici *a)
         return d;
     }
     if (t->tur == TOKEN_ANAHTAR && t->metin != NULL) {
+        if (strcmp(t->metin, "aralık") == 0 && sonraki_tur(a) == TOKEN_SOL_PARANTEZ) {
+            ilerle(a);
+            return cagri_ayristir(a, t);
+        }
         hata_ayarla(a->hata, t->satir, "'%s' bir ifade konumunda kullanilamaz", t->metin);
         return NULL;
     }
@@ -321,24 +325,52 @@ static Dugum *birincil_ayristir(Ayristirici *a)
     if (d == NULL) {
         return NULL;
     }
-    while (kontrol(a, TOKEN_SOL_KOSELI)) {
-        const Token *t = ilerle(a);
-        Dugum *indeks = ifade_ayristir(a);
-        Dugum *yeni;
+    while (kontrol(a, TOKEN_SOL_KOSELI) || kontrol(a, TOKEN_NOKTA)) {
+        if (kontrol(a, TOKEN_SOL_KOSELI)) {
+            const Token *t = ilerle(a);
+            Dugum *indeks = ifade_ayristir(a);
+            Dugum *yeni;
 
-        if (indeks == NULL) {
-            dugumu_serbest_birak(d);
-            return NULL;
+            if (indeks == NULL) {
+                dugumu_serbest_birak(d);
+                return NULL;
+            }
+            if (!bekle(a, TOKEN_SAG_KOSELI, "']'")) {
+                dugumu_serbest_birak(indeks);
+                dugumu_serbest_birak(d);
+                return NULL;
+            }
+            yeni = dugum_olustur(DUGUM_INDEKS, t->satir);
+            yeni->sol = d;
+            yeni->sag = indeks;
+            d = yeni;
+        } else {
+            const Token *nokta = ilerle(a);
+            const Token *ad = simdiki(a);
+            Dugum *cagri;
+
+            if (ad->tur != TOKEN_TANIMLATICI) {
+                hata_ayarla(a->hata, ad->satir,
+                            "'.' sonrasi metot adi bekleniyordu, '%s' bulundu",
+                            token_turu_adi(ad->tur));
+                dugumu_serbest_birak(d);
+                return NULL;
+            }
+            ilerle(a);
+            if (!kontrol(a, TOKEN_SOL_PARANTEZ)) {
+                hata_ayarla(a->hata, nokta->satir, "'.' sonrasi '(' bekleniyordu");
+                dugumu_serbest_birak(d);
+                return NULL;
+            }
+            cagri = cagri_ayristir(a, ad);
+            if (cagri == NULL) {
+                dugumu_serbest_birak(d);
+                return NULL;
+            }
+            cagri->tur = DUGUM_METOT_CAGRISI;
+            cagri->sol = d;
+            d = cagri;
         }
-        if (!bekle(a, TOKEN_SAG_KOSELI, "']'")) {
-            dugumu_serbest_birak(indeks);
-            dugumu_serbest_birak(d);
-            return NULL;
-        }
-        yeni = dugum_olustur(DUGUM_INDEKS, t->satir);
-        yeni->sol = d;
-        yeni->sag = indeks;
-        d = yeni;
     }
     return d;
 }
@@ -413,7 +445,7 @@ static Dugum *toplama_ayristir(Ayristirici *a)
     return sol;
 }
 
-static Dugum *ifade_ayristir(Ayristirici *a)
+static Dugum *karsilastirma_ayristir(Ayristirici *a)
 {
     Dugum *sol = toplama_ayristir(a);
 
@@ -439,6 +471,63 @@ static Dugum *ifade_ayristir(Ayristirici *a)
     }
     return sol;
 }
+
+/* 'değil' en yuksek oncelikli mantiksal islectir ve sagdan birlesir. */
+static Dugum *mantiksal_degil_ayristir(Ayristirici *a)
+{
+    if (kontrol_anahtar(a, "değil")) {
+        const Token *t = ilerle(a);
+        Dugum *d = dugum_olustur(DUGUM_TEKLI_DEGIL, t->satir);
+
+        d->sol = mantiksal_degil_ayristir(a);
+        if (d->sol == NULL) {
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+        return d;
+    }
+    return karsilastirma_ayristir(a);
+}
+
+static Dugum *mantiksal_ve_ayristir(Ayristirici *a)
+{
+    Dugum *sol = mantiksal_degil_ayristir(a);
+
+    while (sol != NULL && kontrol_anahtar(a, "ve")) {
+        int satir = simdiki(a)->satir;
+        Dugum *sag;
+
+        ilerle(a);
+        sag = mantiksal_degil_ayristir(a);
+        if (sag == NULL) {
+            dugumu_serbest_birak(sol);
+            return NULL;
+        }
+        sol = ikili_dugum("ve", sol, sag, satir);
+    }
+    return sol;
+}
+
+/* Oncelik: değil > ve > veya (Python ile ayni). */
+static Dugum *ifade_ayristir(Ayristirici *a)
+{
+    Dugum *sol = mantiksal_ve_ayristir(a);
+
+    while (sol != NULL && kontrol_anahtar(a, "veya")) {
+        int satir = simdiki(a)->satir;
+        Dugum *sag;
+
+        ilerle(a);
+        sag = mantiksal_ve_ayristir(a);
+        if (sag == NULL) {
+            dugumu_serbest_birak(sol);
+            return NULL;
+        }
+        sol = ikili_dugum("veya", sol, sag, satir);
+    }
+    return sol;
+}
+
 static Dugum *blok_ayristir(Ayristirici *a)
 {
     Dugum *ilk = NULL;
@@ -679,6 +768,60 @@ static Dugum *dondur_ayristir(Ayristirici *a)
     return d;
 }
 
+static Dugum *icin_ayristir(Ayristirici *a)
+{
+    const Token *anahtar = ilerle(a);
+    Dugum *d = dugum_olustur(DUGUM_ICIN, anahtar->satir);
+    const Token *ad = simdiki(a);
+
+    if (ad->tur != TOKEN_TANIMLATICI) {
+        hata_ayarla(a->hata, ad->satir,
+                    "dongu degiskeni adi bekleniyordu, '%s' bulundu",
+                    token_turu_adi(ad->tur));
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    ilerle(a);
+    d->metin = metin_kopyala(ad->metin);
+    if (!kontrol_anahtar(a, "içinde")) {
+        hata_ayarla(a->hata, simdiki(a)->satir, "'içinde' bekleniyordu");
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    ilerle(a);
+    d->sol = ifade_ayristir(a);
+    if (d->sol == NULL) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!bekle(a, TOKEN_IKI_NOKTA, "':'")) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!satir_sonu_bekle(a)) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    d->govde = blok_ayristir(a);
+    if (d->govde == NULL) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    return d;
+}
+
+static Dugum *kir_ayristir(Ayristirici *a, DugumTuru tur)
+{
+    const Token *anahtar = ilerle(a);
+    Dugum *d = dugum_olustur(tur, anahtar->satir);
+
+    if (!satir_sonu_bekle(a)) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    return d;
+}
+
 static Dugum *deyim_ayristir(Ayristirici *a)
 {
     const Token *t = simdiki(a);
@@ -686,6 +829,21 @@ static Dugum *deyim_ayristir(Ayristirici *a)
     if (t->tur == TOKEN_TANIMLATICI) {
         if (sonraki_tur(a) == TOKEN_ESITTIR) {
             return atama_ayristir(a);
+        }
+        if (sonraki_tur(a) == TOKEN_NOKTA) {
+            Dugum *ifade = ifade_ayristir(a);
+            Dugum *d;
+
+            if (ifade == NULL) {
+                return NULL;
+            }
+            if (!satir_sonu_bekle(a)) {
+                dugumu_serbest_birak(ifade);
+                return NULL;
+            }
+            d = dugum_olustur(DUGUM_IFADE, t->satir);
+            d->sol = ifade;
+            return d;
         }
         hata_ayarla(a->hata, t->satir, "tanimlayicidan sonra '=' bekleniyordu");
         return NULL;
@@ -705,6 +863,15 @@ static Dugum *deyim_ayristir(Ayristirici *a)
         }
         if (strcmp(t->metin, "döndür") == 0) {
             return dondur_ayristir(a);
+        }
+        if (strcmp(t->metin, "için") == 0) {
+            return icin_ayristir(a);
+        }
+        if (strcmp(t->metin, "kır") == 0 || strcmp(t->metin, "kes") == 0) {
+            return kir_ayristir(a, DUGUM_KIR);
+        }
+        if (strcmp(t->metin, "devam_et") == 0 || strcmp(t->metin, "devam") == 0) {
+            return kir_ayristir(a, DUGUM_DEVAM);
         }
         if (strcmp(t->metin, "değilse") == 0) {
             hata_ayarla(a->hata, t->satir, "beklenmeyen 'değilse' (once bir 'eğer' blogu gerekir)");

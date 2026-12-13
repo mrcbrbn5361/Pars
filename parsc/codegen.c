@@ -47,6 +47,8 @@ typedef struct {
     DegiskenTablosu *yerel;      /* fonksiyon ici degiskenler (main'de NULL) */
     FonksiyonTablosu *fonksiyonlar;
     int fonksiyon_icinde;
+    int dongu_derinligi;   /* ic ice dongu sayisi: kir/devam icin */
+    int sayac;             /* dongu ic degiskenlerine benzersiz ad */
     FILE *cikti;
     Hata *hata;
 } Uretim;
@@ -330,6 +332,39 @@ static const char *const ON_BOLUM =
     "    return ListeDeger(l);\n"
     "}\n"
     "\n"
+    "/* aralık(n) ya da aralık(baslangic, bitis): Python range gibi, bitis haric. */\n"
+    "static inline Deger Aralik(Deger baslangic, Deger bitis)\n"
+    "{\n"
+    "    long long ilk, son, i;\n"
+    "    Liste *l;\n"
+    "    SayiBekle(baslangic);\n"
+    "    SayiBekle(bitis);\n"
+    "    ilk = baslangic.tur == 0 ? baslangic.tam_deger : (long long)baslangic.ondalik_deger;\n"
+    "    son = bitis.tur == 0 ? bitis.tam_deger : (long long)bitis.ondalik_deger;\n"
+    "    l = ListeOlustur();\n"
+    "    for (i = ilk; i < son; i++)\n"
+    "        ListeEkle(l, Tam(i));\n"
+    "    return ListeDeger(l);\n"
+    "}\n"
+    "\n"
+    "static inline Liste *Yinelenebilir(Deger d)\n"
+    "{\n"
+    "    if (d.tur != 3) {\n"
+    "        fprintf(stderr, \"parsc hatasi: yalnizca listeler uzerinde yinelenebilir\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    return d.liste_deger;\n"
+    "}\n"
+    "\n"
+    "static inline void EkleYontem(Deger hedef, Deger oge)\n"
+    "{\n"
+    "    if (hedef.tur != 3) {\n"
+    "        fprintf(stderr, \"parsc hatasi: 'ekle' yalnizca listelerde kullanilabilir\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    ListeEkle(hedef.liste_deger, oge);\n"
+    "}\n"
+    "\n"
     "static inline Deger IndeksAl(Deger hedef, Deger indeks)\n"
     "{\n"
     "    long long i;\n"
@@ -605,6 +640,9 @@ static int agac_degiskenleri_topla(const Dugum *d, DegiskenTablosu *tablo, char 
         if (d->tur == DUGUM_ATAMA && !degisken_ekle(tablo, d->metin, onek, hata)) {
             return 0;
         }
+        if (d->tur == DUGUM_ICIN && !degisken_ekle(tablo, d->metin, onek, hata)) {
+            return 0;
+        }
         if (!agac_degiskenleri_topla(d->sol, tablo, onek, hata)) {
             return 0;
         }
@@ -723,6 +761,34 @@ static int cagri_uret(const Dugum *d, Uretim *u)
         fputs(")", u->cikti);
         return 1;
     }
+    if (strcmp(d->metin, "aralık") == 0) {
+        if (verilen == 1) {
+            fputs("Aralik(Tam(0), ", u->cikti);
+            if (!ifade_uret(d->argumanlar, u)) {
+                return 0;
+            }
+            fputs(")", u->cikti);
+            return 1;
+        }
+        if (verilen == 2) {
+            const Dugum *ilk = d->argumanlar;
+            const Dugum *ikinci = ilk->sonraki;
+
+            fputs("Aralik(", u->cikti);
+            if (!ifade_uret(ilk, u)) {
+                return 0;
+            }
+            fputs(", ", u->cikti);
+            if (!ifade_uret(ikinci, u)) {
+                return 0;
+            }
+            fputs(")", u->cikti);
+            return 1;
+        }
+        hata_ayarla(u->hata, d->satir, "'aralık' 1 ya da 2 parametre bekliyor, %d verildi",
+                    (int)verilen);
+        return 0;
+    }
     if (strcmp(d->metin, "uzunluk") == 0) {
         if (verilen != 1) {
             hata_ayarla(u->hata, d->satir, "'uzunluk' 1 parametre bekliyor, %d verildi",
@@ -789,8 +855,23 @@ static int ifade_uret(const Dugum *d, Uretim *u)
         return 1;
     }
     case DUGUM_IKILI_ISLEM: {
-        const char *islev = islem_fonksiyonu(d->metin);
+        const char *islev;
 
+        if (strcmp(d->metin, "ve") == 0 || strcmp(d->metin, "veya") == 0) {
+            int ve = strcmp(d->metin, "ve") == 0;
+
+            fputs("Tam(Dogru(", u->cikti);
+            if (!ifade_uret(d->sol, u)) {
+                return 0;
+            }
+            fputs(ve ? ") && Dogru(" : ") || Dogru(", u->cikti);
+            if (!ifade_uret(d->sag, u)) {
+                return 0;
+            }
+            fputs("))", u->cikti);
+            return 1;
+        }
+        islev = islem_fonksiyonu(d->metin);
         if (islev == NULL) {
             hata_ayarla(u->hata, d->satir, "bilinmeyen islec: %s", d->metin);
             return 0;
@@ -813,6 +894,16 @@ static int ifade_uret(const Dugum *d, Uretim *u)
         }
         fputs(")", u->cikti);
         return 1;
+    case DUGUM_TEKLI_DEGIL:
+        fputs("Tam(!Dogru(", u->cikti);
+        if (!ifade_uret(d->sol, u)) {
+            return 0;
+        }
+        fputs("))", u->cikti);
+        return 1;
+    case DUGUM_METOT_CAGRISI:
+        hata_ayarla(u->hata, d->satir, "metot cagrisi yalnizca deyim olarak kullanilabilir");
+        return 0;
     case DUGUM_CAGRII:
         return cagri_uret(d, u);
     case DUGUM_LISTE:
@@ -902,12 +993,95 @@ static int deyim_uret(const Dugum *d, Uretim *u, int derinlik)
             return 0;
         }
         fputs(")) {\n", u->cikti);
+        u->dongu_derinligi++;
         if (!blok_uret(d->govde, u, derinlik + 1)) {
+            u->dongu_derinligi--;
             return 0;
         }
+        u->dongu_derinligi--;
         girinti_yaz(u->cikti, derinlik);
         fputs("}\n", u->cikti);
         return 1;
+    case DUGUM_ICIN: {
+        const char *ad = degisken_coz(u, d->metin, d->satir);
+        int kimlik = u->sayac++;
+
+        if (ad == NULL) {
+            return 0;
+        }
+        girinti_yaz(u->cikti, derinlik);
+        fputs("{\n", u->cikti);
+        girinti_yaz(u->cikti, derinlik + 1);
+        fprintf(u->cikti, "Deger k_%d = ", kimlik);
+        if (!ifade_uret(d->sol, u)) {
+            return 0;
+        }
+        fputs(";\n", u->cikti);
+        girinti_yaz(u->cikti, derinlik + 1);
+        fprintf(u->cikti, "Liste *l_%d = Yinelenebilir(k_%d);\n", kimlik, kimlik);
+        girinti_yaz(u->cikti, derinlik + 1);
+        fprintf(u->cikti, "size_t i_%d;\n", kimlik);
+        girinti_yaz(u->cikti, derinlik + 1);
+        fprintf(u->cikti, "for (i_%d = 0; i_%d < l_%d->adet; i_%d++) {\n",
+                kimlik, kimlik, kimlik, kimlik);
+        girinti_yaz(u->cikti, derinlik + 2);
+        fprintf(u->cikti, "%s = l_%d->ogeler[i_%d];\n", ad, kimlik, kimlik);
+        u->dongu_derinligi++;
+        if (!blok_uret(d->govde, u, derinlik + 2)) {
+            u->dongu_derinligi--;
+            return 0;
+        }
+        u->dongu_derinligi--;
+        girinti_yaz(u->cikti, derinlik + 1);
+        fputs("}\n", u->cikti);
+        girinti_yaz(u->cikti, derinlik);
+        fputs("}\n", u->cikti);
+        return 1;
+    }
+    case DUGUM_KIR:
+        if (u->dongu_derinligi == 0) {
+            hata_ayarla(u->hata, d->satir, "'kır' yalnizca dongu icinde kullanilabilir");
+            return 0;
+        }
+        girinti_yaz(u->cikti, derinlik);
+        fputs("break;\n", u->cikti);
+        return 1;
+    case DUGUM_DEVAM:
+        if (u->dongu_derinligi == 0) {
+            hata_ayarla(u->hata, d->satir, "'devam_et' yalnizca dongu icinde kullanilabilir");
+            return 0;
+        }
+        girinti_yaz(u->cikti, derinlik);
+        fputs("continue;\n", u->cikti);
+        return 1;
+    case DUGUM_IFADE: {
+        const Dugum *ifade = d->sol;
+
+        if (ifade == NULL || ifade->tur != DUGUM_METOT_CAGRISI) {
+            hata_ayarla(u->hata, d->satir,
+                        "yalnizca metot cagrilari deyim olarak kullanilabilir");
+            return 0;
+        }
+        if (strcmp(ifade->metin, "ekle") != 0) {
+            hata_ayarla(u->hata, d->satir, "bilinmeyen metot: '%s'", ifade->metin);
+            return 0;
+        }
+        if (ifade->argumanlar == NULL || ifade->argumanlar->sonraki != NULL) {
+            hata_ayarla(u->hata, d->satir, "'ekle' 1 parametre bekliyor");
+            return 0;
+        }
+        girinti_yaz(u->cikti, derinlik);
+        fputs("EkleYontem(", u->cikti);
+        if (!ifade_uret(ifade->sol, u)) {
+            return 0;
+        }
+        fputs(", ", u->cikti);
+        if (!ifade_uret(ifade->argumanlar, u)) {
+            return 0;
+        }
+        fputs(");\n", u->cikti);
+        return 1;
+    }
     case DUGUM_DONDUR:
         if (!u->fonksiyon_icinde) {
             hata_ayarla(u->hata, d->satir, "'dondur' yalnizca fonksiyon icinde kullanilabilir");
@@ -998,6 +1172,8 @@ static int fonksiyon_uret(const Fonksiyon *f, DegiskenTablosu *genel,
     u.yerel = &yerel;
     u.fonksiyonlar = fonksiyonlar;
     u.fonksiyon_icinde = 1;
+    u.dongu_derinligi = 0;
+    u.sayac = 0;
     u.cikti = cikti;
     u.hata = hata;
 
@@ -1067,6 +1243,8 @@ int c_kodu_uret(const Dugum *kok, FILE *cikti, Hata *hata)
     u.yerel = NULL;
     u.fonksiyonlar = &fonksiyonlar;
     u.fonksiyon_icinde = 0;
+    u.dongu_derinligi = 0;
+    u.sayac = 0;
     u.cikti = cikti;
     u.hata = hata;
 

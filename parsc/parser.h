@@ -22,7 +22,13 @@ typedef enum {
     DUGUM_DONDUR,
     DUGUM_CAGRII,
     DUGUM_LISTE,
-    DUGUM_INDEKS
+    DUGUM_INDEKS,
+    DUGUM_ICIN,
+    DUGUM_KIR,
+    DUGUM_DEVAM,
+    DUGUM_METOT_CAGRISI,
+    DUGUM_IFADE,
+    DUGUM_TEKLI_DEGIL
 } DugumTuru;
 
 typedef struct Dugum Dugum;

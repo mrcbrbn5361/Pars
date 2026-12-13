@@ -16,7 +16,9 @@
 #define EN_UZUN_SAYI 63
 
 static const char *const ANAHTAR_SOZCUKLER[] = {
-    "yaz", "eğer", "değilse", "iken", "fonksiyon", "döndür"
+    "yaz", "eğer", "değilse", "iken", "fonksiyon", "döndür",
+    "için", "içinde", "aralık", "kır", "kes", "devam_et", "devam",
+    "ve", "veya", "değil"
 };
 
 typedef struct {
@@ -127,6 +129,7 @@ const char *token_turu_adi(TokenTuru tur)
     case TOKEN_SOL_PARANTEZ: return "'('";
     case TOKEN_SAG_PARANTEZ: return "')'";
     case TOKEN_VIRGUL: return "','";
+    case TOKEN_NOKTA: return "'.'";
     case TOKEN_SOL_KOSELI: return "'['";
     case TOKEN_SAG_KOSELI: return "']'";
     case TOKEN_SATIR_SONU: return "satir sonu";
@@ -355,6 +358,7 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
         case '%': l.konum++; token_ekle(&l, TOKEN_YUZDE); break;
         case ':': l.konum++; token_ekle(&l, TOKEN_IKI_NOKTA); break;
         case ',': l.konum++; token_ekle(&l, TOKEN_VIRGUL); break;
+        case '.': l.konum++; token_ekle(&l, TOKEN_NOKTA); break;
         case '[': l.konum++; l.parantez_derinligi++; token_ekle(&l, TOKEN_SOL_KOSELI); break;
         case ']':
             l.konum++;
