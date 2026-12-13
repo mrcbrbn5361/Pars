@@ -360,10 +360,15 @@ def test_parsc_kaynak_ozeti_deterministik(tmp_path) -> None:
 
 
 def test_arac_zinciri_etiketi() -> None:
-    """Etiket yerel derleyici ile WSL araç zincirini ayırır."""
+    """Etiket yerel derleyici ile WSL araç zincirini ayırır ve dosya adına indirger."""
     assert komutlar._arac_zinciri_etiketi(None, "pars-ubuntu") == "wsl-pars-ubuntu"
-    etiket = komutlar._arac_zinciri_etiketi(r"C:\msys64\mingw64\bin\gcc.exe", None)
-    assert etiket == f"gcc-{sys.platform}"
+    assert komutlar._arac_zinciri_etiketi("gcc", None) == f"gcc-{sys.platform}"
+    assert komutlar._arac_zinciri_etiketi("gcc.exe", None) == f"gcc-{sys.platform}"
+    if sys.platform == "win32":
+        # Windows'ta tam yol verildiğinde de dosya adına indirgenir.
+        assert komutlar._arac_zinciri_etiketi(
+            r"C:\msys64\mingw64\bin\gcc.exe", None
+        ) == "gcc-win32"
 
 
 def test_onbellek_gecerli_dosya_kontrolleri(tmp_path) -> None:

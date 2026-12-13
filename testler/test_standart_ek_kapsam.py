@@ -234,24 +234,43 @@ def test_zaman_gun_kontrolu_ve_ekleme() -> None:
     assert zaman.ay_ekle(date(2026, 12, 13), 2) == date(2027, 2, 13)
 
 
-def test_zaman_gecti_mi_ve_kalan_sure() -> None:
-    dun = date.today() - timedelta(days=1)
-    yarin = date.today() + timedelta(days=1)
-    assert zaman.gecti_mi(dun) is True
-    assert zaman.gecti_mi(yarin) is False
-    assert zaman.gec_ti_mi(datetime.now() - timedelta(seconds=1)) is True
-    bugun = date.today()
-    assert zaman.kalan_sure(datetime.now() - timedelta(days=2)) == "Geçmiş"
+@pytest.mark.parametrize("an", [datetime(2026, 12, 13, 12, 0), datetime(2027, 3, 31, 23, 59, 59)])
+def test_zaman_gecti_mi_ve_kalan_sure(an: datetime, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Geçmiş/gelecek ve kalan süre metinleri sabit bir 'şimdi' değerine göre doğrulanır."""
+
+    class SabitDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(an.year, an.month, an.day, an.hour, an.minute, an.second)
+
+    class SabitDate(date):
+        @classmethod
+        def today(cls):
+            return cls(an.year, an.month, an.day)
+
+    def sabit_datetime(delta: timedelta) -> datetime:
+        hedef = an + delta
+        return SabitDatetime(hedef.year, hedef.month, hedef.day,
+                             hedef.hour, hedef.minute, hedef.second)
+
+    monkeypatch.setattr(zaman, "datetime", SabitDatetime)
+    monkeypatch.setattr(zaman, "date", SabitDate)
+
+    bugun = SabitDate(an.year, an.month, an.day)
+    assert zaman.gecti_mi(bugun - timedelta(days=1)) is True
+    assert zaman.gecti_mi(bugun + timedelta(days=1)) is False
+    assert zaman.gec_ti_mi(sabit_datetime(timedelta(hours=-1))) is True
+    assert zaman.gec_ti_mi(sabit_datetime(timedelta(hours=1))) is False
+
+    assert zaman.kalan_sure(sabit_datetime(timedelta(days=-2))) == "Geçmiş"
     assert zaman.kalan_sure(bugun) == "Bugün"
     assert zaman.kalan_sure(bugun + timedelta(days=1)) == "Yarın"
     assert zaman.kalan_sure(bugun + timedelta(days=3)) == "3 gün kaldı"
     assert zaman.kalan_sure(bugun + timedelta(days=10)) == "1 hafta kaldı"
     assert zaman.kalan_sure(bugun + timedelta(days=40)) == "1 ay kaldı"
     assert zaman.kalan_sure(bugun + timedelta(days=400)) == "1 yıl kaldı"
-    assert zaman.kalan_sure(datetime.now() + timedelta(days=2)) == "2 gün kaldı"
+    assert zaman.kalan_sure(sabit_datetime(timedelta(days=2))) == "2 gün kaldı"
 
-
-# ── yol ───────────────────────────────────────────────────────────────────
 
 def test_yol_temel(tmp_path: Path) -> None:
     assert yol.yol("a", "b") == Path("a") / "b"
