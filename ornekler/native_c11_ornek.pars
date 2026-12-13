@@ -1,0 +1,50 @@
+# parsc (saf C11 derleyici çekirdeği) için örnek program.
+# Bu dosya yalnızca parsc'nin desteklediği sözdizimini kullanır:
+# değişkenler, metin, liste, döngü, koşul ve fonksiyon.
+
+# --- Değişkenler ve metin ---
+isim = "PARS"
+yaz("Merhaba, " + isim + "!")
+
+# --- Aritmetik ---
+sayi = 6
+kare = sayi * sayi
+yaz("Karenin değeri:", kare)
+
+# --- Liste, metot ve döngü ---
+sayilar = [1, 2, 3]
+sayilar.ekle(4)
+toplam = 0
+için x içinde sayilar:
+    toplam = toplam + x
+yaz("Listenin toplamı:", toplam)
+yaz("Listenin uzunluğu:", uzunluk(sayilar))
+yaz("İlk eleman:", sayilar[0])
+
+# --- aralık ile döngü ---
+kareler = 0
+için i içinde aralık(4):
+    kareler = kareler + i * i
+yaz("0..3 kareler toplamı:", kareler)
+
+# --- Fonksiyon (parametreli ve özyinelemeli) ---
+fonksiyon faktoriyel(n):
+    eğer n <= 1:
+        döndür 1
+    döndür n * faktoriyel(n - 1)
+
+yaz("5! =", faktoriyel(5))
+
+# --- Koşul ve mantıksal işleçler ---
+eğer toplam > 5 ve değil 0:
+    yaz("Toplam 5'ten büyük.")
+değilse:
+    yaz("Toplam küçük ya da eşit.")
+
+# --- Döngüde kes ve devam ---
+için n içinde aralık(10):
+    eğer n % 2 == 0:
+        devam
+    eğer n > 7:
+        kes
+    yaz("Tek sayı:", n)

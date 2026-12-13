@@ -29,6 +29,11 @@ kendi komutları (`parskur`, `parskopru` vb.) eklendi. PARS kaynak
 uzantısı artık **`.pars`** (eski `.prs` uyumlu). Python kütüphanelerini
 Türkçe sözdizimine uyarlayan bir **köprü** sistemi de eklendi.
 
+**1.0.4 güncellemeleri (1.0.3’ten sonra):**
+- **parsc C11 çekirdeği:** Saf C11 ile yazılmış bağımsız derleyici çekirdeği (`parsc/`): fonksiyonlar, metin/liste, döngüler ve mantıksal işleçler.
+- **Native derleme:** `pars derle dosya.pars --native -o program` parsc ile C11 üretip yerel ikili oluşturur (Windows'ta WSL `gcc`).
+- **Test/kapsam:** 718+ test ve %83+ kapsam.
+
 **1.0.3 güncellemeleri (1.0.1’den sonra):**
 - **Türkçe komut yüzeyi (birincil):** CLI yardım metni ve dokümanlar Türkçe komutlara göre güncellendi (`--giris`, `--surum`, `--yardim` vb.).
 - **Yeni/iyileştirilen komutlar:** `pars goster <dosya.pars>` eklendi (`-p` ile uyumlu). `parskur` birincil paket yöneticisi olarak öne çıkarıldı.
@@ -84,6 +89,7 @@ pars -cevir dosya.pars     # Python karşılığını göster
 pars -kontrol dosya.pars   # Sözdizimi kontrolü
 pars goster dosya.pars     # Çalıştır + üretilen Python'u göster
 pars derle dosya.pars      # .py dosyasına derle
+pars derle dosya.pars --native -o program  # C11 ikili üret (parsc)
 pars yeni projem          # Yeni proje iskeleti
 pars çalıştır <komut>     # Sistem komutu (kabuk yok)
 pars köprü requests       # Python kütüphanesini PARS'a uyarla

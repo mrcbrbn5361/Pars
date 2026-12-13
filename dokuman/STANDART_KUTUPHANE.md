@@ -1,7 +1,9 @@
 # Standart Kütüphane
 
 PARS standart kütüphanesi, Python modüllerini Türkçe sarmalayıcılarla sunar.
-v1.0.1 ile 28 modüle çıkmıştır.
+1.0.4 ile `pars/standart/` altında 34 Türkçe modül dosyası bulunur. Ayrıca
+tüm genel Python standart modülleri dinamik çeviri köprüsüyle erişilebilir
+(Windows'ta 169 modül).
 
 Modüller `içe_aktar <modül>` ile veya doğrudan ad alanında hazır gelir.
 

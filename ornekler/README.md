@@ -1,6 +1,6 @@
 # PARS Örnekleri
 
-`ornekler/` dizini PARS dilini öğrenmek için 32 `.pars` programı, `ornekler/cocuklar/`
+`ornekler/` dizini PARS dilini öğrenmek için 33 `.pars` programı, `ornekler/cocuklar/`
 altında ise çocuklar için 10 `.kolay` programı içerir. Dosyalar kolaydan zora doğru
 numaralandırılmıştır; her örnek kendi içinde çalışan bağımsız bir programdır.
 
@@ -118,6 +118,7 @@ Girdi bekleyen `.pars` örnekleri: `01_merhaba_dunya.pars` ve menü tabanlı
 |---|---|
 | `demo_ozet.pars` | PARS'ın dört seviyesini (doğal Türkçe, Kolay PARS, Standart PARS, Python) karşılaştıran kısa tanıtım çıktısı. |
 | `ezan.pars` | Namaz vakitlerini aladhan.com API'sinden çeken (çevrimdışıyken İstanbul yedek tablosunu kullanan) ezan saati/sayaç uygulaması; şehir argümanı ve `--bekle` modu destekler. |
+| `native_c11_ornek.pars` | parsc (saf C11 çekirdeği) ile derlenen örnek: değişkenler, metin, liste, döngü, fonksiyon ve mantıksal işleçler. `pars derle ornekler/native_c11_ornek.pars --native -o program` ile ya da doğrudan parsc ile derlenir. |
 
 ## Çocuklar için `.kolay` dosyaları
 

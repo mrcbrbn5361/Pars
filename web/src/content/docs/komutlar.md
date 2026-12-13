@@ -12,6 +12,7 @@ pars -cevir dosya.pars      # Python karşılığı
 pars -kontrol dosya.pars    # sözdizimi kontrolü
 pars goster dosya.pars      # çalıştır + Python kodu
 pars derle dosya.pars       # .py üret
+pars derle dosya.pars --native -o program  # C11 ikili üret (parsc)
 pars yeni proje            # proje iskeleti
 pars yeni paket --kutuphane # kütüphane iskeleti
 pars köprü json            # Python kütüphanesini uyarla

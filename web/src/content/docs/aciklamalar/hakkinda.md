@@ -9,7 +9,14 @@ PARS, Türkçe sözdizimli bir programlama dilidir. Python altyapısını kullan
 Türkçe anahtar kelimeler Python koduna çevrilir ve çalıştırılır. Böylece dil,
 Python ekosisteminin tamamına erişir.
 
+1.0.4 ile birlikte saf C11 ile yazılmış bağımsız bir derleyici çekirdeği
+(`parsc/`) de bulunur: PARS kodu C11'e çevrilip yerel bir ikiliye
+derlenebilir (`pars derle dosya.pars --native`).
+
 ## Sürümler
+
+- **1.0.4** (2026) — parsc saf C11 derleyici çekirdeği (fonksiyonlar, metin/liste,
+  döngüler, `pars derle --native`); test ve kapsam artışı.
 
 - **1.0.3** (2026) — Tam Türkçe sözdizimi ve metot köprüsü (`.ekle`, `.böl`, `.kırp`, `.anahtarlar` vb.), `eşleş`/`kalıp`, `verden`, tembel `içe_aktar`; otomatik `.pars` içe aktarma kancası, `pars yeni --kutuphane` iskeleti, boşluk/Türkçe karakterli dizin taşınabilirliği, Windows konsol UTF-8 koruması ve 495 birim test; `python -m pars` girişi, `parskur --yardım/--sürüm` ve AST tabanlı `.ekle()` köprüsü.
 

@@ -1,9 +1,9 @@
 ---
 title: Özellikler
-description: PARS 1.0.3 temel yetenekleri.
+description: PARS 1.0.4 temel yetenekleri.
 ---
 
-PARS 1.0.3'ün temel yetenekleri.
+PARS 1.0.4'ün temel yetenekleri.
 
 ## Türkçe sözdizimi ve metot köprüsü
 
@@ -44,6 +44,31 @@ fonksiyon kopyala(kaynak):
 tembel içe aktar matematik
 ```
 
+## parsc C11 çekirdeği
+
+`parsc/`, PARS kodunu saf C11'e çeviren bağımsız bir derleyici çekirdeğidir
+(lexer → parser/AST → codegen/C11). Fonksiyonlar, metin/liste, döngüler ve
+mantıksal işleçler desteklenir:
+
+```bash
+pars derle program.pars --native -o program
+```
+
+Windows'ta yerel C derleyicisi yoksa WSL (`pars-ubuntu`) içindeki `gcc`
+kullanılır; ayrıntılar için `dokuman/PARSC_C11_DERLEYICI.md` dosyasına bakın.
+
+## Otomatik dinamik çeviri köprüsü
+
+Genel Python standart kütüphanesi modülleri (Windows'ta 169 modül) ve 34
+Türkçe standart modül, dinamik köprü üzerinden erişilebilir. Türkçe adlar
+desteklenir; orijinal İngilizce adlar geriye dönük uyumluluk için korunur:
+
+```pars
+içe_aktar json
+veri = json.loads('{"ad": "PARS"}')
+yaz(veri["ad"])
+```
+
 ## Python kütüphane köprüsü
 
 ```pars
@@ -60,9 +85,10 @@ içe_aktar benim_paketim
 den_aktar benim_paketim içe_aktar fonksiyonum
 ```
 
-## 28 standart modül
+## 34 standart modül
 
 `matematik`, `metin`, `liste`, `dosya`, `zaman`, `ag`, `veritabani` ve daha fazlası.
+Ayrıca tüm genel Python standart modülleri dinamik köprüyle erişilebilir.
 
 ## AST tabanlı `.ekle()` köprüsü
 

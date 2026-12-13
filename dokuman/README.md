@@ -55,7 +55,10 @@ pars -kontrol dosya.pars # Sözdizimi kontrolü
 pars --surum             # Sürüm bilgisi
 parskur yükle <paket>    # Paket yükle
 pars yeni <proje_adı>    # Yeni proje oluştur
+pars derle dosya.pars --native -o program  # C11 ikili üret
 ```
+
+Native derleme ayrıntıları: [`PARSC_C11_DERLEYICI.md`](PARSC_C11_DERLEYICI.md)
 
 ## Python Kütüphaneleri
 
