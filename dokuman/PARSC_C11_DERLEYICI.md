@@ -19,9 +19,8 @@ Akış: **kaynak → lexer → tokenlar → parser → AST → codegen → C11 �
 
 - Tam sayı ve ondalıklı sayı sabitleri, çift tırnaklı metinler
 - Değişken atama: `x = 10`
-- Aritmetik: `+`, `-`, `*`, `/`, `%` (parantezler dahil); `%` tam sayı-tam sayı
-  işleminde C kalanını verir, en az biri ondalıklıysa Python'daki gibi sonuç
-  bölenin işaretini izler
+- Aritmetik: `+`, `-`, `*`, `/`, `%` (parantezler dahil); `%` Python semantiğini
+  izler: sonuç bölenin işaretini alır (`-7 % 2` → `1`, `7 % -2` → `-1`)
 - Karşılaştırma: `==`, `!=`, `<`, `>`, `<=`, `>=`
 - Mantıksal: `ve`, `veya`, `değil`
 - Yazdırma: `yaz(...)` (birden çok argüman boşlukla ayrılır)
@@ -32,7 +31,8 @@ Akış: **kaynak → lexer → tokenlar → parser → AST → codegen → C11 �
 - Liste: `[1, 2, 3]`, indeksleme `liste[0]`, `liste.ekle(deger)`, `uzunluk(liste)`
 - Metin: birleştirme (`+`) ve `uzunluk(metin)`
 - `aralık(n)`, `aralık(baş, bitiş)` ve `aralık(baş, bitiş, adım)` (bitiş hariç;
-  negatif adım desteklenir, adım 0 çalışma zamanı hatasıdır)
+  negatif adım desteklenir, adım 0 çalışma zamanı hatasıdır; tüm parametreler
+  tam sayı olmalıdır)
 - `genel ad[, ad2, ...]`: fonksiyon içinden üst düzey (global) değişkene erişim
   ve atama
 - `#` ile yorum satırları; 4 boşluklu girinti
@@ -77,8 +77,6 @@ pars derle ornekler/native_c11_ornek.pars --native -o program
   `clang`, `cl`, `zig`) → MinGW-w64 yaygın konumları (`C:\msys64\mingw64\bin`,
   `C:\msys64\ucrt64\bin`, `C:\mingw64\bin` vb.) → MSVC (`vswhere` ile bulunan
   `vcvars64.bat` ortamı). MSVC 14.51 ile doğrulanmıştır.
-- MSVC ile derlerken parsc ayrıştırıcısı varsayılan 1 MB yığını aştığı için
-  bağlayıcıya `/STACK:33554432` (32 MB) verilir.
 
 ### parsc ikili önbelleği
 
@@ -132,6 +130,54 @@ Tek sayı: 5
 Tek sayı: 7
 ```
 
+## Bellek modeli
+
+parsc büyük programlarda yığını (stack) korumak için ağır yapıları heap'te tutar:
+
+- Değişken ve fonksiyon tabloları heap'te (`calloc`) ayrılır; fonksiyon başına
+  yerel tablo da heap'tedir ve iş bitince serbest bırakılır.
+- AST, özyinelemesiz açık bir yığınla temizlenir; çok uzun `sonraki` zincirleri ve
+  sol tarafa yığılmış derin ağaçlar için yığın taşması riski yoktur.
+- Bellek ayrılamazsa `parsc: bellek yetersiz` mesajıyla sonlanır.
+
+## Derinlik sınırları ve Türkçe hatalar
+
+Aşırı iç içe kaynak çökme yerine anlaşılır bir Türkçe hata üretir:
+
+| Aşama | Sınır | Hata mesajı |
+|---|---|---|
+| Parser (iç içe ifade) | 256 | `iç içe ifade çok derin (en fazla 256 düzey)` |
+| Parser (iç içe blok) | 256 | `iç içe blok çok derin (en fazla 256 düzey)` |
+| Codegen (ifade) | 4096 | `iç içe ifade çok derin (en fazla 4096 düzey)` |
+| Codegen (deyim) | 4096 | `iç içe deyim çok derin (en fazla 4096 düzey)` |
+| Codegen (AST taraması) | 4096 | `AST çok derin (en fazla 4096 düzey)` |
+| İç içe liste yazdırma (çalışma zamanı) | 256 | `parsc hatası: iç içe liste çok derin (en fazla 256 düzey)` |
+
+## `aralık` tam sayı parametre kuralı
+
+`aralık()` parametreleri (`başlangıç`, `bitiş`, `adım`) tam sayı olmalıdır. Ondalıklı,
+sonsuz ya da NaN değer verilirse çalışma zamanında Türkçe hata bildirilir:
+
+```
+parsc hatası: aralık() tam sayı parametre bekliyor (bitiş = 2.5)
+```
+
+## `%` operatörü: Python semantiği
+
+`%` hem tam sayı hem ondalıklı işlenenlerde Python gibi davranır: sonuç bölenin
+işaretini alır. Negatif örnekler:
+
+| İfade | Sonuç |
+|---|---|
+| `-7 % 2` | `1` |
+| `7 % -2` | `-1` |
+| `-7 % -2` | `-1` |
+| `-7.5 % 2` | `0.5` |
+
+Tam sayı-tam sayı işleminde önce C'nin kalanı alınır, işaret bölene uymuyorsa bölen
+eklenir; `LLONG_MIN % -1` tanımsız davranışı özel olarak `0` döndürür. Ondalıklı
+kalan `fmod` gerektirmeden hesaplanır (libm bağımlılığı yoktur).
+
 ## Hata raporlama
 
 Derleme hataları satır numarası ve düz Türkçe karakterli mesajla `stderr`'e
@@ -143,6 +189,8 @@ parsc: derleme hatası: satır 4: tanımsız fonksiyon: 'yok'
 
 Çalışma zamanı hataları da Türkçedir ve `parsc hatası:` önekiyle bildirilir:
 `parsc hatası: sıfıra bölme`, `parsc hatası: aralık adımı 0 olamaz`,
+`parsc hatası: aralık() tam sayı parametre bekliyor (bitiş = 2.5)`,
+`parsc hatası: iç içe liste çok derin (en fazla 256 düzey)`,
 `parsc hatası: liste indeksi sınır dışında (5)`.
 
 Testler: `testler/test_parsc_cekirdek.py` parsc'yi derleyip uçtan uca

@@ -214,6 +214,21 @@ Türkçe tarih, ay takvimi, artık yıl, iş günü hesabı.
 
 `ArgumanAyristirici`, veri sınıfları ve `deneme` ile birim testleri.
 
+## 31 — Dört Seviye Özeti
+
+`ornekler/demo_ozet.pars` — PARS'ın dört seviyesini (doğal Türkçe, Kolay PARS,
+Standart PARS, Python) karşılaştıran kısa tanıtım çıktısı.
+
+## 32 — Ezan Vakitleri
+
+`ornekler/ezan.pars` — Namaz vakitlerini aladhan.com API'sinden çeker (çevrimdışıyken
+İstanbul yedek tablosunu kullanır); şehir argümanı ve `--bekle` sayaç modu destekler.
+
+## 33 — Yerel C11 Örneği
+
+`ornekler/native_c11_ornek.pars` — parsc (saf C11 çekirdeği) ile derlenen örnek:
+değişkenler, metin, liste, döngü, koşul ve fonksiyonlar.
+
 ## Çalıştırma
 
 ```bash

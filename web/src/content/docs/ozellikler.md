@@ -56,9 +56,12 @@ pars derle program.pars --native -o program
 
 Windows'ta yerel derleyici arayışı `PATH` → MinGW-w64 → MSVC sırasıyla yapılır;
 hiçbiri yoksa WSL (`pars-ubuntu`) içindeki `gcc` kullanılır. parsc ikilisi
-kullanıcı geçici dizininde önbelleklenir; `aralık(baş, bitiş, adım)`, `genel`
-bildirimi ve ondalıklı `%` de parsc'de desteklenir. Ayrıntılar için
-`dokuman/PARSC_C11_DERLEYICI.md` dosyasına bakın.
+kullanıcı geçici dizininde önbelleklenir. `aralık(baş, bitiş, adım)` (tam sayı
+parametrelerle), `genel` bildirimi ve Python semantikli `%` (negatiflerde de:
+`-7 % 2` → `1`) parsc'de desteklenir. Büyük tablolar heap'te tutulur; aşırı iç içe
+ifade, blok ve listeler çökme yerine Türkçe hata verir (parser 256, codegen 4096,
+liste yazdırma 256 düzey). Ayrıntılar için `dokuman/PARSC_C11_DERLEYICI.md`
+dosyasına bakın.
 
 ## Otomatik dinamik çeviri köprüsü
 

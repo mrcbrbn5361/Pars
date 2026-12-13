@@ -18,6 +18,19 @@
 #define EN_FAZLA_FONKSIYON 1024
 #define HAM_AD_UZUNLUGU 96
 #define ASCII_AD_UZUNLUGU 128
+/* AST ozyineleme siniri: cok derin ifadelerde yigin tasmasini onler. */
+#define EN_FAZLA_URETIM_DERINLIGI 4096
+
+static void *bellek_ayir(size_t boyut)
+{
+    void *alan = calloc(1, boyut);
+
+    if (alan == NULL) {
+        fprintf(stderr, "parsc: bellek yetersiz\n");
+        exit(1);
+    }
+    return alan;
+}
 
 typedef struct {
     const char *turkce;
@@ -49,6 +62,7 @@ typedef struct {
     int fonksiyon_icinde;
     int dongu_derinligi;   /* ic ice dongu sayisi: kir/devam icin */
     int sayac;             /* dongu ic degiskenlerine benzersiz ad */
+    int derinlik;          /* AST ozyineleme derinligi */
     FILE *cikti;
     Hata *hata;
 } Uretim;
@@ -136,8 +150,12 @@ static const char *const ON_BOLUM =
     "    return d.ondalik_deger != 0.0;\n"
     "}\n"
     "\n"
-    "static inline void Yaz(Deger d)\n"
+    "static inline void YazDerinlik(Deger d, int derinlik)\n"
     "{\n"
+    "    if (derinlik > 256) {\n"
+    "        fprintf(stderr, \"parsc hatası: iç içe liste çok derin (en fazla 256 düzey)\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
     "    if (d.tur == 2) {\n"
     "        printf(\"%s\", d.metin_deger);\n"
     "    } else if (d.tur == 3) {\n"
@@ -146,7 +164,7 @@ static const char *const ON_BOLUM =
     "        for (i = 0; i < d.liste_deger->adet; i++) {\n"
     "            if (i > 0)\n"
     "                printf(\", \");\n"
-    "            Yaz(d.liste_deger->ogeler[i]);\n"
+    "            YazDerinlik(d.liste_deger->ogeler[i], derinlik + 1);\n"
     "        }\n"
     "        printf(\"]\");\n"
     "    } else if (d.tur == 0) {\n"
@@ -162,6 +180,11 @@ static const char *const ON_BOLUM =
     "        else\n"
     "            printf(\"%s\", tampon);\n"
     "    }\n"
+    "}\n"
+    "\n"
+    "static inline void Yaz(Deger d)\n"
+    "{\n"
+    "    YazDerinlik(d, 0);\n"
     "}\n"
     "\n"
     "static inline void SayiBekle(Deger d)\n"
@@ -227,6 +250,38 @@ static const char *const ON_BOLUM =
     "    return Ondalik(a.ondalik_deger / b.ondalik_deger);\n"
     "}\n"
     "\n"
+    "/* Python uyumlu ondalik kalan; libm (fmod) gerektirmez. */\n"
+    "static inline double OndalikKalan(double a, double b)\n"
+    "{\n"
+    "    double m, k, sonuc;\n"
+    "    if (a != a)\n"
+    "        return a;\n"
+    "    if (b != b)\n"
+    "        return b;\n"
+    "    m = b < 0.0 ? -b : b;\n"
+    "    k = a < 0.0 ? -a : a;\n"
+    "    if (m == 0.0)\n"
+    "        return 0.0;\n"
+    "    if (k - k != 0.0)\n"
+    "        return a - a; /* sonsuz girdi: NaN */\n"
+    "    if (k >= m) {\n"
+    "        double d = m;\n"
+    "        while (d <= k / 2.0)\n"
+    "            d *= 2.0;\n"
+    "        while (d >= m) {\n"
+    "            if (k >= d)\n"
+    "                k -= d;\n"
+    "            d /= 2.0;\n"
+    "        }\n"
+    "    }\n"
+    "    sonuc = a < 0.0 ? -k : k;\n"
+    "    if (sonuc != 0.0 && ((sonuc < 0.0) != (b < 0.0)))\n"
+    "        sonuc += b;\n"
+    "    if (sonuc == 0.0)\n"
+    "        sonuc = b < 0.0 ? -0.0 : 0.0; /* Python: sifir kalanin isareti bolenden */\n"
+    "    return sonuc;\n"
+    "}\n"
+    "\n"
     "static inline Deger Mod(Deger a, Deger b)\n"
     "{\n"
     "    SayiBekle(a);\n"
@@ -235,16 +290,17 @@ static const char *const ON_BOLUM =
     "        fprintf(stderr, \"parsc hatası: sıfıra bölme\\n\");\n"
     "        exit(1);\n"
     "    }\n"
-    "    if (a.tur == 0 && b.tur == 0)\n"
-    "        return Tam(a.tam_deger % b.tam_deger);\n"
-    "    {\n"
-    "        double bolunen = a.tur == 0 ? (double)a.tam_deger : a.ondalik_deger;\n"
-    "        double bolen = b.tur == 0 ? (double)b.tam_deger : b.ondalik_deger;\n"
-    "        double kalan = bolunen - (double)(long long)(bolunen / bolen) * bolen;\n"
-    "        if (kalan != 0.0 && ((kalan < 0.0) != (bolen < 0.0)))\n"
-    "            kalan += bolen;\n"
-    "        return Ondalik(kalan);\n"
+    "    if (a.tur == 0 && b.tur == 0) {\n"
+    "        long long kalan;\n"
+    "        if (b.tam_deger == -1)\n"
+    "            return Tam(0); /* LLONG_MIN % -1 tanimsiz davranis olurdu */\n"
+    "        kalan = a.tam_deger % b.tam_deger;\n"
+    "        if (kalan != 0 && ((kalan < 0) != (b.tam_deger < 0)))\n"
+    "            kalan += b.tam_deger; /* Python: sonuc bolenin isaretini alir */\n"
+    "        return Tam(kalan);\n"
     "    }\n"
+    "    return Ondalik(OndalikKalan(a.tur == 0 ? (double)a.tam_deger : a.ondalik_deger,\n"
+    "                                b.tur == 0 ? (double)b.tam_deger : b.ondalik_deger));\n"
     "}\n"
     "\n"
     "static inline Deger Eksi(Deger a)\n"
@@ -337,9 +393,22 @@ static const char *const ON_BOLUM =
     "    return ListeDeger(l);\n"
     "}\n"
     "\n"
-    "/* aralık(n) ya da aralık(baslangic, bitis): Python range gibi, bitis haric. */\n"
     "/* aralık(n), aralık(başlangıç, bitiş) ya da aralık(başlangıç, bitiş, adım):\n"
-    "   Python range gibi; bitiş hariç. */\n"
+    "   Python range gibi; bitiş hariç. Adım tam sayı olmalıdır. */\n"
+    "static inline long long AralikTam(Deger d, const char *ad)\n"
+    "{\n"
+    "    double v;\n"
+    "    if (d.tur == 0)\n"
+    "        return d.tam_deger;\n"
+    "    v = d.ondalik_deger;\n"
+    "    if (v != v || v < -9223372036854775808.0 || v >= 9223372036854775808.0 ||\n"
+    "        v != (double)(long long)v) {\n"
+    "        fprintf(stderr, \"parsc hatası: aralık() tam sayı parametre bekliyor (%s = %g)\\n\", ad, v);\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    return (long long)v;\n"
+    "}\n"
+    "\n"
     "static inline Deger Aralik(Deger baslangic, Deger bitis, Deger adim)\n"
     "{\n"
     "    long long ilk, son, artim, i;\n"
@@ -347,9 +416,9 @@ static const char *const ON_BOLUM =
     "    SayiBekle(baslangic);\n"
     "    SayiBekle(bitis);\n"
     "    SayiBekle(adim);\n"
-    "    ilk = baslangic.tur == 0 ? baslangic.tam_deger : (long long)baslangic.ondalik_deger;\n"
-    "    son = bitis.tur == 0 ? bitis.tam_deger : (long long)bitis.ondalik_deger;\n"
-    "    artim = adim.tur == 0 ? adim.tam_deger : (long long)adim.ondalik_deger;\n"
+    "    ilk = AralikTam(baslangic, \"başlangıç\");\n"
+    "    son = AralikTam(bitis, \"bitiş\");\n"
+    "    artim = AralikTam(adim, \"adım\");\n"
     "    if (artim == 0) {\n"
     "        fprintf(stderr, \"parsc hatası: aralık adımı 0 olamaz\\n\");\n"
     "        exit(1);\n"
@@ -649,11 +718,17 @@ static int fonksiyon_ekle(FonksiyonTablosu *tablo, const Dugum *tanim, Hata *hat
  * Bir agactaki atamalari toplar. Fonksiyon tanimlari atlanir; cunku onlarin
  * govdeleri kendi yerel kapsaminda ayrica toplanir.
  */
-static int agac_degiskenleri_topla(const Dugum *d, DegiskenTablosu *tablo, char onek, Hata *hata)
+static int agac_degiskenleri_topla_ic(const Dugum *d, DegiskenTablosu *tablo,
+                                      char onek, Hata *hata, int derinlik)
 {
     for (; d != NULL; d = d->sonraki) {
         if (d->tur == DUGUM_FONKSIYON) {
             continue;
+        }
+        if (derinlik >= EN_FAZLA_URETIM_DERINLIGI) {
+            hata_ayarla(hata, d->satir,
+                        "AST çok derin (en fazla %d düzey)", EN_FAZLA_URETIM_DERINLIGI);
+            return 0;
         }
         if (d->tur == DUGUM_ATAMA && !degisken_ekle(tablo, d->metin, onek, hata)) {
             return 0;
@@ -661,26 +736,31 @@ static int agac_degiskenleri_topla(const Dugum *d, DegiskenTablosu *tablo, char 
         if (d->tur == DUGUM_ICIN && !degisken_ekle(tablo, d->metin, onek, hata)) {
             return 0;
         }
-        if (!agac_degiskenleri_topla(d->sol, tablo, onek, hata)) {
+        if (!agac_degiskenleri_topla_ic(d->sol, tablo, onek, hata, derinlik + 1)) {
             return 0;
         }
-        if (!agac_degiskenleri_topla(d->sag, tablo, onek, hata)) {
+        if (!agac_degiskenleri_topla_ic(d->sag, tablo, onek, hata, derinlik + 1)) {
             return 0;
         }
-        if (!agac_degiskenleri_topla(d->kosul, tablo, onek, hata)) {
+        if (!agac_degiskenleri_topla_ic(d->kosul, tablo, onek, hata, derinlik + 1)) {
             return 0;
         }
-        if (!agac_degiskenleri_topla(d->govde, tablo, onek, hata)) {
+        if (!agac_degiskenleri_topla_ic(d->govde, tablo, onek, hata, derinlik + 1)) {
             return 0;
         }
-        if (!agac_degiskenleri_topla(d->degilse_govde, tablo, onek, hata)) {
+        if (!agac_degiskenleri_topla_ic(d->degilse_govde, tablo, onek, hata, derinlik + 1)) {
             return 0;
         }
-        if (!agac_degiskenleri_topla(d->argumanlar, tablo, onek, hata)) {
+        if (!agac_degiskenleri_topla_ic(d->argumanlar, tablo, onek, hata, derinlik + 1)) {
             return 0;
         }
     }
     return 1;
+}
+
+static int agac_degiskenleri_topla(const Dugum *d, DegiskenTablosu *tablo, char onek, Hata *hata)
+{
+    return agac_degiskenleri_topla_ic(d, tablo, onek, hata, 0);
 }
 
 static int fonksiyonlari_topla(const Dugum *d, FonksiyonTablosu *tablo, Hata *hata)
@@ -751,6 +831,7 @@ static const char *degisken_coz(const Uretim *u, const char *ad, int satir)
 }
 
 static int ifade_uret(const Dugum *d, Uretim *u);
+static int ifade_uret_ic(const Dugum *d, Uretim *u);
 
 static int cagri_uret(const Dugum *d, Uretim *u)
 {
@@ -859,6 +940,21 @@ static int liste_uret(const Dugum *d, Uretim *u)
 
 static int ifade_uret(const Dugum *d, Uretim *u)
 {
+    int sonuc;
+
+    if (u->derinlik >= EN_FAZLA_URETIM_DERINLIGI) {
+        hata_ayarla(u->hata, d->satir,
+                    "iç içe ifade çok derin (en fazla %d düzey)", EN_FAZLA_URETIM_DERINLIGI);
+        return 0;
+    }
+    u->derinlik++;
+    sonuc = ifade_uret_ic(d, u);
+    u->derinlik--;
+    return sonuc;
+}
+
+static int ifade_uret_ic(const Dugum *d, Uretim *u)
+{
     switch (d->tur) {
     case DUGUM_SAYI:
         fprintf(u->cikti, "Tam(%lldLL)", d->tam_deger);
@@ -952,8 +1048,24 @@ static int ifade_uret(const Dugum *d, Uretim *u)
 }
 
 static int blok_uret(const Dugum *ilk, Uretim *u, int derinlik);
+static int deyim_uret_ic(const Dugum *d, Uretim *u, int derinlik);
 
 static int deyim_uret(const Dugum *d, Uretim *u, int derinlik)
+{
+    int sonuc;
+
+    if (u->derinlik >= EN_FAZLA_URETIM_DERINLIGI) {
+        hata_ayarla(u->hata, d->satir,
+                    "iç içe deyim çok derin (en fazla %d düzey)", EN_FAZLA_URETIM_DERINLIGI);
+        return 0;
+    }
+    u->derinlik++;
+    sonuc = deyim_uret_ic(d, u, derinlik);
+    u->derinlik--;
+    return sonuc;
+}
+
+static int deyim_uret_ic(const Dugum *d, Uretim *u, int derinlik)
 {
     switch (d->tur) {
     case DUGUM_ATAMA: {
@@ -1164,12 +1276,17 @@ static int ana_govde_uret(const Dugum *ilk, Uretim *u, int derinlik)
  * Boylece ad cozulurken en ust duzey (global) degiskene gidilir ve
  * gereksiz yerel tanim uretilmez. Parametreler korunur.
  */
-static void genel_bildirimlerini_uygula(const Dugum *d, DegiskenTablosu *yerel,
-                                       size_t korunacak)
+static int genel_bildirimlerini_uygula(const Dugum *d, DegiskenTablosu *yerel,
+                                      size_t korunacak, int derinlik, Hata *hata)
 {
     for (; d != NULL; d = d->sonraki) {
         if (d->tur == DUGUM_FONKSIYON) {
             continue;
+        }
+        if (derinlik >= EN_FAZLA_URETIM_DERINLIGI) {
+            hata_ayarla(hata, d->satir,
+                        "AST çok derin (en fazla %d düzey)", EN_FAZLA_URETIM_DERINLIGI);
+            return 0;
         }
         if (d->tur == DUGUM_GENEL) {
             const Dugum *ad;
@@ -1190,91 +1307,108 @@ static void genel_bildirimlerini_uygula(const Dugum *d, DegiskenTablosu *yerel,
                 }
             }
         }
-        genel_bildirimlerini_uygula(d->sol, yerel, korunacak);
-        genel_bildirimlerini_uygula(d->sag, yerel, korunacak);
-        genel_bildirimlerini_uygula(d->kosul, yerel, korunacak);
-        genel_bildirimlerini_uygula(d->govde, yerel, korunacak);
-        genel_bildirimlerini_uygula(d->degilse_govde, yerel, korunacak);
-        genel_bildirimlerini_uygula(d->argumanlar, yerel, korunacak);
+        if (!genel_bildirimlerini_uygula(d->sol, yerel, korunacak, derinlik + 1, hata)) {
+            return 0;
+        }
+        if (!genel_bildirimlerini_uygula(d->sag, yerel, korunacak, derinlik + 1, hata)) {
+            return 0;
+        }
+        if (!genel_bildirimlerini_uygula(d->kosul, yerel, korunacak, derinlik + 1, hata)) {
+            return 0;
+        }
+        if (!genel_bildirimlerini_uygula(d->govde, yerel, korunacak, derinlik + 1, hata)) {
+            return 0;
+        }
+        if (!genel_bildirimlerini_uygula(d->degilse_govde, yerel, korunacak, derinlik + 1, hata)) {
+            return 0;
+        }
+        if (!genel_bildirimlerini_uygula(d->argumanlar, yerel, korunacak, derinlik + 1, hata)) {
+            return 0;
+        }
     }
+    return 1;
 }
 
 static int fonksiyon_uret(const Fonksiyon *f, DegiskenTablosu *genel,
                           FonksiyonTablosu *fonksiyonlar, FILE *cikti, Hata *hata)
 {
-    DegiskenTablosu yerel;
+    DegiskenTablosu *yerel = (DegiskenTablosu *)bellek_ayir(sizeof *yerel);
     Uretim u;
     const Dugum *param;
     size_t i;
+    int sonuc = 0;
 
-    yerel.adet = 0;
     for (param = f->tanim->argumanlar; param != NULL; param = param->sonraki) {
-        if (degisken_bul(&yerel, param->metin) != NULL) {
+        if (degisken_bul(yerel, param->metin) != NULL) {
             hata_ayarla(hata, param->satir, "parametre adı yinelenmiş: '%s'", param->metin);
-            return 0;
+            goto temizle;
         }
-        if (!degisken_ekle(&yerel, param->metin, 'l', hata)) {
-            return 0;
+        if (!degisken_ekle(yerel, param->metin, 'l', hata)) {
+            goto temizle;
         }
     }
-    if (!agac_degiskenleri_topla(f->tanim->govde, &yerel, 'l', hata)) {
-        return 0;
+    if (!agac_degiskenleri_topla(f->tanim->govde, yerel, 'l', hata)) {
+        goto temizle;
     }
-    genel_bildirimlerini_uygula(f->tanim->govde, &yerel, f->parametre_sayisi);
+    if (!genel_bildirimlerini_uygula(f->tanim->govde, yerel, f->parametre_sayisi, 0, hata)) {
+        goto temizle;
+    }
 
     fprintf(cikti, "static Deger %s(", f->ascii);
     for (i = 0; i < f->parametre_sayisi; i++) {
         if (i > 0) {
             fputs(", ", cikti);
         }
-        fprintf(cikti, "Deger %s", yerel.ogeler[i].ascii);
+        fprintf(cikti, "Deger %s", yerel->ogeler[i].ascii);
     }
     if (f->parametre_sayisi == 0) {
         fputs("void", cikti);
     }
     fputs(")\n{\n", cikti);
-    for (i = f->parametre_sayisi; i < yerel.adet; i++) {
-        fprintf(cikti, "    Deger %s = Tam(0);\n", yerel.ogeler[i].ascii);
+    for (i = f->parametre_sayisi; i < yerel->adet; i++) {
+        fprintf(cikti, "    Deger %s = Tam(0);\n", yerel->ogeler[i].ascii);
     }
 
     u.genel = genel;
-    u.yerel = &yerel;
+    u.yerel = yerel;
     u.fonksiyonlar = fonksiyonlar;
     u.fonksiyon_icinde = 1;
     u.dongu_derinligi = 0;
     u.sayac = 0;
+    u.derinlik = 0;
     u.cikti = cikti;
     u.hata = hata;
 
     if (!blok_uret(f->tanim->govde, &u, 1)) {
-        return 0;
+        goto temizle;
     }
     fputs("    return Tam(0);\n}\n\n", cikti);
-    return 1;
+    sonuc = 1;
+temizle:
+    free(yerel);
+    return sonuc;
 }
 
 int c_kodu_uret(const Dugum *kok, FILE *cikti, Hata *hata)
 {
-    DegiskenTablosu genel;
-    FonksiyonTablosu fonksiyonlar;
+    DegiskenTablosu *genel = (DegiskenTablosu *)bellek_ayir(sizeof *genel);
+    FonksiyonTablosu *fonksiyonlar = (FonksiyonTablosu *)bellek_ayir(sizeof *fonksiyonlar);
     Uretim u;
     size_t i;
+    int sonuc = 0;
 
-    genel.adet = 0;
-    fonksiyonlar.adet = 0;
-
-    if (!agac_degiskenleri_topla(kok, &genel, 'v', hata)) {
-        return 0;
+    if (!agac_degiskenleri_topla(kok, genel, 'v', hata)) {
+        goto temizle;
     }
-    if (!fonksiyonlari_topla(kok, &fonksiyonlar, hata)) {
-        return 0;
+    if (!fonksiyonlari_topla(kok, fonksiyonlar, hata)) {
+        goto temizle;
     }
 
     fputs(ON_BOLUM, cikti);
 
     /* Ozyinelemeyi desteklemek icin once tum fonksiyonlarin ileri bildirimi. */
-    for (i = 0; i < fonksiyonlar.adet; i++) {
-        const Fonksiyon *f = &fonksiyonlar.ogeler[i];
+    for (i = 0; i < fonksiyonlar->adet; i++) {
+        const Fonksiyon *f = &fonksiyonlar->ogeler[i];
         size_t p;
 
         fprintf(cikti, "static Deger %s(", f->ascii);
@@ -1290,38 +1424,43 @@ int c_kodu_uret(const Dugum *kok, FILE *cikti, Hata *hata)
         }
         fputs(");\n", cikti);
     }
-    if (fonksiyonlar.adet > 0) {
+    if (fonksiyonlar->adet > 0) {
         fputc('\n', cikti);
     }
 
     /* En ust duzey degiskenler dosya kapsaminda: fonksiyonlar da erisebilsin. */
-    for (i = 0; i < genel.adet; i++) {
-        fprintf(cikti, "static Deger %s;\n", genel.ogeler[i].ascii);
+    for (i = 0; i < genel->adet; i++) {
+        fprintf(cikti, "static Deger %s;\n", genel->ogeler[i].ascii);
     }
-    if (genel.adet > 0) {
+    if (genel->adet > 0) {
         fputc('\n', cikti);
     }
 
-    for (i = 0; i < fonksiyonlar.adet; i++) {
-        if (!fonksiyon_uret(&fonksiyonlar.ogeler[i], &genel, &fonksiyonlar, cikti, hata)) {
-            return 0;
+    for (i = 0; i < fonksiyonlar->adet; i++) {
+        if (!fonksiyon_uret(&fonksiyonlar->ogeler[i], genel, fonksiyonlar, cikti, hata)) {
+            goto temizle;
         }
     }
 
-    u.genel = &genel;
+    u.genel = genel;
     u.yerel = NULL;
-    u.fonksiyonlar = &fonksiyonlar;
+    u.fonksiyonlar = fonksiyonlar;
     u.fonksiyon_icinde = 0;
     u.dongu_derinligi = 0;
     u.sayac = 0;
+    u.derinlik = 0;
     u.cikti = cikti;
     u.hata = hata;
 
     fputs("int main(void)\n{\n", cikti);
     if (!ana_govde_uret(kok, &u, 1)) {
-        return 0;
+        goto temizle;
     }
     fputs("    Temizle();\n", cikti);
     fputs("    return 0;\n}\n", cikti);
-    return 1;
+    sonuc = 1;
+temizle:
+    free(genel);
+    free(fonksiyonlar);
+    return sonuc;
 }

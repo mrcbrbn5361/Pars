@@ -490,11 +490,9 @@ def _derle_native(dosya_yolu: str, hedef: str | None = None) -> None:
                 if derleyici_adi in ("zig", "zig.exe"):
                     derleyici_komutu.append("cc")
                 if msvc:
-                    # parsc ayrıştırıcısı MSVC'nin varsayılan 1 MB yığınını aşar.
                     msvc_komutu = [
                         str(msvc_derleyici), "/nologo", "/O2", "/std:c11",
                         *map(str, kaynaklar), f"/Fe:{parsc_ikili}",
-                        "/link", "/STACK:33554432",
                     ]
                     calistir(msvc_komutu, "parsc derleniyor (MSVC)",
                              cwd=str(gecici), env=msvc_ortami)

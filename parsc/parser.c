@@ -25,14 +25,21 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Icerik derinligi siniri: asiri ic ice ifade/blok yigin tasmasini onler. */
+#define EN_FAZLA_DERINLIK 256
+
 typedef struct {
     const TokenListesi *tokenler;
     size_t konum;
+    int derinlik;
     Hata *hata;
 } Ayristirici;
 
 static Dugum *deyim_ayristir(Ayristirici *a);
 static Dugum *ifade_ayristir(Ayristirici *a);
+static Dugum *ifade_ayristir_ic(Ayristirici *a);
+static Dugum *blok_ayristir(Ayristirici *a);
+static Dugum *blok_ayristir_ic(Ayristirici *a);
 
 static void *bellek_ayir(size_t boyut)
 {
@@ -43,6 +50,17 @@ static void *bellek_ayir(size_t boyut)
         exit(1);
     }
     return alan;
+}
+
+static void *bellek_buyut(void *alan, size_t boyut)
+{
+    void *yeni = realloc(alan, boyut);
+
+    if (yeni == NULL) {
+        fprintf(stderr, "parsc: bellek yetersiz\n");
+        exit(1);
+    }
+    return yeni;
 }
 
 static char *metin_kopyala(const char *kaynak)
@@ -131,20 +149,54 @@ static void listeye_ekle(Dugum **ilk, Dugum **son, Dugum *deyim)
     *son = deyim;
 }
 
-static void dugum_serbest_birak(Dugum *d)
+/*
+ * AST'yi acik yiginla serbest birakir. Boylece cok uzun "sonraki" zincirleri
+ * ya da sol tarafa yigilmis derin agaclar ozyineleme yapmadan temizlenir;
+ * yigin tasmasi riski kalmaz.
+ */
+static void dugum_serbest_birak(Dugum *kok)
 {
-    if (d == NULL) {
+    Dugum **yigin;
+    size_t adet = 0;
+    size_t kapasite = 64;
+
+    if (kok == NULL) {
         return;
     }
-    dugum_serbest_birak(d->sol);
-    dugum_serbest_birak(d->sag);
-    dugum_serbest_birak(d->kosul);
-    dugum_serbest_birak(d->govde);
-    dugum_serbest_birak(d->degilse_govde);
-    dugum_serbest_birak(d->argumanlar);
-    dugum_serbest_birak(d->sonraki);
-    free(d->metin);
-    free(d);
+    yigin = (Dugum **)bellek_ayir(kapasite * sizeof *yigin);
+    yigin[adet++] = kok;
+    while (adet > 0) {
+        Dugum *d = yigin[--adet];
+
+        if (adet + 7 > kapasite) {
+            kapasite *= 2;
+            yigin = (Dugum **)bellek_buyut(yigin, kapasite * sizeof *yigin);
+        }
+        if (d->sol != NULL) {
+            yigin[adet++] = d->sol;
+        }
+        if (d->sag != NULL) {
+            yigin[adet++] = d->sag;
+        }
+        if (d->kosul != NULL) {
+            yigin[adet++] = d->kosul;
+        }
+        if (d->govde != NULL) {
+            yigin[adet++] = d->govde;
+        }
+        if (d->degilse_govde != NULL) {
+            yigin[adet++] = d->degilse_govde;
+        }
+        if (d->argumanlar != NULL) {
+            yigin[adet++] = d->argumanlar;
+        }
+        if (d->sonraki != NULL) {
+            yigin[adet++] = d->sonraki;
+        }
+        free(d->metin);
+        free(d);
+    }
+    free(yigin);
 }
 
 void dugumu_serbest_birak(Dugum *kok)
@@ -511,6 +563,21 @@ static Dugum *mantiksal_ve_ayristir(Ayristirici *a)
 /* Oncelik: değil > ve > veya (Python ile ayni). */
 static Dugum *ifade_ayristir(Ayristirici *a)
 {
+    Dugum *sonuc;
+
+    if (a->derinlik >= EN_FAZLA_DERINLIK) {
+        hata_ayarla(a->hata, simdiki(a)->satir,
+                    "iç içe ifade çok derin (en fazla %d düzey)", EN_FAZLA_DERINLIK);
+        return NULL;
+    }
+    a->derinlik++;
+    sonuc = ifade_ayristir_ic(a);
+    a->derinlik--;
+    return sonuc;
+}
+
+static Dugum *ifade_ayristir_ic(Ayristirici *a)
+{
     Dugum *sol = mantiksal_ve_ayristir(a);
 
     while (sol != NULL && kontrol_anahtar(a, "veya")) {
@@ -529,6 +596,21 @@ static Dugum *ifade_ayristir(Ayristirici *a)
 }
 
 static Dugum *blok_ayristir(Ayristirici *a)
+{
+    Dugum *sonuc;
+
+    if (a->derinlik >= EN_FAZLA_DERINLIK) {
+        hata_ayarla(a->hata, simdiki(a)->satir,
+                    "iç içe blok çok derin (en fazla %d düzey)", EN_FAZLA_DERINLIK);
+        return NULL;
+    }
+    a->derinlik++;
+    sonuc = blok_ayristir_ic(a);
+    a->derinlik--;
+    return sonuc;
+}
+
+static Dugum *blok_ayristir_ic(Ayristirici *a)
 {
     Dugum *ilk = NULL;
     Dugum *son = NULL;
@@ -944,6 +1026,7 @@ int ayristir(const TokenListesi *tokenler, Dugum **kok, Hata *hata)
 
     a.tokenler = tokenler;
     a.konum = 0;
+    a.derinlik = 0;
     a.hata = hata;
 
     while (kontrol(&a, TOKEN_SATIR_SONU)) {

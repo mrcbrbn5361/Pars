@@ -119,13 +119,31 @@ def ortam_yolu(ortam: DerleyiciOrtami, yol: Path) -> str:
     return posix
 
 
-def komut_calistir(
+# WSL kaynaklı geçici hatalar: tek denemelik yeniden deneme ile tolere edilir.
+GECICI_HATA_DESENLERI = (
+    "cannot open",
+    "assembler",
+    "ERROR_TIMEOUT",
+    "Wsl/Service",
+    "connection refused",
+    "bağlantı koptu",
+    "timed out",
+)
+
+
+def _gecici_hata_mi(sonuc: subprocess.CompletedProcess[str]) -> bool:
+    """Komut çıktısında WSL kaynaklı geçici hata izi var mı?"""
+    metin = ((sonuc.stdout or "") + (sonuc.stderr or "")).lower()
+    return any(desen.lower() in metin for desen in GECICI_HATA_DESENLERI)
+
+
+def _komut_calistir_bir_kez(
     ortam: DerleyiciOrtami,
     komut: list[str],
     calisma_dizini: Path,
-    zaman_asimi: int = ZAMAN_ASIMI,
+    zaman_asimi: int,
 ) -> subprocess.CompletedProcess[str]:
-    """Komutu yerelde ya da WSL içinde, zaman aşımıyla çalıştırır."""
+    """Komutu tek denemede yerelde ya da WSL içinde çalıştırır."""
     if ortam.wsl_mi:
         betik = "cd {dizin} && {komut}".format(
             dizin=shlex.quote(ortam_yolu(ortam, calisma_dizini)),
@@ -147,6 +165,23 @@ def komut_calistir(
         errors="replace",
         timeout=zaman_asimi,
     )
+
+
+def komut_calistir(
+    ortam: DerleyiciOrtami,
+    komut: list[str],
+    calisma_dizini: Path,
+    zaman_asimi: int = ZAMAN_ASIMI,
+) -> subprocess.CompletedProcess[str]:
+    """Komutu çalıştırır; WSL geçici hata verirse bir kez yeniden dener.
+
+    İkinci deneme de başarısız olursa son sonuç döner; böylece kalıcı hatalar
+    gizlenmez ve testler eskisi gibi hata verir.
+    """
+    sonuc = _komut_calistir_bir_kez(ortam, komut, calisma_dizini, zaman_asimi)
+    if ortam.wsl_mi and _gecici_hata_mi(sonuc):
+        sonuc = _komut_calistir_bir_kez(ortam, komut, calisma_dizini, zaman_asimi)
+    return sonuc
 
 
 def hata_mesaji(sonuc: subprocess.CompletedProcess[str]) -> str:
@@ -547,3 +582,64 @@ def test_parsc_ondalikli_mod(parsc_ortami: ParscOrtami) -> None:
     )
     cikti = _pars_programini_calistir(parsc_ortami, kod)
     assert cikti == "1.5\n0.5\n1\n2", "beklenmeyen çıktı: {!r}".format(cikti)
+
+
+def test_gecici_hata_desenleri_ayirt_edilir() -> None:
+    """Yalnızca WSL kaynaklı geçici hata izleri yeniden denemeyi tetikler."""
+    gecici = [
+        subprocess.CompletedProcess([], 1, "", "ld.exe: cannot open output file"),
+        subprocess.CompletedProcess([], -1, "", "Wsl/Service/CreateInstance/ERROR_TIMEOUT"),
+        subprocess.CompletedProcess([], 1, "", "Assembler messages:"),
+    ]
+    for sonuc in gecici:
+        assert _gecici_hata_mi(sonuc) is True
+    kalici = subprocess.CompletedProcess(
+        [], 1, "", "parsc: derleme hatası: satır 2: tanımsız değişken: 'x'"
+    )
+    assert _gecici_hata_mi(kalici) is False
+
+
+def test_parsc_negatif_tam_sayi_mod(parsc_ortami: ParscOrtami) -> None:
+    """Negatif tam sayılarda % Python semantiğini izlemeli."""
+    kod = "yaz(-7 % 2)\nyaz(7 % -2)\n"
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "1\n-1", "beklenen '1\\n-1', alınan {!r}".format(cikti)
+
+
+def test_parsc_aralik_ondalik_parametre_hatasi(parsc_ortami: ParscOrtami) -> None:
+    """aralık ondalıklı parametre alınca Türkçe hatayla sonlanmalı."""
+    ortam = parsc_ortami.ortam
+    for ifade, beklenen in (("aralık(0, 2.5)", "bitiş = 2.5"), ("aralık(1.5, 5)", "başlangıç = 1.5")):
+        calistirilabilir = _pars_ikilisi_uret(parsc_ortami, "yaz({})\n".format(ifade))
+        sonuc = komut_calistir(
+            ortam, [ortam_yolu(ortam, calistirilabilir)], parsc_ortami.calisma_dizini
+        )
+        assert sonuc.returncode != 0, "{} hata vermedi:\n{}".format(ifade, hata_mesaji(sonuc))
+        assert "tam sayı parametre bekliyor" in (sonuc.stderr or ""), hata_mesaji(sonuc)
+        assert beklenen in (sonuc.stderr or ""), hata_mesaji(sonuc)
+
+
+def test_parsc_ic_ice_liste_kaynak_siniri(parsc_ortami: ParscOrtami) -> None:
+    """~300 düzey iç içe liste kaynağı Türkçe hata vermeli, çökmemeli."""
+    kod = "x = " + "[" * 300 + "]" * 300 + "\nyaz(x)\n"
+    sonuc = _parsc_calistir(parsc_ortami, kod)
+    assert sonuc.returncode != 0, "derin liste hata vermedi:\n" + hata_mesaji(sonuc)
+    bilesik = (sonuc.stdout or "") + (sonuc.stderr or "")
+    assert "iç içe" in bilesik and "çok derin" in bilesik, hata_mesaji(sonuc)
+
+
+def test_parsc_ic_ice_liste_yazdirma_siniri(parsc_ortami: ParscOrtami) -> None:
+    """Çalışma anında 300 düzey derinleşen liste yazdırılırken Türkçe hata vermeli."""
+    kod = (
+        "x = []\n"
+        "için i içinde aralık(300):\n"
+        "    x = [x]\n"
+        "yaz(x)\n"
+    )
+    ortam = parsc_ortami.ortam
+    calistirilabilir = _pars_ikilisi_uret(parsc_ortami, kod)
+    sonuc = komut_calistir(
+        ortam, [ortam_yolu(ortam, calistirilabilir)], parsc_ortami.calisma_dizini
+    )
+    assert sonuc.returncode in (0, 1), "çökme olabilir:\n" + hata_mesaji(sonuc)
+    assert "iç içe liste çok derin" in (sonuc.stderr or ""), hata_mesaji(sonuc)
