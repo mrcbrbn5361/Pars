@@ -24,6 +24,22 @@ def test_pars_kanca_ve_kardes_modul(tmp_path):
         sys.modules.pop('kardes_x', None)
 
 
+def test_yerel_pars_standart_modulu_golgelemez(tmp_path, monkeypatch):
+    """Yerel metin.pars, pars.standart.metin içe aktarmasını ele geçirmemeli."""
+    (tmp_path / 'metin.pars').write_text('yaz("GOLGE")\n', encoding='utf-8')
+    from pars.cekirdek import ice_aktarma
+    from pars.cekirdek.yurutucu import ad_alani_olustur
+
+    monkeypatch.delitem(sys.modules, 'pars.standart.metin', raising=False)
+    monkeypatch.delitem(sys.modules, 'metin', raising=False)
+    bulucu = ice_aktarma.kur()
+    monkeypatch.setattr(bulucu, 'ek_yollar', [])
+
+    ad_alani_olustur(str(tmp_path / 'program.pars'))
+
+    assert sys.modules['pars.standart.metin'].__file__.endswith('metin.py')
+
+
 def test_turkce_karakterli_modul(tmp_path):
     (tmp_path / 'modül_türkçe.pars').write_text('değer = 7\n', encoding='utf-8')
     from pars.cekirdek import ice_aktarma

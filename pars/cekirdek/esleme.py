@@ -171,8 +171,9 @@ def _paket_listele() -> None:
 
 def _utf8_acik(dosya, kip: str = 'r', *argumanlar, **secenekler):
     """Metin modunda varsayılan kodlaması UTF-8 olan open sarmalayıcısı."""
-    if ('b' not in kip and 'encoding' not in secenekler
-            and not argumanlar):
+    # Konumsal argümanlar buffering (1) ve encoding (2) olabilir;
+    # encoding konumsal verilmişse anahtar sözcükle ikinci kez vermeyiz.
+    if 'b' not in kip and 'encoding' not in secenekler and len(argumanlar) < 2:
         secenekler['encoding'] = 'utf-8'
     return open(dosya, kip, *argumanlar, **secenekler)
 

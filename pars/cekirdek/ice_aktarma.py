@@ -65,6 +65,16 @@ class ParsBulucu(importlib.abc.MetaPathFinder):
                 yield dizin
 
     def find_spec(self, tam_ad, yol=None, hedef=None):
+        # Alt modül isteklerinde yalnızca üst paket bir PARS paketiyse ara.
+        # Böylece gerçek Python paketlerinin alt modülleri (ör.
+        # pars.standart.metin) yerel .pars dosyalarıyla gölgelenmez.
+        if '.' in tam_ad:
+            ust_ad = tam_ad.rpartition('.')[0]
+            ust = sys.modules.get(ust_ad)
+            ust_yukleyici = getattr(getattr(ust, '__spec__', None),
+                                    'loader', None)
+            if not isinstance(ust_yukleyici, ParsYukleyici):
+                return None
         parca = tam_ad.rpartition('.')[2]
         for dizin in self._dizinler(yol):
             paket = os.path.join(dizin, parca)

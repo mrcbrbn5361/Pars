@@ -11,6 +11,7 @@ PARS Etkileşimli Konsol (REPL)
 """
 
 import code
+from . import kodlama
 from .ceviri import cevir
 from .hatalar import hata_goster
 from .yurutucu import ad_alani_olustur, PARS_SURUM
@@ -91,6 +92,7 @@ def _goster(deger: object) -> str:
 
 def repl_baslat() -> None:
     """PARS REPL konsolunu başlatır."""
+    kodlama.ortami_utf8_yap()
     print(BANNER)
 
     alan = ad_alani_olustur('<repl>')

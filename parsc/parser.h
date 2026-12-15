@@ -23,6 +23,8 @@ typedef enum {
     DUGUM_DONDUR,
     DUGUM_CAGRII,
     DUGUM_LISTE,
+    DUGUM_SOZLUK,
+    DUGUM_KUME,
     DUGUM_INDEKS,
     DUGUM_ICIN,
     DUGUM_KIR,

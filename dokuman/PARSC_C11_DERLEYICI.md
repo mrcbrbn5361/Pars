@@ -29,7 +29,13 @@ Akış: **kaynak → lexer → tokenlar → parser → AST → codegen → C11 �
 - Döngü denetimi: `kır` / `kes`, `devam_et` / `devam`
 - Fonksiyon: `fonksiyon ad(parametreler):` ve `döndür ...`
 - Liste: `[1, 2, 3]`, indeksleme `liste[0]`, `liste.ekle(deger)`, `uzunluk(liste)`
-- Metin: birleştirme (`+`) ve `uzunluk(metin)`
+- Sözlük: `{"a": 1, "b": 2}` ve `{}` (boş sözlük), anahtarla indeksleme
+  `sozluk["a"]`, `uzunluk(sozluk)`, anahtarlar üzerinde `için` döngüsü
+- Küme: `{1, 2, 3}` (yinelenenler tekilleşir), `kume.ekle(deger)`,
+  `uzunluk(kume)`, elemanlar üzerinde `için` döngüsü
+- Metin: birleştirme (`+`) ve `uzunluk(metin)`; uzunluk kod noktası sayar
+  (`uzunluk("şğİı")` = 4). Geçersiz UTF-8 dizisi derleme hatası verir.
+  Yorumlardaki baytlar denetlenmez (sınırlama).
 - `aralık(n)`, `aralık(baş, bitiş)` ve `aralık(baş, bitiş, adım)` (bitiş hariç;
   negatif adım desteklenir, adım 0 çalışma zamanı hatasıdır; tüm parametreler
   tam sayı olmalıdır)
@@ -37,7 +43,7 @@ Akış: **kaynak → lexer → tokenlar → parser → AST → codegen → C11 �
   ve atama
 - `#` ile yorum satırları; 4 boşluklu girinti
 
-Henüz desteklenmeyen: sınıf/nesne, sözlük/küme, `içe_aktar`, f-dizeleri,
+Henüz desteklenmeyen: sınıf/nesne, `içe_aktar`, f-dizeleri,
 `yoksa`, `dene/hariç`, `girdi` ve çok satırlı blok içeren gelişmiş ifadeler.
 
 ## Doğrudan parsc kullanımı

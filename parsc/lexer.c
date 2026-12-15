@@ -93,6 +93,49 @@ static int devam_mi(unsigned char c)
     return harf_mi(c) || (c >= '0' && c <= '9');
 }
 
+/* UTF-8 çok baytlı dizinin bayt uzunluğunu döndürür; geçersizse 0. */
+static size_t utf8_dizi_uzunlugu(const unsigned char *p, size_t kalan)
+{
+    unsigned char c = p[0];
+    size_t gerekli;
+    size_t i;
+
+    if (c < 0x80) {
+        return 1;
+    }
+    if (c >= 0xC2 && c <= 0xDF) {
+        gerekli = 1;
+    } else if (c >= 0xE0 && c <= 0xEF) {
+        gerekli = 2;
+    } else if (c >= 0xF0 && c <= 0xF4) {
+        gerekli = 3;
+    } else {
+        return 0;
+    }
+    if (kalan < gerekli + 1) {
+        return 0;
+    }
+    for (i = 1; i <= gerekli; i++) {
+        if ((p[i] & 0xC0) != 0x80) {
+            return 0;
+        }
+    }
+    /* Aşırı uzun ve aralık dışı kod noktalarını reddet. */
+    if (c == 0xE0 && p[1] < 0xA0) {
+        return 0;
+    }
+    if (c == 0xED && p[1] > 0x9F) {
+        return 0;
+    }
+    if (c == 0xF0 && p[1] < 0x90) {
+        return 0;
+    }
+    if (c == 0xF4 && p[1] > 0x8F) {
+        return 0;
+    }
+    return gerekli + 1;
+}
+
 static int anahtar_mi(const char *metin)
 {
     size_t i;
@@ -132,6 +175,8 @@ const char *token_turu_adi(TokenTuru tur)
     case TOKEN_NOKTA: return "'.'";
     case TOKEN_SOL_KOSELI: return "'['";
     case TOKEN_SAG_KOSELI: return "']'";
+    case TOKEN_SOL_KIVIRLI: return "'{'";
+    case TOKEN_SAG_KIVIRLI: return "'}'";
     case TOKEN_SATIR_SONU: return "satır sonu";
     case TOKEN_GIRINTI: return "girinti";
     case TOKEN_GERI_GIRINTI: return "geri girinti";
@@ -257,7 +302,18 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
             size_t baslangic = l.konum;
 
             while (l.konum < l.uzunluk && devam_mi((unsigned char)kaynak[l.konum])) {
-                l.konum++;
+                if ((unsigned char)kaynak[l.konum] >= 0x80) {
+                    size_t adim = utf8_dizi_uzunlugu(
+                        (const unsigned char *)kaynak + l.konum, l.uzunluk - l.konum);
+
+                    if (adim == 0) {
+                        hata_ayarla(hata, l.satir, "tanımlatıcıda geçersiz UTF-8 dizisi");
+                        return 0;
+                    }
+                    l.konum += adim;
+                } else {
+                    l.konum++;
+                }
             }
             {
                 char *ad = dilim_kopyala(kaynak + baslangic, l.konum - baslangic);
@@ -317,6 +373,20 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
                     hata_ayarla(hata, baslangic_satir, "metin satır sonunda kapatılmadı");
                     return 0;
                 }
+                if ((unsigned char)k >= 0x80) {
+                    size_t adim = utf8_dizi_uzunlugu(
+                        (const unsigned char *)kaynak + l.konum, l.uzunluk - l.konum);
+
+                    if (adim == 0) {
+                        free(tampon);
+                        hata_ayarla(hata, l.satir, "metinde geçersiz UTF-8 dizisi");
+                        return 0;
+                    }
+                    memcpy(tampon + uzunluk_t, kaynak + l.konum, adim);
+                    uzunluk_t += adim;
+                    l.konum += adim;
+                    continue;
+                }
                 if (k == '\\' && l.konum + 1 < l.uzunluk) {
                     char sonraki = kaynak[l.konum + 1];
 
@@ -366,6 +436,14 @@ int tokenlestir(const char *kaynak, size_t uzunluk, TokenListesi *liste, Hata *h
                 l.parantez_derinligi--;
             }
             token_ekle(&l, TOKEN_SAG_KOSELI);
+            break;
+        case '{': l.konum++; l.parantez_derinligi++; token_ekle(&l, TOKEN_SOL_KIVIRLI); break;
+        case '}':
+            l.konum++;
+            if (l.parantez_derinligi > 0) {
+                l.parantez_derinligi--;
+            }
+            token_ekle(&l, TOKEN_SAG_KIVIRLI);
             break;
         case '(':
             l.konum++;

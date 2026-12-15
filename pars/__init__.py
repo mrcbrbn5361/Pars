@@ -6,7 +6,7 @@ PARS — Türkçe Programlama Dili
 Python altyapısını kullanan, tamamen Türkçe sözdizimli programlama dili.
 """
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 __author__ = "PARS Topluluğu"
 __license__ = "MIT"
 __url__ = "https://github.com/mrcbrbn5361/Pars"

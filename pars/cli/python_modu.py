@@ -17,6 +17,7 @@ import sys
 from typing import Iterable, Optional
 
 from pars import __version__
+from pars.cekirdek import kodlama
 
 PROGRAM = 'parspy'
 
@@ -82,6 +83,7 @@ def konsol() -> None:
 
 def main(argv: Optional[Iterable[str]] = None) -> int:
     """parspy giriş noktası."""
+    kodlama.ortami_utf8_yap()
     ay = argparse.ArgumentParser(
         prog=PROGRAM,
         description='PARS Python Modu — python komutu yerine parspy',

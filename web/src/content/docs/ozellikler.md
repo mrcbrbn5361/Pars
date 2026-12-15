@@ -1,9 +1,25 @@
 ---
 title: Özellikler
-description: PARS 1.0.4 temel yetenekleri.
+description: PARS 1.0.5 temel yetenekleri.
 ---
 
-PARS 1.0.4'ün temel yetenekleri.
+PARS 1.0.5'in temel yetenekleri.
+
+## Kendi kendini güncelleme
+
+```bash
+pars güncelle              # PARS'ı PyPI'den güncelle
+pars güncelle --kontrol-et # Yalnızca yeni sürüm var mı denetle
+```
+
+`PARS_GUNCELLEME_KONTROLU=1` iken `pars --sürüm` yeni sürümü bildirir. Güncelleme
+yalnızca HTTPS üzerinden PyPI'a bağlanır; editable kurulumlarda yükseltme atlanır.
+`parskur güncelle` ise PARS paketlerini günceller.
+
+## UTF-8 konsol garantisi
+
+stdin/stdout/stderr tüm giriş noktalarında UTF-8'dir; `aç()` metin modunda
+varsayılan olarak UTF-8 kullanır.
 
 ## Türkçe sözdizimi ve metot köprüsü
 

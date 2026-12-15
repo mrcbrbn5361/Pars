@@ -25,6 +25,8 @@ STANDART_MODULLER: Tuple[Tuple[str, str, str], ...] = (
     ('metin',           'metin',           'pars.standart.metin'),
     ('liste',           'liste',           'pars.standart.liste'),
     ('koleksiyonlar',   'koleksiyonlar',   'pars.standart.koleksiyonlar'),
+    ('ikili_arama',     'ikili arama',     'pars.standart.ikili_arama'),
+    ('oncelikli_kuyruk', 'öncelikli kuyruk', 'pars.standart.oncelikli_kuyruk'),
     ('yinelenebilirler', 'yinelenebilirler', 'pars.standart.yinelenebilirler'),
     ('fonksiyonel',     'fonksiyonel',     'pars.standart.fonksiyonel'),
     ('dosya',           'dosya',           'pars.standart.dosya'),
@@ -33,6 +35,7 @@ STANDART_MODULLER: Tuple[Tuple[str, str, str], ...] = (
     ('takvim',          'takvim',          'pars.standart.takvim'),
     ('sistem',          'sistem',          'pars.standart.sistem'),
     ('isletim',         'işletim',         'pars.standart.isletim'),
+    ('islemci',         'işlemci',         'pars.standart.islemci'),
     ('surec',           'süreç',           'pars.standart.surec'),
     ('iplik',           'iplik',           'pars.standart.iplik'),
     ('gunluk',          'günlük',          'pars.standart.gunluk'),
@@ -40,6 +43,9 @@ STANDART_MODULLER: Tuple[Tuple[str, str, str], ...] = (
     ('sifreleme',       'şifreleme',       'pars.standart.sifreleme'),
     ('sikistirma',      'sıkıştırma',      'pars.standart.sikistirma'),
     ('sayi',            'sayı',            'pars.standart.sayi'),
+    ('kesir',           'kesir',           'pars.standart.kesir'),
+    ('ondalik',         'ondalık',         'pars.standart.ondalik'),
+    ('karmasik',        'karmaşık',        'pars.standart.karmasik'),
     ('kopya',           'kopya',           'pars.standart.kopya'),
     ('veri',            'veri',            'pars.standart.veri'),
     ('veri_siniflari',  'veri_sınıfları',  'pars.standart.veri_siniflari'),
@@ -101,6 +107,7 @@ def ad_alani_olustur(dosya_adi: str = '<pars>') -> dict:
     }
     _standart_yukle(alan)
     liste_modulu = alan.get('liste')
+    karmasik_modulu = alan.get('karmasik')
     alan.update(PARS_BUILTINS)
     alan['__pars_metot__'] = metot_koprusu.calistir
     alan.update(PARS_ISTISNALAR)
@@ -108,6 +115,11 @@ def ad_alani_olustur(dosya_adi: str = '<pars>') -> dict:
     # 'liste' hem built-in d?n??t?r?c? hem standart k?t?phane mod?l?d?r.
     if liste_modulu is not None:
         alan['liste'] = _CagrilabilirModul(liste_modulu, list)
+    # 'karmasik' da hem complex d?n??t?r?c?s? hem standart mod?ld?r.
+    if karmasik_modulu is not None:
+        karmasik_sarmal = _CagrilabilirModul(karmasik_modulu, complex)
+        alan['karmasik'] = karmasik_sarmal
+        alan['karmaşık'] = karmasik_sarmal
 
     return alan
 

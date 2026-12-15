@@ -1,0 +1,6 @@
+fonksiyon topla(a: tam_sayı, b: tam_sayı) -> tam_sayı:
+    döndür a + b
+
+
+sonuc: tam_sayı = topla(1, 2)
+yaz(sonuc)

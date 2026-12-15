@@ -27,6 +27,7 @@ from urllib.parse import urlparse
 from urllib.request import urlopen
 
 from pars import __version__
+from pars.cekirdek import kodlama
 
 PROGRAM = 'parskur'
 
@@ -320,21 +321,9 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
     return ay
 
 
-def _cikti_kodlamasi_ayarla() -> None:
-    """Windows konsolunda Türkçe/sembol çıktısı için UTF-8'e geç."""
-    for akis in (sys.stdout, sys.stderr):
-        yeniden_yapilandir = getattr(akis, 'reconfigure', None)
-        if yeniden_yapilandir is None:
-            continue
-        try:
-            yeniden_yapilandir(encoding='utf-8', errors='replace')
-        except (AttributeError, ValueError):
-            pass
-
-
 def main(argv: Optional[Iterable[str]] = None) -> int:
     """parskur giriş noktası."""
-    _cikti_kodlamasi_ayarla()
+    kodlama.ortami_utf8_yap()
     ay = _arguman_ayristirici()
     secenekler = ay.parse_args(list(argv) if argv is not None else None)
 

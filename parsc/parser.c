@@ -278,6 +278,80 @@ static Dugum *liste_ayristir(Ayristirici *a)
     return d;
 }
 
+static Dugum *kivrikli_ayristir(Ayristirici *a)
+{
+    const Token *t = ilerle(a); /* '{' */
+    Dugum *ilk = NULL;
+    Dugum *son = NULL;
+    Dugum *oge;
+    Dugum *d;
+
+    if (kontrol(a, TOKEN_SAG_KIVIRLI)) {
+        ilerle(a);
+        return dugum_olustur(DUGUM_SOZLUK, t->satir); /* {} = bos sozluk */
+    }
+    oge = ifade_ayristir(a);
+    if (oge == NULL) {
+        return NULL;
+    }
+    if (kontrol(a, TOKEN_IKI_NOKTA)) {
+        /* sozluk: anahtar: deger, ... */
+        ilerle(a);
+        listeye_ekle(&ilk, &son, oge);
+        oge = ifade_ayristir(a);
+        if (oge == NULL) {
+            dugumu_serbest_birak(ilk);
+            return NULL;
+        }
+        listeye_ekle(&ilk, &son, oge);
+        while (kontrol(a, TOKEN_VIRGUL)) {
+            ilerle(a);
+            if (kontrol(a, TOKEN_SAG_KIVIRLI)) {
+                break;
+            }
+            oge = ifade_ayristir(a);
+            if (oge == NULL) {
+                dugumu_serbest_birak(ilk);
+                return NULL;
+            }
+            listeye_ekle(&ilk, &son, oge);
+            if (!bekle(a, TOKEN_IKI_NOKTA, "':'")) {
+                dugumu_serbest_birak(ilk);
+                return NULL;
+            }
+            oge = ifade_ayristir(a);
+            if (oge == NULL) {
+                dugumu_serbest_birak(ilk);
+                return NULL;
+            }
+            listeye_ekle(&ilk, &son, oge);
+        }
+        d = dugum_olustur(DUGUM_SOZLUK, t->satir);
+    } else {
+        /* kume: oge, oge, ... */
+        listeye_ekle(&ilk, &son, oge);
+        while (kontrol(a, TOKEN_VIRGUL)) {
+            ilerle(a);
+            if (kontrol(a, TOKEN_SAG_KIVIRLI)) {
+                break;
+            }
+            oge = ifade_ayristir(a);
+            if (oge == NULL) {
+                dugumu_serbest_birak(ilk);
+                return NULL;
+            }
+            listeye_ekle(&ilk, &son, oge);
+        }
+        d = dugum_olustur(DUGUM_KUME, t->satir);
+    }
+    d->argumanlar = ilk;
+    if (!bekle(a, TOKEN_SAG_KIVIRLI, "'}'")) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    return d;
+}
+
 static Dugum *cagri_ayristir(Ayristirici *a, const Token *ad)
 {
     Dugum *d = dugum_olustur(DUGUM_CAGRII, ad->satir);
@@ -345,6 +419,9 @@ static Dugum *temel_ayristir(Ayristirici *a)
     }
     if (t->tur == TOKEN_SOL_KOSELI) {
         return liste_ayristir(a);
+    }
+    if (t->tur == TOKEN_SOL_KIVIRLI) {
+        return kivrikli_ayristir(a);
     }
     if (t->tur == TOKEN_SOL_PARANTEZ) {
         ilerle(a);

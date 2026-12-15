@@ -42,6 +42,17 @@ jobs:
     - name: Tip kontrolü - mypy
       run: mypy pars/ --ignore-missing-imports
 
+    - name: Tip denetimi - temiz örnek
+      run: python -m pars --denetle testler/denetim_temiz.pars
+
+    - name: Tip denetimi - hatalı örnek (başarısız olmalı)
+      shell: bash
+      run: |
+        if python -m pars --denetle testler/denetim_hatali.pars; then
+          echo "Hatalı dosya denetimden geçti; beklenen başarısızlık."
+          exit 1
+        fi
+
     - name: Testleri çalıştır
       run: pytest testler/ -v
 

@@ -12,6 +12,7 @@ Kullanım:
 
 import sys
 
+from pars.cekirdek import kodlama
 from pars.cekirdek import kopru as _kopru
 
 
@@ -90,6 +91,7 @@ Kullanım:
 
 
 def main(argv=None) -> int:
+    kodlama.ortami_utf8_yap()
     argumanlar = list(sys.argv[1:] if argv is None else argv)
     if not argumanlar or argumanlar[0] in ('-h', '--help', '--yardım',
                                            '--yardim'):

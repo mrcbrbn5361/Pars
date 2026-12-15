@@ -352,6 +352,38 @@ def test_parsc_metin_liste_ve_uzunluk(parsc_ortami: ParscOrtami) -> None:
     assert cikti == "Merhaba PARS\n20\n3", "beklenmeyen çıktı: {!r}".format(cikti)
 
 
+def test_parsc_sozluk_ve_kume(parsc_ortami: ParscOrtami) -> None:
+    """Sözlük ve küme: oluşturma, indeks, uzunluk, ekle ve yineleme."""
+    kod = (
+        'd = {"a": 1, "b": 2}\n'
+        'yaz(d["a"])\n'
+        "yaz(uzunluk(d))\n"
+        "k = {1, 2, 2}\n"
+        "yaz(k)\n"
+        "k.ekle(3)\n"
+        "yaz(uzunluk(k))\n"
+        "için x içinde k:\n"
+        "    yaz(x)\n"
+        "için anahtar içinde d:\n"
+        "    yaz(anahtar)\n"
+    )
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "1\n2\n{1, 2}\n3\n1\n2\n3\na\nb", "beklenmeyen çıktı: {!r}".format(cikti)
+
+
+def test_parsc_sozluk_anahtar_hatasi(parsc_ortami: ParscOrtami) -> None:
+    """Olmayan anahtar Türkçe hatayla sonlanmalı."""
+    ortam = parsc_ortami.ortam
+    calistirilabilir = _pars_ikilisi_uret(
+        parsc_ortami, 'd = {"a": 1}\nyaz(d["b"])\n'
+    )
+    sonuc = komut_calistir(
+        ortam, [ortam_yolu(ortam, calistirilabilir)], parsc_ortami.calisma_dizini
+    )
+    assert sonuc.returncode != 0, "olmayan anahtar hata vermedi:\n" + hata_mesaji(sonuc)
+    assert "anahtar bulunamadı" in (sonuc.stderr or ""), hata_mesaji(sonuc)
+
+
 @pytest.mark.parametrize(
     ("ad", "kod", "beklenen_satir", "beklenen_parca"),
     [
@@ -643,3 +675,30 @@ def test_parsc_ic_ice_liste_yazdirma_siniri(parsc_ortami: ParscOrtami) -> None:
     )
     assert sonuc.returncode in (0, 1), "çökme olabilir:\n" + hata_mesaji(sonuc)
     assert "iç içe liste çok derin" in (sonuc.stderr or ""), hata_mesaji(sonuc)
+
+
+def test_parsc_metin_uzunlugu_kod_noktasi(parsc_ortami: ParscOrtami) -> None:
+    """uzunluk() Türkçe karakterleri bayt değil kod noktası saymalı."""
+    cikti = _pars_programini_calistir(parsc_ortami, 'yaz(uzunluk("şğİı"))\n')
+    assert cikti == "4", "beklenen '4', alınan '{}'".format(cikti)
+
+
+def test_parsc_gecersiz_utf8_reddedilir(parsc_ortami: ParscOrtami) -> None:
+    """Geçersiz UTF-8 bayt dizileri sessizce kabul edilmemeli."""
+    ortam = parsc_ortami.ortam
+    calisma_dizini = parsc_ortami.calisma_dizini
+    pars_dosyasi = calisma_dizini / "bozuk.pars"
+    c_dosyasi = calisma_dizini / "bozuk.c"
+    pars_dosyasi.write_bytes('yaz("'.encode("utf-8") + b"\xff\xfe" + b'")\n')
+    sonuc = komut_calistir(
+        ortam,
+        [
+            ortam_yolu(ortam, parsc_ortami.parsc),
+            ortam_yolu(ortam, pars_dosyasi),
+            "-o",
+            ortam_yolu(ortam, c_dosyasi),
+        ],
+        calisma_dizini,
+    )
+    assert sonuc.returncode != 0, "geçersiz UTF-8 kabul edildi:\n" + hata_mesaji(sonuc)
+    assert "UTF-8" in (sonuc.stderr or ""), hata_mesaji(sonuc)

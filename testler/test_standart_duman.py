@@ -69,6 +69,20 @@ def test_kopru_turkce_ad():
     assert kopru.turkce_ad('status_code') == 'durum_kodu'
 
 
+def test_karmasik_hem_donusturucu_hem_modul():
+    from pars.cekirdek.yurutucu import ad_alani_olustur
+    alan = ad_alani_olustur()
+    assert alan['karmasik'](2) == 2 + 0j
+    assert alan['karmasik'].__name__ == 'pars.standart.karmasik'
+
+
+def test_yurutucu_standart_modulleri_tam():
+    import pars.standart as standart
+    from pars.cekirdek.yurutucu import STANDART_MODULLER
+    kayitli = {yol.rsplit('.', 1)[-1] for _tr, _ascii, yol in STANDART_MODULLER}
+    assert kayitli == set(standart.__all__)
+
+
 def test_all_listesi_dosyalarla_eslesir():
     from pathlib import Path
     import pars.standart as standart

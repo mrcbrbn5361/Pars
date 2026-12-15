@@ -29,9 +29,16 @@ kendi komutları (`parskur`, `parskopru` vb.) eklendi. PARS kaynak
 uzantısı artık **`.pars`** (eski `.prs` uyumlu). Python kütüphanelerini
 Türkçe sözdizimine uyarlayan bir **köprü** sistemi de eklendi.
 
+**1.0.5 güncellemeleri (1.0.4’ten sonra):**
+- **Kendi kendini güncelleme:** `pars güncelle` PARS'ı PyPI (`pars-turkce-dil`) üzerinden günceller; yalnızca HTTPS kullanılır, editable kurulumda otomatik yükseltme atlanır. `pars güncelle --kontrol-et` yalnızca yeni sürüm var mı denetler.
+- **Sürüm bildirimi:** `PARS_GUNCELLEME_KONTROLU=1` iken `pars --sürüm` yeni sürüm varsa bildirir.
+- **UTF-8 konsol garantisi:** stdin/stdout/stderr tüm giriş noktalarında UTF-8'dir; `aç()` metin modunda varsayılan olarak UTF-8 kullanır. `parsc` metin uzunluğunu kod noktası sayar ve geçersiz UTF-8'i reddeder.
+- **Test:** 1788 test geçiyor.
+
 **1.0.4 güncellemeleri (1.0.3’ten sonra):**
 - **parsc C11 çekirdeği:** Saf C11 ile yazılmış bağımsız derleyici çekirdeği (`parsc/`): fonksiyonlar, metin/liste, döngüler ve mantıksal işleçler.
 - **Native derleme:** `pars derle dosya.pars --native -o program` parsc ile C11 üretip yerel ikili oluşturur (Windows'ta WSL `gcc`).
+- **Tip denetimi:** `pars --denetle dosya.pars` AST, anlambilim ve tip denetimini çalıştırır (kodu çalıştırmaz); ParamSpec, TypeVarTuple ve generic overload desteklenir.
 - **Test/kapsam:** 718+ test ve %83+ kapsam.
 
 **1.0.3 güncellemeleri (1.0.1’den sonra):**
@@ -78,6 +85,7 @@ PARS araçları Türkçe komut adlarıyla kullanılır:
 | `parskopru <modül>` | Köprü komutu (ayrı giriş) |
 | `pars derle <dosya.pars>` | Python dosyasına derler |
 | `pars --surum` | Sürüm bilgisini gösterir |
+| `pars güncelle [--kontrol-et]` | PARS'ı günceller; `--kontrol-et` yalnızca denetler |
 
 > Geri uyumluluk: `parspip` (`parskur` takma adı), `parspy` (Python çalıştırma),
 > `--version/--help/--repl` gibi İngilizce bayraklar çalışmaya devam eder.
@@ -90,6 +98,8 @@ pars -kontrol dosya.pars   # Sözdizimi kontrolü
 pars goster dosya.pars     # Çalıştır + üretilen Python'u göster
 pars derle dosya.pars      # .py dosyasına derle
 pars derle dosya.pars --native -o program  # C11 ikili üret (parsc)
+pars güncelle             # PARS'ı PyPI'den güncelle
+pars güncelle --kontrol-et # Yalnızca yeni sürüm var mı denetle
 pars yeni projem          # Yeni proje iskeleti
 pars çalıştır <komut>     # Sistem komutu (kabuk yok)
 pars köprü requests       # Python kütüphanesini PARS'a uyarla

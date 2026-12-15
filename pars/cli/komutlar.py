@@ -32,6 +32,7 @@ import tempfile
 from pathlib import Path
 
 from pars import __version__
+from pars.cekirdek import kodlama
 from pars.cekirdek.ceviri import cevir, cevir_ve_goster, syntax_kontrol
 from pars.cekirdek.yurutucu import calistir
 from pars.cekirdek.repl import repl_baslat
@@ -570,6 +571,7 @@ Kullanım:
   pars -çevir <dosya.pars>    Python karşılığını göster
   pars göster <dosya.pars>    Çalıştır + Python kodunu göster
   pars -kontrol <dosya.pars>  Sözdizimi kontrolü
+  pars --denetle <dosya.pars> Tip ve anlambilim denetimi (kodu çalıştırmaz)
   pars derle <dosya.pars>     Python dosyasına derle
   pars derle <dosya.pars> --native   Native ikili üret (parsc + C derleyicisi/WSL)
   pars köprü <modül>          Python kütüphanesini PARS'a uyarla
@@ -577,9 +579,11 @@ Kullanım:
   pars --sürüm                Sürüm bilgisi
   pars yeni <proje_adı>       Yeni proje oluştur (--kutuphane: kütüphane)
   pars çalıştır <komut>       Sistem komutu çalıştır
+  pars güncelle             PARS'ın kendisini güncelle (--kontrol-et yalnızca bildirir)
 
 Ayrı komutlar:
   parskur yükle <paket>       Paket yükle
+  parskur güncelle <paket>   PARS paketlerini güncelle (dilin kendisi: pars güncelle)
   parskur kaldır <paket>      Paket kaldır
   parskur listele             Yüklü paketleri listele
   parskur dışa                Bağımlılıkları dışa aktar
@@ -605,6 +609,44 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
     return ay
 
 
+def _denetle(dosya_yolu: str) -> int:
+    """AST + anlambilim + tip denetimi yapar; kaynak kodu ÇALIŞTIRMAZ.
+
+    0: temiz, 1: hata var. Dosya sistemi üzerinde yan etki oluşturmaz.
+    """
+    from pars.cekirdek.anlambilim import analiz_et
+    from pars.cekirdek.sozdizimi import ParserHatasi, parse_ast
+    from pars.cekirdek.tipler import tip_analiz_et_dugum
+
+    print('PARS Type Checker')
+    try:
+        kaynak = _dosya_oku(dosya_yolu)
+    except OSError as hata:
+        print(f'[HATA] Dosya okunamadı: {hata}', file=sys.stderr)
+        return 1
+    try:
+        agac = parse_ast(kaynak)
+    except ParserHatasi as hata:
+        print(f'[HATA] {hata}')
+        print()
+        print('Denetim tamamlandı.')
+        print('1 hata, 0 uyarı.')
+        return 1
+
+    anlambilim = analiz_et(agac)
+    tip = tip_analiz_et_dugum(agac)
+    hatalar = list(anlambilim.hatalar) + list(tip.hatalar)
+    uyarilar = list(tip.uyarilar)
+    for problem in hatalar:
+        print(f'[HATA] {problem}')
+    for uyari in uyarilar:
+        print(f'[UYARI] {uyari}')
+    print()
+    print('Denetim tamamlandı.')
+    print(f'{len(hatalar)} hata, {len(uyarilar)} uyarı.')
+    return 0 if not hatalar else 1
+
+
 def _komutlari_calistir(argv=None) -> None:
     """CLI giriş noktası."""
     argumanlar = list(sys.argv[1:] if argv is None else argv)
@@ -619,6 +661,10 @@ def _komutlari_calistir(argv=None) -> None:
     # Sürüm
     if komut in ('-s', '--surum', '--sürüm', '--version'):
         print(f'PARS v{__version__}')
+        from pars.cli import guncelleme
+        bildirim = guncelleme.surum_bildirimi()
+        if bildirim:
+            print(bildirim)
         return
 
     # Yardım
@@ -635,6 +681,13 @@ def _komutlari_calistir(argv=None) -> None:
     if komut in ('paket', 'parskur', 'parspip', 'pip'):
         from pars.cli.paket import main as paket_main
         sys.exit(paket_main(kalan))
+        return
+
+    # PARS'ın kendisini güncelle (parskur güncelle PARS paketlerini günceller)
+    if komut in ('güncelle', 'guncelle', 'update'):
+        from pars.cli import guncelleme
+        kontrol_et = '--kontrol-et' in kalan
+        sys.exit(guncelleme.guncelle(kontrol_et=kontrol_et))
         return
 
     # Python modu → parspy
@@ -703,6 +756,16 @@ def _komutlari_calistir(argv=None) -> None:
             sys.exit(1)
         return
 
+    # Tip ve anlambilim denetimi (kodu çalıştırmaz)
+    if komut in ('--denetle', '-denetle', 'denetle'):
+        if not kalan:
+            print('Kullanım: pars --denetle <dosya.pars>', file=sys.stderr)
+            sys.exit(2)
+        denetim_kodu = _denetle(kalan[0])
+        if denetim_kodu != 0:
+            sys.exit(denetim_kodu)
+        return
+
     # Derle
     if komut in ('derle', 'compile'):
         native = '--native' in kalan or '--yerel' in kalan
@@ -765,15 +828,8 @@ def _komutlari_calistir(argv=None) -> None:
 
 
 def _ortami_hazirla() -> None:
-    """UTF-8 çıktı ve .pars içe aktarma kancasını hazırla."""
-    for akis in (sys.stdout, sys.stderr):
-        yeniden_yapilandir = getattr(akis, 'reconfigure', None)
-        if yeniden_yapilandir is None:
-            continue
-        try:
-            yeniden_yapilandir(encoding='utf-8', errors='replace')
-        except (AttributeError, ValueError):
-            pass
+    """UTF-8 giriş/çıkış ve .pars içe aktarma kancasını hazırla."""
+    kodlama.ortami_utf8_yap()
     try:
         from pars.cekirdek.ice_aktarma import kur, yol_ekle
         kur()

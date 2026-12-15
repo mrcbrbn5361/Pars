@@ -75,7 +75,7 @@ static const char *const ON_BOLUM =
     "typedef struct Liste Liste;\n"
     "\n"
     "typedef struct {\n"
-    "    int tur; /* 0: tam, 1: ondalik, 2: metin, 3: liste */\n"
+    "    int tur; /* 0: tam, 1: ondalik, 2: metin, 3: liste, 4: sozluk, 5: kume */\n"
     "    long long tam_deger;\n"
     "    double ondalik_deger;\n"
     "    const char *metin_deger;\n"
@@ -145,6 +145,8 @@ static const char *const ON_BOLUM =
     "        return d.metin_deger != NULL && d.metin_deger[0] != '\\0';\n"
     "    if (d.tur == 3)\n"
     "        return d.liste_deger != NULL && d.liste_deger->adet > 0;\n"
+    "    if (d.tur == 4 || d.tur == 5)\n"
+    "        return d.liste_deger != NULL && d.liste_deger->adet > 0;\n"
     "    if (d.tur == 0)\n"
     "        return d.tam_deger != 0;\n"
     "    return d.ondalik_deger != 0.0;\n"
@@ -167,6 +169,27 @@ static const char *const ON_BOLUM =
     "            YazDerinlik(d.liste_deger->ogeler[i], derinlik + 1);\n"
     "        }\n"
     "        printf(\"]\");\n"
+    "    } else if (d.tur == 4) {\n"
+    "        size_t i;\n"
+    "        printf(\"{\");\n"
+    "        for (i = 0; i < d.liste_deger->adet; i++) {\n"
+    "            Liste *cift = d.liste_deger->ogeler[i].liste_deger;\n"
+    "            if (i > 0)\n"
+    "                printf(\", \");\n"
+    "            YazDerinlik(cift->ogeler[0], derinlik + 1);\n"
+    "            printf(\": \");\n"
+    "            YazDerinlik(cift->ogeler[1], derinlik + 1);\n"
+    "        }\n"
+    "        printf(\"}\");\n"
+    "    } else if (d.tur == 5) {\n"
+    "        size_t i;\n"
+    "        printf(\"{\");\n"
+    "        for (i = 0; i < d.liste_deger->adet; i++) {\n"
+    "            if (i > 0)\n"
+    "                printf(\", \");\n"
+    "            YazDerinlik(d.liste_deger->ogeler[i], derinlik + 1);\n"
+    "        }\n"
+    "        printf(\"}\");\n"
     "    } else if (d.tur == 0) {\n"
     "        printf(\"%lld\", d.tam_deger);\n"
     "    } else {\n"
@@ -195,6 +218,10 @@ static const char *const ON_BOLUM =
     "    }\n"
     "    if (d.tur == 3) {\n"
     "        fprintf(stderr, \"parsc hatası: liste ile aritmetik işlem yapılamaz\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
+    "    if (d.tur == 4 || d.tur == 5) {\n"
+    "        fprintf(stderr, \"parsc hatası: sözlük/küme ile aritmetik işlem yapılamaz\\n\");\n"
     "        exit(1);\n"
     "    }\n"
     "}\n"
@@ -436,17 +463,97 @@ static const char *const ON_BOLUM =
     "\n"
     "static inline Liste *Yinelenebilir(Deger d)\n"
     "{\n"
-    "    if (d.tur != 3) {\n"
-    "        fprintf(stderr, \"parsc hatası: yalnızca listeler üzerinde yinelenebilir\\n\");\n"
+    "    if (d.tur == 4) {\n"
+    "        Liste *anahtarlar = ListeOlustur();\n"
+    "        size_t i;\n"
+    "        for (i = 0; i < d.liste_deger->adet; i++)\n"
+    "            ListeEkle(anahtarlar, d.liste_deger->ogeler[i].liste_deger->ogeler[0]);\n"
+    "        return anahtarlar;\n"
+    "    }\n"
+    "    if (d.tur != 3 && d.tur != 5) {\n"
+    "        fprintf(stderr, \"parsc hatası: yalnızca liste, sözlük ve kümeler üzerinde yinelenebilir\\n\");\n"
     "        exit(1);\n"
     "    }\n"
     "    return d.liste_deger;\n"
     "}\n"
     "\n"
+    "static inline int DegerEsit(Deger a, Deger b)\n"
+    "{\n"
+    "    if (a.tur != b.tur) {\n"
+    "        if ((a.tur == 0 || a.tur == 1) && (b.tur == 0 || b.tur == 1)) {\n"
+    "            double x = a.tur == 0 ? (double)a.tam_deger : a.ondalik_deger;\n"
+    "            double y = b.tur == 0 ? (double)b.tam_deger : b.ondalik_deger;\n"
+    "            return x == y;\n"
+    "        }\n"
+    "        return 0;\n"
+    "    }\n"
+    "    if (a.tur == 0)\n"
+    "        return a.tam_deger == b.tam_deger;\n"
+    "    if (a.tur == 1)\n"
+    "        return a.ondalik_deger == b.ondalik_deger;\n"
+    "    if (a.tur == 2)\n"
+    "        return a.metin_deger != NULL && b.metin_deger != NULL &&\n"
+    "               strcmp(a.metin_deger, b.metin_deger) == 0;\n"
+    "    return a.liste_deger == b.liste_deger;\n"
+    "}\n"
+    "\n"
+    "static inline void KumeEkle(Liste *l, Deger oge)\n"
+    "{\n"
+    "    size_t i;\n"
+    "    for (i = 0; i < l->adet; i++)\n"
+    "        if (DegerEsit(l->ogeler[i], oge))\n"
+    "            return;\n"
+    "    ListeEkle(l, oge);\n"
+    "}\n"
+    "\n"
+    "static inline Deger SozlukAl(Deger sozluk, Deger anahtar)\n"
+    "{\n"
+    "    size_t i;\n"
+    "    for (i = 0; i < sozluk.liste_deger->adet; i++) {\n"
+    "        Liste *cift = sozluk.liste_deger->ogeler[i].liste_deger;\n"
+    "        if (DegerEsit(cift->ogeler[0], anahtar))\n"
+    "            return cift->ogeler[1];\n"
+    "    }\n"
+    "    fprintf(stderr, \"parsc hatası: sözlükte anahtar bulunamadı\\n\");\n"
+    "    exit(1);\n"
+    "}\n"
+    "\n"
+    "static inline Deger SozlukYap(int adet, const Deger *ogeler)\n"
+    "{\n"
+    "    Liste *l = ListeOlustur();\n"
+    "    Deger d;\n"
+    "    int i;\n"
+    "    for (i = 0; i < adet; i++) {\n"
+    "        Liste *cift = ListeOlustur();\n"
+    "        ListeEkle(cift, ogeler[2 * i]);\n"
+    "        ListeEkle(cift, ogeler[2 * i + 1]);\n"
+    "        ListeEkle(l, ListeDeger(cift));\n"
+    "    }\n"
+    "    d = ListeDeger(l);\n"
+    "    d.tur = 4;\n"
+    "    return d;\n"
+    "}\n"
+    "\n"
+    "static inline Deger KumeYap(int adet, const Deger *ogeler)\n"
+    "{\n"
+    "    Liste *l = ListeOlustur();\n"
+    "    Deger d;\n"
+    "    int i;\n"
+    "    for (i = 0; i < adet; i++)\n"
+    "        KumeEkle(l, ogeler[i]);\n"
+    "    d = ListeDeger(l);\n"
+    "    d.tur = 5;\n"
+    "    return d;\n"
+    "}\n"
+    "\n"
     "static inline void EkleYontem(Deger hedef, Deger oge)\n"
     "{\n"
+    "    if (hedef.tur == 5) {\n"
+    "        KumeEkle(hedef.liste_deger, oge);\n"
+    "        return;\n"
+    "    }\n"
     "    if (hedef.tur != 3) {\n"
-    "        fprintf(stderr, \"parsc hatası: 'ekle' yalnızca listelerde kullanılabilir\\n\");\n"
+    "        fprintf(stderr, \"parsc hatası: 'ekle' yalnızca liste ve kümelerde kullanılabilir\\n\");\n"
     "        exit(1);\n"
     "    }\n"
     "    ListeEkle(hedef.liste_deger, oge);\n"
@@ -455,8 +562,14 @@ static const char *const ON_BOLUM =
     "static inline Deger IndeksAl(Deger hedef, Deger indeks)\n"
     "{\n"
     "    long long i;\n"
+    "    if (hedef.tur == 4)\n"
+    "        return SozlukAl(hedef, indeks);\n"
+    "    if (hedef.tur == 5) {\n"
+    "        fprintf(stderr, \"parsc hatası: küme indekslenemez\\n\");\n"
+    "        exit(1);\n"
+    "    }\n"
     "    if (hedef.tur != 3) {\n"
-    "        fprintf(stderr, \"parsc hatası: indeksleme yalnızca listelerde yapılabilir\\n\");\n"
+    "        fprintf(stderr, \"parsc hatası: indeksleme yalnızca listelerde ve sözlüklerde yapılabilir\\n\");\n"
     "        exit(1);\n"
     "    }\n"
     "    if (indeks.tur == 2 || indeks.tur == 3) {\n"
@@ -473,10 +586,24 @@ static const char *const ON_BOLUM =
     "    return hedef.liste_deger->ogeler[i];\n"
     "}\n"
     "\n"
+    "static inline long long MetinUzunlugu(const char *m)\n"
+    "{\n"
+    "    long long sayi = 0;\n"
+    "    const unsigned char *p = (const unsigned char *)m;\n"
+    "    while (*p != '\\0') {\n"
+    "        if ((*p & 0xC0) != 0x80)\n"
+    "            sayi++;\n"
+    "        p++;\n"
+    "    }\n"
+    "    return sayi;\n"
+    "}\n"
+    "\n"
     "static inline Deger Uzunluk(Deger d)\n"
     "{\n"
     "    if (d.tur == 2)\n"
-    "        return Tam((long long)strlen(d.metin_deger));\n"
+    "        return Tam(MetinUzunlugu(d.metin_deger));\n"
+    "    if (d.tur == 4 || d.tur == 5)\n"
+    "        return Tam((long long)d.liste_deger->adet);\n"
     "    if (d.tur != 3) {\n"
     "        fprintf(stderr, \"parsc hatası: uzunluk yalnızca metin ve listelerde kullanılabilir\\n\");\n"
     "        exit(1);\n"
@@ -938,6 +1065,57 @@ static int liste_uret(const Dugum *d, Uretim *u)
     return 1;
 }
 
+static int sozluk_uret(const Dugum *d, Uretim *u)
+{
+    size_t adet = 0;
+    const Dugum *oge;
+
+    for (oge = d->argumanlar; oge != NULL; oge = oge->sonraki) {
+        adet++;
+    }
+    adet /= 2; /* anahtar/deger ciftleri */
+    if (adet == 0) {
+        fputs("SozlukYap(0, NULL)", u->cikti);
+        return 1;
+    }
+    fprintf(u->cikti, "SozlukYap(%d, (Deger[]){", (int)adet);
+    for (oge = d->argumanlar; oge != NULL; oge = oge->sonraki) {
+        if (!ifade_uret(oge, u)) {
+            return 0;
+        }
+        if (oge->sonraki != NULL) {
+            fputs(", ", u->cikti);
+        }
+    }
+    fputs("})", u->cikti);
+    return 1;
+}
+
+static int kume_uret(const Dugum *d, Uretim *u)
+{
+    size_t adet = 0;
+    const Dugum *oge;
+
+    for (oge = d->argumanlar; oge != NULL; oge = oge->sonraki) {
+        adet++;
+    }
+    if (adet == 0) {
+        fputs("KumeYap(0, NULL)", u->cikti);
+        return 1;
+    }
+    fprintf(u->cikti, "KumeYap(%d, (Deger[]){", (int)adet);
+    for (oge = d->argumanlar; oge != NULL; oge = oge->sonraki) {
+        if (!ifade_uret(oge, u)) {
+            return 0;
+        }
+        if (oge->sonraki != NULL) {
+            fputs(", ", u->cikti);
+        }
+    }
+    fputs("})", u->cikti);
+    return 1;
+}
+
 static int ifade_uret(const Dugum *d, Uretim *u)
 {
     int sonuc;
@@ -1030,6 +1208,10 @@ static int ifade_uret_ic(const Dugum *d, Uretim *u)
         return cagri_uret(d, u);
     case DUGUM_LISTE:
         return liste_uret(d, u);
+    case DUGUM_SOZLUK:
+        return sozluk_uret(d, u);
+    case DUGUM_KUME:
+        return kume_uret(d, u);
     case DUGUM_INDEKS:
         fputs("IndeksAl(", u->cikti);
         if (!ifade_uret(d->sol, u)) {
