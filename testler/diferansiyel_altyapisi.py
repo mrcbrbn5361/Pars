@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import json
+import sys
 from contextlib import redirect_stderr, redirect_stdout
 from dataclasses import dataclass
 from typing import List
@@ -149,7 +150,7 @@ def degerlendir(senaryo: Senaryo) -> Sonuc:
         ad=senaryo.ad,
         alan=senaryo.alan,
         sinif=sinif,
-        beklenen_sinif=senaryo.beklenen_sinif,
+        beklenen_sinif=beklenen_sinifi_veya_surum_uyarlamasi(senaryo),
         ast_durumu=ast_durumu,
         anlambilim_durumu=anlambilim_durumu,
         python_durumu=python_durumu,
@@ -791,6 +792,47 @@ SENARYOLAR: List[Senaryo] = [
 ]
 
 
+# ── Sürüme bağlı beklenti uyarlaması (AST hattı) ───────────────────────
+# Referans Python sürümü değiştikçe bazı senaryoların gerçek sınıfı değişir.
+# Varsayılan beklenti senaryo tanımında yazılıdır; yalnızca aşağıdaki
+# senaryolarda sürüm uyarlaması devreye girer. Eşikler saf fonksiyonda
+# tutulur ki farklı sürümler birim testle (sahte sürüm demetleriyle)
+# doğrulanabilsin.
+
+# PEP 695 generic sözdizimi (fonksiyon/sınıf tip parametreleri) 3.12'de geldi.
+_PEP695_SENARYOLARI = frozenset({
+    'tip-parametresi-fonksiyon',
+    'tip-parametresi-sinif',
+    'genel-sinif',
+    'genel-fonksiyon-cagri',
+})
+
+
+def _surum_ikilisi(surum_bilgisi: tuple[int, ...] | None) -> tuple[int, int]:
+    """Sürüm bilgisini (major, minor) demetine indirger; yoksa çalışan sürüm."""
+    if surum_bilgisi is None:
+        return (sys.version_info[0], sys.version_info[1])
+    return (surum_bilgisi[0], surum_bilgisi[1])
+
+
+def beklenen_sinifi_veya_surum_uyarlamasi(
+        senaryo: Senaryo,
+        surum_bilgisi: tuple[int, ...] | None = None) -> str:
+    """AST senaryosunun beklentisini referans Python sürümüne göre çözer.
+
+    `surum_bilgisi` verilmezse çalışan Python sürümü kullanılır. Sürüme bağlı
+    bir senaryo değilse senaryodaki varsayılan beklenti aynen döner.
+    """
+    surum = _surum_ikilisi(surum_bilgisi)
+    if senaryo.ad in _PEP695_SENARYOLARI:
+        # 3.12 öncesinde çevirici PEP 695 sözdizimini derleyemez: AST_ONLY.
+        return AST_ONLY if surum < (3, 12) else MATCH
+    if senaryo.ad == 'dene-yildiz':
+        # except* 3.11'de geldi; 3.10'da çevirici sözdizimini tanımaz: AST_ONLY.
+        return AST_ONLY if surum < (3, 11) else MATCH
+    return senaryo.beklenen_sinif
+
+
 # ── Tip analizi karşılaştırması (AST/anlambilim differential'ından bağımsız) ──
 
 TIP_MATCH = 'TYPE_MATCH'
@@ -928,6 +970,25 @@ TIP_SENARYOLARI: List[TipSenaryo] = [
         'sozluk-anotasyon', 'd: sözlük[metin, tam_sayı] = {"a": 1}\n', TIP_MATCH),
     TipSenaryo('f-dize', 'isim = "M"\nyaz(f"x {isim}")\n', TIP_MATCH),
 ]
+
+
+def beklenen_tip_sinifi_veya_surum_uyarlamasi(
+        senaryo: TipSenaryo,
+        surum_bilgisi: tuple[int, ...] | None = None) -> str:
+    """Tip senaryosunun beklentisini referans Python sürümüne göre çözer.
+
+    `surum_bilgisi` verilmezse çalışan Python sürümü kullanılır. Sürüme bağlı
+    bir senaryo değilse senaryodaki varsayılan beklenti aynen döner.
+    """
+    surum = _surum_ikilisi(surum_bilgisi)
+    if senaryo.ad == 'liste-anotasyon':
+        # PEP 649: 3.14+ anotasyonları erteler; liste[T] çalışma zamanında
+        # hata vermez, bu yüzden HATA_FARKI yerine FARK gözlenir.
+        return TIP_FARK if surum >= (3, 14) else TIP_HATA_FARKI
+    if senaryo.ad == 'liste-dogru':
+        # PEP 649 sayesinde anotasyon değerlendirilmez ve çalışma başarılı olur.
+        return TIP_MATCH if surum >= (3, 14) else TIP_FARK
+    return senaryo.beklenen
 
 
 if __name__ == '__main__':  # pragma: no cover - elle çalıştırma
