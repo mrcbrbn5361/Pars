@@ -15,6 +15,8 @@ derlenebilir (`pars derle dosya.pars --native`).
 
 ## Sürümler
 
+- **1.0.5** (2026) — Gölge AST/tip altyapısı, UTF-8 temeli ve kendi kendini güncelleme sistemi (`pars güncelle`).
+
 - **1.0.4** (2026) — parsc saf C11 derleyici çekirdeği (fonksiyonlar, metin/liste,
   döngüler, `pars derle --native`); test ve kapsam artışı.
 

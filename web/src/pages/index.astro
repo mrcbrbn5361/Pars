@@ -6,7 +6,7 @@ const y = (yol = '') => `${taban}/${yol}`;
 const yil = new Date().getFullYear();
 
 const menu = [
-  ['Başlangıç', y('baslangic/')],
+  ['Başlangıç', y('hizli-baslangic/')],
   ['Belgeler', y('belgeler/')],
   ['Paketler', y('paketler/')],
   ['Özellikler', y('ozellikler/')],
@@ -26,7 +26,7 @@ const kartlar = [
   ['Türkçe sözdizimi', 'Anahtar kelimeler, hata mesajları ve dokümantasyon Türkçe.', 'eğer · için · fonksiyon'],
   ['Python ekosistemi', 'Tüm Python kütüphaneleri PARS içinden kullanılabilir.', 'içe_aktar requests'],
   ['Paket yöneticisi', 'Paket yükle; PARS Paket İndeksi ile kütüphaneni yayımla.', 'parskur'],
-  ['Standart kütüphane', '28 modüllü Türkçe standart kütüphane, 31 örnek program.', 'matematik · dosya'],
+  ['Standart kütüphane', '34 modüllü Türkçe standart kütüphane, 31 örnek program.', 'matematik · dosya'],
 ];
 
 const yapilir = [
@@ -37,6 +37,8 @@ const yapilir = [
 ];
 
 const surumler = [
+  ['2026-12-15', 'v1.0.5', 'Gölge AST/tip altyapısı, UTF-8 temeli ve kendi kendini güncelleme sistemi.'],
+  ['2026-12-13', 'v1.0.4', 'parsc C11 derleyici çekirdeği ve 34 modüllü standart kütüphane.'],
   ['2026-12-10', 'v1.0.3', 'Python 3.15 tembel içe aktarma, %81 kapsam ve Diátaxis site yapısı.'],
 		['2026-12-07', 'v1.0.2', 'Türkçe komut yüzeyi, UTF-8 düzeltmesi ve CI temizliği.'],
   ['2026-12-07', 'v1.0.1', 'İlk kararlı sürüm.'],
@@ -69,38 +71,44 @@ const surumler = [
 						programlama dilidir.
 					</p>
 					<div class="pars-hero__butonlar">
-						<a class="pars-btn pars-btn--amber" href={y('baslangic/')}>Başla</a>
+						<a class="pars-btn pars-btn--amber" href={y('hizli-baslangic/')}>Başla</a>
 						<a class="pars-btn pars-btn--cizgi" href="https://github.com/mrcbrbn5361/Pars">
 							GitHub
 						</a>
 					</div>
 					<div class="pars-hero__meta">
-						<span>PyPI · v1.0.3</span>
+						<span>PyPI · v1.0.5</span>
 						<span class="pars-kurulum-serit">
 							<span class="k-yorum">$</span> pip install pars-turkce-dil
 						</span>
 					</div>
 				</div>
 
-				<div class="pars-kod-panel" aria-label="PARS kod örneği">
+				<div class="pars-kod-panel pars-kod-panel--hero" data-egik aria-label="PARS kod örneği">
 					<div class="pars-kod-panel__ust">
 						<span class="pars-noktalar"><span></span><span></span><span></span></span>
 						<span>merhaba.pars</span>
 					</div>
-					<pre><code><span class="k-fonksiyon">yaz</span>(<span class="k-metin">"Merhaba, Dünya!"</span>)
+					<pre><code class="pars-kod-yazim"><span class="kod-satir" style="--s: 0"><span class="k-fonksiyon">yaz</span>(<span class="k-metin">"Merhaba, Dünya!"</span>)</span>
 
-<span class="k-yorum"># Türkçe anahtar kelimeler</span>
-<span class="k-anahtar">için</span> i <span class="k-anahtar">içinde</span> aralık(<span class="k-sayi">3</span>):
-    <span class="k-fonksiyon">yaz</span>(<span class="k-metin">f"Merhaba &#123;i&#125;"</span>)</code></pre>
+<span class="kod-satir" style="--s: 1"><span class="k-yorum"># Türkçe anahtar kelimeler</span></span>
+<span class="kod-satir" style="--s: 2"><span class="k-anahtar">için</span> i <span class="k-anahtar">içinde</span> aralık(<span class="k-sayi">3</span>):</span>
+<span class="kod-satir" style="--s: 3">    <span class="k-fonksiyon">yaz</span>(<span class="k-metin">f"Merhaba &#123;i&#125;"</span>)<span class="pars-imlec" aria-hidden="true"></span></span></code></pre>
 				</div>
 			</div>
 		</section>
 
+		<div class="pars-serit" aria-hidden="true">
+			<div class="pars-serit__iz">
+				<span class="pars-serit__grup">eğer · için · fonksiyon · döndür · iken · sınıf · dene · hariç · içinde · aralık · yaz · değilse ·</span>
+				<span class="pars-serit__grup">eğer · için · fonksiyon · döndür · iken · sınıf · dene · hariç · içinde · aralık · yaz · değilse ·</span>
+			</div>
+		</div>
 		<section id="hızlı-başlangıç" class="pars-kesit" style="padding-block: 0">
 			<div class="pars-konteyner">
 				<div class="pars-bilgi-grid">
 					{bilgiler.map(([baslik, aciklama, baglanti, hedef]) => (
-						<div>
+						<div class="belir">
 							<h3>{baslik}</h3>
 							<p>{aciklama}</p>
 							<a href={hedef}>{baglanti}</a>
@@ -112,12 +120,12 @@ const surumler = [
 
 		<section id="neden-pars" class="pars-kesit">
 			<div class="pars-konteyner">
-				<div class="pars-baslik-satir">
+				<div class="pars-baslik-satir belir">
 					<h2>Neden PARS?</h2>
 					<a href={y('baslangic/genel-bakis/')}>Tümünü gör →</a>
 				</div>
 
-				<div class="pars-ozellik-satiri">
+				<div class="pars-ozellik-satiri belir">
 					<div class="pars-ozellik-metin">
 						<span class="pars-etiket">Dil</span>
 						<h3>Türkçe sözdizimi, Python gücü</h3>
@@ -140,7 +148,7 @@ const surumler = [
 					</div>
 				</div>
 
-				<div class="pars-ozellik-satiri pars-ozellik-satiri--ters">
+				<div class="pars-ozellik-satiri pars-ozellik-satiri--ters belir">
 					<div class="pars-ozellik-metin">
 						<span class="pars-etiket">Paketler</span>
 						<h3>Kendi kütüphaneni yayımla</h3>
@@ -165,13 +173,13 @@ const surumler = [
 
 		<section id="ozellikler" class="pars-kesit pars-kesit--yuzey">
 			<div class="pars-konteyner">
-				<div class="pars-baslik-satir">
+				<div class="pars-baslik-satir belir">
 					<h2>Özellikler</h2>
 					<a href={y('basvuru/')}>Tümünü gör →</a>
 				</div>
 				<div class="pars-kart-grid">
 					{kartlar.map(([baslik, aciklama, etiket]) => (
-						<article class="pars-kart">
+						<article class="pars-kart belir">
 							<h3>{baslik}</h3>
 							<p>{aciklama}</p>
 							<code>{etiket}</code>
@@ -183,12 +191,12 @@ const surumler = [
 
 		<section class="pars-kesit">
 			<div class="pars-konteyner">
-				<div class="pars-baslik-satir">
+				<div class="pars-baslik-satir belir">
 					<h2>PARS ile neler yapılır?</h2>
 				</div>
 				<div class="pars-liste-iki">
 					{yapilir.map(([baslik, aciklama]) => (
-						<div>
+						<div class="belir">
 							<strong>{baslik}</strong>
 							<span>{aciklama}</span>
 						</div>
@@ -199,16 +207,18 @@ const surumler = [
 
 		<section id="komutlar" class="pars-kesit pars-kesit--yuzey">
 			<div class="pars-konteyner">
-				<div class="pars-baslik-satir">
+				<div class="pars-baslik-satir belir">
 					<h2>Komutlar</h2>
-					<a href={y('nasil-yapilir/komut-satiri/')}>Komut satırı →</a>
+					<a href={y('komutlar/')}>Komut satırı →</a>
 				</div>
-				<div class="pars-terminal">
+				<div class="pars-terminal belir">
 					<div><span class="c-komut">pars dosya.pars</span> <span class="c-yorum"># çalıştır</span></div>
 					<div><span class="c-komut">pars</span> <span class="c-bayrak">-g</span> <span class="c-yorum"># etkileşimli mod (REPL)</span></div>
-					<div><span class="c-komut">pars</span> <span class="c-bayrak">-cevir</span> dosya.pars <span class="c-yorum"># Python karşılığını göster</span></div>
+					<div><span class="c-komut">pars</span> <span class="c-bayrak">-çevir</span> dosya.pars <span class="c-yorum"># Python karşılığını göster</span></div>
 					<div><span class="c-komut">pars</span> <span class="c-bayrak">-kontrol</span> dosya.pars <span class="c-yorum"># sözdizimi kontrolü</span></div>
 					<div><span class="c-komut">pars derle</span> dosya.pars <span class="c-yorum"># Python'a derle</span></div>
+					<div><span class="c-komut">pars</span> <span class="c-bayrak">--denetle</span> dosya.pars <span class="c-yorum"># tip denetimi</span></div>
+					<div><span class="c-komut">pars güncelle</span> <span class="c-bayrak">--kontrol-et</span> <span class="c-yorum"># kendi kendini güncelle</span></div>
 					<div><span class="c-komut">parskur yükle</span> requests <span class="c-yorum"># paket yükle (pip yerine)</span></div>
 					<div><span class="c-komut">parspy</span> dosya.py <span class="c-yorum"># Python çalıştır (python yerine)</span></div>
 				</div>
@@ -218,11 +228,11 @@ const surumler = [
 		<section class="pars-kesit">
 			<div class="pars-konteyner pars-haber-grid">
 				<div>
-					<div class="pars-baslik-satir">
+					<div class="pars-baslik-satir belir">
 						<h2>Sürüm notları</h2>
 						<a href="https://github.com/mrcbrbn5361/Pars/releases">Tümü →</a>
 					</div>
-					<ul class="pars-haber-listesi">
+					<ul class="pars-haber-listesi belir">
 						{surumler.map(([tarih, etiket, not]) => (
 							<li>
 								<time>{tarih}</time>
@@ -234,18 +244,20 @@ const surumler = [
 					</ul>
 				</div>
 				<div>
-					<div class="pars-baslik-satir">
+					<div class="pars-baslik-satir belir">
 						<h2>Değişiklik günlüğü</h2>
 						<a href={y('aciklamalar/topluluk/')}>Tümü →</a>
 					</div>
-					<ul class="pars-haber-listesi">
+					<ul class="pars-haber-listesi belir">
+						<li><time>1.0.5</time><a href={y('komutlar/')}>Kendi kendini güncelleme, tip denetimi ve UTF-8 temeli</a></li>
+						<li><time>1.0.4</time><a href={y('basvuru/standart-kutuphane/')}>parsc C11 derleyici çekirdeği ve 34 modüllü standart kütüphane</a></li>
 						<li>
 							<time>1.0.3</time>
 							<a href={y('aciklamalar/topluluk/')}>Python 3.15 desteği, %81 kapsam ve Diátaxis yapısı</a>
 						</li>
 						<li>
 							<time>1.0.2</time>
-							<a href={y('nasil-yapilir/komut-satiri/')}>Türkçe komut yüzeyi ve UTF-8 düzeltmesi</a>
+							<a href={y('komutlar/')}>Türkçe komut yüzeyi ve UTF-8 düzeltmesi</a>
 						</li>
 						<li>
 							<time>0.1.0</time>
@@ -261,7 +273,7 @@ const surumler = [
 		</section>
 
 		<section id="katkı-sağla" class="pars-cta">
-			<div class="pars-konteyner pars-cta__ic">
+			<div class="pars-konteyner pars-cta__ic belir">
 				<div>
 					<div class="pars-cta__on">&gt;&gt;&gt;</div>
 					<h2>PARS açık kaynak</h2>
@@ -271,7 +283,7 @@ const surumler = [
 					<a class="pars-btn pars-btn--amber" href="https://github.com/mrcbrbn5361/Pars">
 						GitHub'da katkı sağla
 					</a>
-					<a class="pars-btn pars-btn--cizgi" href={y('baslangic/')}>Belgeleri oku</a>
+					<a class="pars-btn pars-btn--cizgi" href={y('belgeler/')}>Belgeleri oku</a>
 				</div>
 			</div>
 		</section>
@@ -282,10 +294,10 @@ const surumler = [
 					<div>
 						<h3>Dil</h3>
 						<ul>
-							<li><a href={y('baslangic/')}>Başlangıç</a></li>
+							<li><a href={y('hizli-baslangic/')}>Başlangıç</a></li>
 							<li><a href={y('basvuru/')}>Belgeler</a></li>
 							<li><a href={y('baslangic/genel-bakis/')}>Özellikler</a></li>
-							<li><a href={y('nasil-yapilir/komut-satiri/')}>Komutlar</a></li>
+							<li><a href={y('komutlar/')}>Komutlar</a></li>
 						</ul>
 					</div>
 					<div>
@@ -328,6 +340,44 @@ const surumler = [
 		</footer>
 	</div>
 </StarlightPage>
+
+<script>
+	const azalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (!azalt && 'IntersectionObserver' in window) {
+		const gozlemci = new IntersectionObserver(
+			(girisler) => {
+				for (const giris of girisler) {
+					if (!giris.isIntersecting) continue;
+					giris.target.classList.add('gorundu');
+					gozlemci.unobserve(giris.target);
+				}
+			},
+			{ threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+		);
+
+		document.querySelectorAll<HTMLElement>('.belir').forEach((oge) => {
+			oge.classList.add('belir--hazir');
+			gozlemci.observe(oge);
+		});
+	}
+
+	if (!azalt && window.matchMedia('(pointer: fine)').matches) {
+		document.querySelectorAll<HTMLElement>('[data-egik]').forEach((panel) => {
+			panel.addEventListener('pointermove', (olay) => {
+				const kutu = panel.getBoundingClientRect();
+				const x = (olay.clientX - kutu.left) / kutu.width - 0.5;
+				const y = (olay.clientY - kutu.top) / kutu.height - 0.5;
+				panel.style.setProperty('--egik-y', `${(x * 6).toFixed(2)}deg`);
+				panel.style.setProperty('--egik-x', `${(-y * 6).toFixed(2)}deg`);
+			});
+			panel.addEventListener('pointerleave', () => {
+				panel.style.setProperty('--egik-x', '0deg');
+				panel.style.setProperty('--egik-y', '0deg');
+			});
+		});
+	}
+</script>
 
 <style>
 	/* Bu sayfada Starlight'ın varsayılan footer'ını gizle (kendi footer'ımız var). */

@@ -17,12 +17,12 @@ export default defineConfig({
 	site: 'https://mrcbrbn5361.github.io',
 	base: '/Pars',
 	redirects: {
-		'/ogreticiler': '/Pars/baslangic',
+		'/ogreticiler': '/Pars/hizli-baslangic',
 		'/ogreticiler/genel-bakis': '/Pars/baslangic/genel-bakis',
 		'/ogreticiler/ilk-program': '/Pars/baslangic/ilk-program',
 		'/baslangic/kurulum': '/Pars/nasil-yapilir/kurulum',
 		'/baslangic/repl': '/Pars/nasil-yapilir/repl',
-		'/baslangic/komut-satiri': '/Pars/nasil-yapilir/komut-satiri',
+		'/baslangic/komut-satiri': '/Pars/komutlar',
 		'/referans': '/Pars/basvuru',
 		'/referans/anahtar-kelimeler': '/Pars/basvuru/anahtar-kelimeler',
 		'/referans/operatorler': '/Pars/basvuru/operatorler',
@@ -30,6 +30,10 @@ export default defineConfig({
 		'/referans/standart-kutuphane': '/Pars/basvuru/standart-kutuphane',
 		'/topluluk': '/Pars/aciklamalar/topluluk',
 		'/hakkinda': '/Pars/aciklamalar/hakkinda',
+		'/hakinda': '/Pars/aciklamalar/hakkinda',
+		'/kurulum': '/Pars/nasil-yapilir/kurulum',
+		'/baslangic': '/Pars/hizli-baslangic',
+		'/nasil-yapilir/komut-satiri': '/Pars/komutlar',
 	},
 	integrations: [
 		starlight({
@@ -69,7 +73,7 @@ export default defineConfig({
 				{
 					label: 'Giriş',
 					items: [
-						{ label: 'Başlangıç', slug: 'baslangic' },
+						{ label: 'Başlangıç', link: '/hizli-baslangic/' },
 						{ label: 'Belgeler', slug: 'belgeler' },
 						{ label: 'Özellikler', slug: 'ozellikler' },
 						{ label: 'Komutlar', slug: 'komutlar' },
@@ -88,7 +92,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Kurulum', slug: 'nasil-yapilir/kurulum' },
 						{ label: 'Etkileşimli Mod (REPL)', slug: 'nasil-yapilir/repl' },
-						{ label: 'Komut Satırı', slug: 'nasil-yapilir/komut-satiri' },
+						{ label: 'Komut Satırı', link: '/komutlar/' },
 					],
 				},
 				{

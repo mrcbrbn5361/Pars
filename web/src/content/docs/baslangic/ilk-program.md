@@ -19,19 +19,27 @@ yaz(f"Hoş geldin, {isim}!")
 pars merhaba.pars
 ```
 
+`yaz` ekrana yazdırır, `girdial` kullanıcıdan satır okur, `f"..."` şablon
+dizesidir.
+
 ## Dosya uzantıları
 
-- `.pars` — önerilen uzantı
-- `.prs` — eski uzantı, geriye dönük uyumluluk için çalışır
+- `.pars` - önerilen uzantı
+- `.prs` - eski uzantı, geriye dönük uyumluluk için çalışır
+- `.kolay` - Kolay PARS eğitim dosyaları
+- `.py` - Python dosyaları da `pars` ile çalıştırılabilir
 
-## Python'a çevirip görmek
-
-```bash
-pars -cevir merhaba.pars
-```
-
-## Sözdizimi kontrolü
+## Kodu incelemek
 
 ```bash
-pars -kontrol merhaba.pars
+pars -çevir merhaba.pars    # Python karşılığını göster
+pars -kontrol merhaba.pars  # sözdizimi kontrolü
+pars --denetle merhaba.pars # tip ve anlambilim denetimi (kodu çalıştırmaz)
+pars göster merhaba.pars    # çalıştır + Python kodunu göster
 ```
+
+## Sonraki adım
+
+- [Etkileşimli Mod (REPL)](/Pars/nasil-yapilir/repl/) - satır satır dene
+- [Dile Genel Bakış](/Pars/baslangic/genel-bakis/) - dilin özellikleri
+- [Hızlı Başlangıç](/Pars/hizli-baslangic/) - sözdizimi özeti

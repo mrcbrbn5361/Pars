@@ -38,3 +38,14 @@ desteklenir.
 | `lambda` | `lambda` |
 | `eşleş` / `esles` | `match` |
 | `kalıp` / `kalip` | `case` |
+| `verden` | `yield from` |
+| `genel` | `global` |
+| `içindedir` / `icindedir` | `in` |
+| `dır` / `özdeş` / `ozdes` | `is` |
+| `süper` / `super` | `super` |
+| `ve` | `and` |
+| `veya` | `or` |
+| `değil` / `degil` | `not` |
+| `doğru` / `dogru` | `True` |
+| `yanlış` / `yanlis` | `False` |
+| `yok` | `None` |

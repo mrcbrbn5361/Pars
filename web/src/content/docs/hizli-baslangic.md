@@ -9,7 +9,7 @@ Yeni başlayanlar için: kur, çalıştır, temel sözdizimini tek bakışta gö
 
 ```bash
 pip install pars-turkce-dil
-pars --surum
+pars --sürüm
 ```
 
 ## 2. İlk program
@@ -127,7 +127,7 @@ yaz(yanit.status_code)
 ```bash
 pars dosya.pars          # çalıştır
 pars -g                  # etkileşimli mod
-pars -cevir dosya.pars   # Python karşılığı
+pars -çevir dosya.pars   # Python karşılığı
 pars -kontrol dosya.pars # sözdizimi kontrolü
 parskur yükle requests   # paket yükle
 ```
@@ -140,3 +140,11 @@ pars yeni benim-kutuphanem --kutuphane
 
 ASCII alternatifler (`eger`, `icin`, `degilse` …) da geçerlidir; birincil yazım
 Türkçe karakterli olandır.
+
+## 6. Sonraki adımlar
+
+- [Dile Genel Bakış](/Pars/baslangic/genel-bakis/) - dilin yapısı ve tasarımı
+- [İlk Program](/Pars/baslangic/ilk-program/) - dosya uzantıları ve çalıştırma
+- [Kurulum](/Pars/nasil-yapilir/kurulum/) - pip ve parskur seçenekleri
+- [Etkileşimli Mod (REPL)](/Pars/nasil-yapilir/repl/) - satır satır deneme
+- [Komutlar](/Pars/komutlar/) - tüm CLI komutları

@@ -32,3 +32,16 @@ için kisi içinde ["Dünya", "PARS"]:
 
 Programlama öğrenirken yabancı dil yükü azalır: değişken, koşul ve döngü
 kavramları kendi dilinde okunur. PARS bunu yaparken Python'un gücünü korur.
+
+## Çalıştırma yolları
+
+- `pars dosya.pars` - dosyayı çalıştır
+- `pars -g` - etkileşimli mod (REPL)
+- `pars -çevir dosya.pars` - Python karşılığını göster
+- `pars --denetle dosya.pars` - tip denetimi (kodu çalıştırmaz)
+
+## Nereye bakmalı?
+
+- [İlk Program](/Pars/baslangic/ilk-program/) - ilk dosyanı çalıştır
+- [Hızlı Başlangıç](/Pars/hizli-baslangic/) - sözdizimi özeti
+- [Standart Kütüphane](/Pars/basvuru/standart-kutuphane/) - 34 Türkçe modül

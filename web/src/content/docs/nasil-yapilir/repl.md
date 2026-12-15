@@ -6,7 +6,8 @@ description: PARS'ı satır satır dene.
 REPL, yazdığın her satırı anında çalıştırır:
 
 ```bash
-pars -g
+pars -g          # kısa yol
+pars --giriş     # uzun yol
 ```
 
 REPL içinde standart kütüphane hazır yüklüdür. Nokta ile başlayan komutlar:
@@ -15,8 +16,9 @@ REPL içinde standart kütüphane hazır yüklüdür. Nokta ile başlayan komutl
 | --- | --- |
 | `.yardim` | Komutları listeler |
 | `.gecmis` | Önceki satırlar |
-| `.sozdizimi` | Dil referansı |
 | `.degiskenler` | Tanımlı değişkenler |
+| `.python` / `.sozdizimi` | Son satırın Python karşılığını gösterir |
+| `.cikis` | REPL'den çıkar |
 
 ## Örnek
 
@@ -27,4 +29,10 @@ merhaba
 6
 ```
 
-REPL'den çıkmak için `Ctrl+D` (Windows'ta `Ctrl+Z` + Enter) kullanılır.
+REPL'den çıkmak için `.cikis` veya `Ctrl+D` (Windows'ta `Ctrl+Z` + Enter)
+kullanılır.
+
+## Sonraki adım
+
+- [Komutlar](/Pars/komutlar/) - tüm CLI komutları
+- [Hızlı Başlangıç](/Pars/hizli-baslangic/) - sözdizimi özeti
