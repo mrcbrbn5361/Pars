@@ -14,7 +14,7 @@ PROJE_KOKU = Path(__file__).resolve().parents[1]
 
 def test_surum_bicimi_ve_devir_kurali() -> None:
     """z.y.x biçiminde z sınırsız; y ve x tek basamaklıdır."""
-    assert re.fullmatch(r"\\d+\\.\\d\\.\\d", pars.__version__)
+    assert re.fullmatch(r"\d+\.\d\.\d", pars.__version__)
     major, minor, patch = surumu_coz(pars.__version__)
     assert major >= 0
     assert 0 <= minor <= 9
