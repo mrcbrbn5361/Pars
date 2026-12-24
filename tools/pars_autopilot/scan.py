@@ -74,7 +74,13 @@ def rapor_olustur() -> dict:
     except Exception:
         pars_surum = "bilinmiyor"
 
-    yerlesikler = sorted(ad for ad in dir(builtins) if not ad.startswith("__"))
+    yerlesikler = sorted(dir(builtins))
+    yerlesik_fonksiyonlar = sorted(
+        ad for ad, nesne in vars(builtins).items() if inspect.isbuiltin(nesne)
+    )
+    yerlesik_tipler = sorted(
+        ad for ad, nesne in vars(builtins).items() if inspect.isclass(nesne)
+    )
     istisnalar = sorted(
         ad for ad, nesne in vars(builtins).items()
         if inspect.isclass(nesne) and issubclass(nesne, BaseException)
@@ -87,6 +93,8 @@ def rapor_olustur() -> dict:
         "pars_surumu": pars_surum,
         "yerlesik_adlar": yerlesikler,
         "yerlesik_ad_sayisi": len(yerlesikler),
+        "yerlesik_fonksiyonlar": yerlesik_fonksiyonlar,
+        "yerlesik_tipler": yerlesik_tipler,
         "istisnalar": istisnalar,
         "anahtar_sozcukler": sorted(keyword.kwlist),
         "yumusak_anahtar_sozcukler": sorted(getattr(keyword, "softkwlist", [])),
