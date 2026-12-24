@@ -89,10 +89,10 @@ def rapor_olustur() -> dict:
         "yerlesik_ad_sayisi": len(yerlesikler),
         "istisnalar": istisnalar,
         "anahtar_sozcukler": sorted(keyword.kwlist),
-        "yumUsak_anahtar_sozcukler": sorted(getattr(keyword, "softkwlist", [])),
+        "yumusak_anahtar_sozcukler": sorted(getattr(keyword, "softkwlist", [])),
         "ast_dugumleri": python_ast_dugumleri(),
         "standart_kutuphane_modulleri": sorted(getattr(sys, "stdlib_module_names", [])),
-        "python_surdurulebilir_ozellik_matrisi": ozellikler,
+        "python_ozellik_matrisi": ozellikler,
         "acik_veya_test_bekleyen_ozellikler": [
             satir for satir in ozellikler if satir["durum"] in {"❓", "🔧", "⏳"}
         ],
