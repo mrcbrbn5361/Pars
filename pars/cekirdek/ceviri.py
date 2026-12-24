@@ -14,6 +14,7 @@ Kurallar:
 """
 
 import re
+import unicodedata
 from typing import Tuple
 from .esleme import KELIME_ESLEME, METOT_ESLEME, PARS_ISTISNALAR
 from .tokenizer import tokenize
@@ -69,7 +70,9 @@ def cevir(pars_kodu: str) -> str:
                 # Yumuşak anahtar kelime: yalnızca içe_aktar'dan önce 'lazy'.
                 parcalar.append('lazy')
             else:
-                parcalar.append(tum_esleme.get(metin, metin))
+                # Ayrışık Unicode yazımlı Türkçe anahtar sözcükleri NFC ile tanı.
+                normal_ad = unicodedata.normalize('NFC', metin)
+                parcalar.append(tum_esleme.get(normal_ad, metin))
         else:
             parcalar.append(metin)
 

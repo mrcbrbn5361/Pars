@@ -35,7 +35,7 @@ TOKEN_RE = re.compile(
     r"|'(?:[^'\\\n]|\\.)*')"
     r'|#[^\n]*'
     r'|' + _SAYI
-    + r'|[^\W\d]\w*'
+    + r'|[^\W\d](?:\w|[\u0300-\u036f])*'
     r'|.',
     re.DOTALL | re.UNICODE
 )
