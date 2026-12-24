@@ -3,16 +3,16 @@
 from pars import cevir
 from pars.cekirdek.tokenizer import tokenize
 
-KUÇUK_HARFLER = "abcçdefgğhıijklmnoöprsştuüvyz"
+KUCUK_HARFLER = "abcçdefgğhıijklmnoöprsştuüvyz"
 BUYUK_HARFLER = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"
 
 
 def test_turk_alfabesinin_58_bicimi_tokenizer_tarafindan_taninir() -> None:
     """Türk alfabesindeki her küçük ve büyük harf bir tanımlayıcı olmalıdır."""
-    assert len(KUÇUK_HARFLER) == 29
+    assert len(KUCUK_HARFLER) == 29
     assert len(BUYUK_HARFLER) == 29
 
-    for harf in KUÇUK_HARFLER + BUYUK_HARFLER:
+    for harf in KUCUK_HARFLER + BUYUK_HARFLER:
         assert tokenize(harf) == [("ISIM", harf)]
 
 
