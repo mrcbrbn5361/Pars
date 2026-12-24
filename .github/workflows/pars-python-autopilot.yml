@@ -32,12 +32,12 @@ jobs:
       summary: ${{ steps.ai.outputs.summary }}
     steps:
       - name: Depoyu al
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Python 3.12 kur
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
@@ -87,7 +87,7 @@ jobs:
       contents: read
     steps:
       - name: Depoyu al
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Aday yamayı indir
         uses: actions/download-artifact@v4
@@ -101,7 +101,7 @@ jobs:
           git apply candidate/candidate.patch
 
       - name: Python ${{ matrix.python-version }} kur
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -144,7 +144,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Depoyu al
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Test edilmiş adayı indir
         uses: actions/download-artifact@v4
