@@ -34,9 +34,32 @@ def test_ozel_surum_devir_oruntusu() -> None:
         "9.9.9": "10.0.0",
         "10.9.9": "11.0.0",
         "11.9.9": "12.0.0",
+        "3.0.0": "3.0.1",
+        "3.0.8": "3.0.9",
+        "3.0.9": "3.1.0",
+        "3.1.9": "3.2.0",
+        "3.8.9": "3.9.0",
+        "3.9.9": "4.0.0",
+        "4.0.0": "4.0.1",
+        "4.9.9": "5.0.0",
+        "99.9.9": "100.0.0",
+        "123.9.9": "124.0.0",
     }
     for mevcut, beklenen in ornekler.items():
         assert sonraki_surum(mevcut) == beklenen
+
+
+def test_surumu_artirma_sinirsiz_ana_surumu_korur() -> None:
+    """Ana sürüm 9'u geçebilir; yalnız alt bileşenler tek basamaklıdır."""
+    mevcut = "1.0.5"
+    for _ in range(1000):
+        sonraki = sonraki_surum(mevcut)
+        major, minor, patch = surumu_coz(sonraki)
+        assert major >= 1
+        assert 0 <= minor <= 9
+        assert 0 <= patch <= 9
+        mevcut = sonraki
+    assert surumu_coz(mevcut)[0] >= 2
 
 
 def test_gecersiz_surum_bilesenlerini_reddet() -> None:
