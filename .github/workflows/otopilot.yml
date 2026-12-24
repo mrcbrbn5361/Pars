@@ -1,0 +1,215 @@
+name: Otopilot Kalite ve Durum
+
+# Yalnızca ücretsiz GitHub Actions runner'ları kullanılır.
+# Bu iş akışı yayın yapmaz: etiket, GitHub Release ve PyPI yüklemesi yoktur.
+# Yayın yalnızca manuel sürüm tamamlama adımıyla yapılır.
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'tools/**'
+      - '.autopilot/**'
+      - 'testler/**'
+      - '.github/workflows/otopilot.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - '.autopilot/**'
+      - 'testler/**'
+      - '.github/workflows/otopilot.yml'
+  workflow_dispatch:
+  schedule:
+    # Her gün 03:17 UTC: durum envanteri tazelenir ve PR açılır/güncellenir.
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: otopilot-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    name: Otopilot kontrol (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v7
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Bağımlılıkları kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Sürüm motoru sınır testleri
+        run: >-
+          python -m pytest testler/test_pars_autopilot.py
+          -q --no-header
+          -k "versioning or surum or ayristir or bicimle"
+
+      - name: Envanteri yaz
+        run: python -m tools.pars_autopilot envanter --yaz
+
+      - name: Durum dosyalarını denetle
+        run: python -m tools.pars_autopilot kontrol
+
+      - name: Katalog özeti
+        run: python -m tools.pars_autopilot katalog --ozet
+
+      - name: Lint - flake8 (tools ve yeni testler)
+        run: >-
+          python -m flake8 tools/
+          testler/test_pars_autopilot.py
+          testler/test_cpython_tarayici.py
+          testler/test_turkce_dil.py
+          --max-line-length=100 --extend-ignore=E501,W503,E241
+
+      - name: Tip kontrolü - mypy
+        run: python -m mypy tools/pars_autopilot/ --ignore-missing-imports
+
+      - name: Otopilot ve Türkçe testleri
+        run: >-
+          python -m pytest
+          testler/test_pars_autopilot.py
+          testler/test_cpython_tarayici.py
+          testler/test_turkce_dil.py
+          -q --no-header
+
+  durum-pr:
+    name: Otopilot durum PR (zamanlanmış veya elle)
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Bağımlılıkları kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Envanteri güncelle ve değişimi sapta
+        id: envanter
+        run: |
+          python -m tools.pars_autopilot envanter --yaz
+          if [ -n "$(git status --porcelain -- .autopilot)" ]; then
+            echo "degisti=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "degisti=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test sonuçlarını topla
+        id: testler
+        run: |
+          set +e
+          python -m pytest testler/test_pars_autopilot.py \
+            testler/test_cpython_tarayici.py testler/test_turkce_dil.py \
+            -q --no-header > otopilot-test.log 2>&1
+          kod=$?
+          set -e
+          son_satir=$(tail -n 1 otopilot-test.log || true)
+          echo "sonuc=$son_satir" >> "$GITHUB_OUTPUT"
+          echo "cikis=$kod" >> "$GITHUB_OUTPUT"
+          if [ "$kod" -eq 0 ]; then
+            echo "durum=basarili" >> "$GITHUB_OUTPUT"
+          else
+            echo "durum=basarisiz" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Durum tutarlılık kontrolü
+        if: steps.envanter.outputs.degisti == 'true'
+        run: python -m tools.pars_autopilot kontrol
+
+      - name: Değişen dosyaları listele
+        if: steps.envanter.outputs.degisti == 'true'
+        id: degisen
+        run: |
+          dosyalar=$(git status --porcelain -- .autopilot | awk '{print "- " $2}')
+          {
+            echo "liste<<EOF"
+            echo "$dosyalar"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Durum dalını güncelle (main'e push yok)
+        if: steps.envanter.outputs.degisti == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B otopilot/durum
+          git add .autopilot
+          if git diff --cached --quiet; then
+            echo "Commit edilecek değişiklik yok."
+            exit 0
+          fi
+          git commit -m "chore(otopilot): durum envanterini güncelle"
+          git push --force origin HEAD:refs/heads/otopilot/durum
+
+      - name: PR aç veya mevcut PR'ı güncelle
+        if: >-
+          steps.envanter.outputs.degisti == 'true' &&
+          steps.degisen.outputs.liste != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEGISEN: ${{ steps.degisen.outputs.liste }}
+          TEST_DURUM: ${{ steps.testler.outputs.durum }}
+          TEST_SONUC: ${{ steps.testler.outputs.sonuc }}
+          TEST_CIKIS: ${{ steps.testler.outputs.cikis }}
+        run: |
+          cat > pr-govde.md <<EOF
+          ## Otopilot durum güncellemesi
+
+          Bu PR otomatik oluşturuldu: python -m tools.pars_autopilot envanter --yaz
+          çalıştırıldı ve .autopilot/ içeriği değişti. Bu bir yayın değildir;
+          sürüm etiketi, GitHub Release veya PyPI yüklemesi yapılmaz.
+
+          ### Değişen dosyalar
+          ${DEGISEN}
+
+          ### Test sonuçları
+          - Otopilot + Türkçe testleri (pytest): ${TEST_DURUM} (çıkış kodu: ${TEST_CIKIS})
+          - Özet satır: ${TEST_SONUC}
+          - Durum tutarlılık kontrolü (tools.pars_autopilot kontrol): başarılı
+
+          Bu dal yalnızca .autopilot/ durum dosyalarını günceller; main'e doğrudan
+          push yapılmaz. İnceleme ve birleştirme bakımcıya aittir.
+          EOF
+          mevcut=$(gh pr list --head otopilot/durum --base main \
+            --state open --json number --jq '.[0].number // empty')
+          if [ -n "$mevcut" ]; then
+            gh pr edit "$mevcut" \
+              --title "chore(otopilot): durum envanterini güncelle" \
+              --body-file pr-govde.md
+            echo "Mevcut PR güncellendi: #$mevcut"
+          else
+            gh pr create \
+              --base main \
+              --head otopilot/durum \
+              --title "chore(otopilot): durum envanterini güncelle" \
+              --body-file pr-govde.md
+          fi
