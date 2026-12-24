@@ -34,7 +34,6 @@ def test_turkce_i_harfleri_birbirinden_ayri_tanimlayicilardir() -> None:
     assert [ad_alani[ad] for ad in ("I", "İ", "ı", "i")] == ["I", "İ", "ı", "i"]
 
 
-
 def test_ayrisik_unicode_turkce_anahtar_sozcuk_nfc_ile_cozulur() -> None:
     """NFD biçimindeki Türkçe anahtar sözcükler NFC eşlemesiyle tanınır."""
     import unicodedata
