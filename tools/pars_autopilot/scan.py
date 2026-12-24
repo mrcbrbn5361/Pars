@@ -1,0 +1,149 @@
+"""Çalışan Python sürümünün API yüzeyini ve PARS özellik envanterini raporlar."""
+from __future__ import annotations
+
+import ast
+import builtins
+import inspect
+import json
+import keyword
+import sys
+from pathlib import Path
+
+KOK = Path(__file__).resolve().parents[2]
+DOKUMAN = KOK / "dokuman" / "PYTHON_SOZDIZIMI_KAPSAMI.md"
+
+
+def python_ast_dugumleri() -> list[str]:
+    sonuc = []
+    for ad, nesne in vars(ast).items():
+        if inspect.isclass(nesne) and issubclass(nesne, ast.AST):
+            sonuc.append(ad)
+    return sorted(set(sonuc))
+
+
+def ozellik_satirlari() -> list[dict[str, str]]:
+    if not DOKUMAN.exists():
+        return []
+    satirlar = []
+    for satir in DOKUMAN.read_text(encoding="utf-8").splitlines():
+        if not satir.startswith("|"):
+            continue
+        hucreler = [hucre.strip() for hucre in satir.strip("|").split("|")]
+        if len(hucreler) < 4 or hucreler[0] in {"Python", "---"}:
+            continue
+        if not hucreler[0].startswith("3."):
+            continue
+        satirlar.append({
+            "python": hucreler[0],
+            "ozellik": hucreler[1],
+            "pars_karsiligi": hucreler[2],
+            "durum": hucreler[3],
+        })
+    return satirlar
+
+
+def proje_kaynak_ozeti() -> dict[str, int]:
+    py_dosyalar = sorted((KOK / "pars").rglob("*.py"))
+    sinif = fonksiyon = async_fonksiyon = parse_hatasi = 0
+    for yol in py_dosyalar:
+        try:
+            agac = ast.parse(yol.read_text(encoding="utf-8"), filename=str(yol))
+        except (SyntaxError, UnicodeDecodeError):
+            parse_hatasi += 1
+            continue
+        for dugum in ast.walk(agac):
+            if isinstance(dugum, ast.ClassDef):
+                sinif += 1
+            elif isinstance(dugum, ast.FunctionDef):
+                fonksiyon += 1
+            elif isinstance(dugum, ast.AsyncFunctionDef):
+                async_fonksiyon += 1
+    return {
+        "python_dosyasi": len(py_dosyalar),
+        "sinif": sinif,
+        "fonksiyon": fonksiyon,
+        "async_fonksiyon": async_fonksiyon,
+        "parse_hatasi": parse_hatasi,
+    }
+
+
+def rapor_olustur() -> dict:
+    try:
+        import pars
+        pars_surum = pars.__version__
+    except Exception:
+        pars_surum = "bilinmiyor"
+
+    yerlesikler = sorted(ad for ad in dir(builtins) if not ad.startswith("__"))
+    istisnalar = sorted(
+        ad for ad, nesne in vars(builtins).items()
+        if inspect.isclass(nesne) and issubclass(nesne, BaseException)
+    )
+    ozellikler = ozellik_satirlari()
+    return {
+        "rapor_surumu": 1,
+        "python_surumu": ".".join(map(str, sys.version_info[:3])),
+        "python_ana_surumu": f"{sys.version_info.major}.{sys.version_info.minor}",
+        "pars_surumu": pars_surum,
+        "yerlesik_adlar": yerlesikler,
+        "yerlesik_ad_sayisi": len(yerlesikler),
+        "istisnalar": istisnalar,
+        "anahtar_sozcukler": sorted(keyword.kwlist),
+        "yumUsak_anahtar_sozcukler": sorted(getattr(keyword, "softkwlist", [])),
+        "ast_dugumleri": python_ast_dugumleri(),
+        "standart_kutuphane_modulleri": sorted(getattr(sys, "stdlib_module_names", [])),
+        "python_surdurulebilir_ozellik_matrisi": ozellikler,
+        "acik_veya_test_bekleyen_ozellikler": [
+            satir for satir in ozellikler if satir["durum"] in {"❓", "🔧", "⏳"}
+        ],
+        "pars_kaynak_ozeti": proje_kaynak_ozeti(),
+        "kapsam_notu": (
+            "Bu rapor çalışan Python yorumlayıcısının API yüzeyini ölçer. "
+            "Python 3.0-3.9 tarihsel sürüm envanteri dokümantasyon matrisinden gelir; "
+            "bu rapor tek başına bütün tarihsel API'lerin tarandığını iddia etmez."
+        ),
+    }
+
+
+def main() -> int:
+    hedef = Path(sys.argv[1]) if len(sys.argv) > 1 else KOK / "pars-python-compat-report"
+    hedef.mkdir(parents=True, exist_ok=True)
+    veri = rapor_olustur()
+    json_yolu = hedef / f"python-{veri['python_ana_surumu']}.json"
+    json_yolu.write_text(
+        json.dumps(veri, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    bekleyen = veri["acik_veya_test_bekleyen_ozellikler"]
+    md = [
+        "# PARS Python Uyumluluk Tarama Raporu",
+        "",
+        f"- Python: {veri['python_surumu']}",
+        f"- PARS: {veri['pars_surumu']}",
+        f"- Yerleşik ad: {veri['yerlesik_ad_sayisi']}",
+        f"- AST düğümü: {len(veri['ast_dugumleri'])}",
+        f"- Standart kütüphane modülü: {len(veri['standart_kutuphane_modulleri'])}",
+        f"- Açık/test bekleyen dokümante özellik: {len(bekleyen)}",
+        "",
+        "## Açık veya test bekleyen özellikler",
+        "",
+    ]
+    md.extend(
+        f"- Python {satir['python']}: {satir['ozellik']} — {satir['durum']}"
+        for satir in bekleyen
+    )
+    md.extend(["", "## Kapsam notu", "", veri["kapsam_notu"], ""])
+    (hedef / f"python-{veri['python_ana_surumu']}.md").write_text(
+        "\n".join(md), encoding="utf-8"
+    )
+    print(json.dumps({
+        "python": veri["python_surumu"],
+        "pars": veri["pars_surumu"],
+        "json": str(json_yolu),
+        "bekleyen_ozellik": len(bekleyen),
+    }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
