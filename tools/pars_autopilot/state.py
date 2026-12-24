@@ -200,8 +200,15 @@ def kilit_al(
     mevcut = kilit_durumu(dizin)
     if mevcut.get('kilitli') is True:
         zaman_metni = mevcut.get('zaman')
+        zaman: datetime | None = None
         if isinstance(zaman_metni, str):
-            yas = (datetime.now(timezone.utc) - _zaman_al(zaman_metni)).total_seconds()
+            try:
+                zaman = _zaman_al(zaman_metni)
+            except KilitHatasi:
+                # Bozuk/geçersiz zaman damgası bayat kilit sayılır ve devralınır.
+                zaman = None
+        if zaman is not None:
+            yas = (datetime.now(timezone.utc) - zaman).total_seconds()
             if 0 <= yas < bayat_saniye:
                 raise KilitHatasi(
                     f'Kilit dolu (pid={mevcut.get("pid")}, zaman={zaman_metni}).'
@@ -306,13 +313,13 @@ def _state_guncelle(roadmap: dict[str, Any], dizin: Path | None = None) -> None:
     asamalar = roadmap.get('asamalar', [])
     ilk_pending: str | None = None
     ilk_aktif: str | None = None
-    aktif_asama = 'ASAMA-0'
+    aktif_asama: str | None = None
     for asama in asamalar:
         if not isinstance(asama, dict):
             continue
         durum = asama.get('durum', 'pending')
-        if durum in ('in_progress', 'pending') and aktif_asama == 'ASAMA-0':
-            aktif_asama = str(asama.get('id', aktif_asama))
+        if aktif_asama is None and durum in ('in_progress', 'pending'):
+            aktif_asama = str(asama.get('id', 'ASAMA-0'))
         for gorev in asama.get('gorevler', []):
             if not isinstance(gorev, dict):
                 continue
@@ -321,7 +328,7 @@ def _state_guncelle(roadmap: dict[str, Any], dizin: Path | None = None) -> None:
                 ilk_pending = str(gorev['id'])
             if ilk_aktif is None and gorev_durumu == 'in_progress':
                 ilk_aktif = str(gorev['id'])
-    state['aktif_asama'] = aktif_asama
+    state['aktif_asama'] = aktif_asama if aktif_asama is not None else 'ASAMA-0'
     state['aktif_gorev'] = ilk_aktif
     state['siradaki_gorev'] = ilk_pending
     state['guncelleme_zamani'] = _simdi_iso()

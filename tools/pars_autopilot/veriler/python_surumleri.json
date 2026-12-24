@@ -447,7 +447,8 @@
           "ad": "PEP 654 istisna grupları ve except*",
           "kategori": "sozdizimi",
           "aciklama": "Aynı anda oluşan birden fazla istisnayı ExceptionGroup ile işleme.",
-          "pars_durumu": "planlandi"
+          "pars_durumu": "destekleniyor",
+          "not": "Python 3.11+ çalışma zamanı; hariç* → except* çevirisi, AST’de yildizli alanı ve sürüme duyarlı test var."
         },
         {
           "ad": "PEP 678 istisnalara not ekleme",
@@ -482,8 +483,9 @@
         {
           "ad": "PEP 695 tür parametre sözdizimi",
           "kategori": "tip",
-          "aciklama": "def fonk[T](x: T) -> T ve type Tip = ... ile yerel genel tür tanımı.",
-          "pars_durumu": "planlandi"
+          "aciklama": "def fonk[T](x: T) -> T biçiminde fonksiyon/sınıf tip parametresi sözdizimi.",
+          "pars_durumu": "destekleniyor",
+          "not": "fonksiyon f[T](...) → def f[T](...) çevirisi, AST tip parametreleri ve sürüme duyarlı test (Python 3.12+) var."
         },
         {
           "ad": "PEP 701 f-string sözdiziminin biçimselleştirilmesi",
@@ -508,6 +510,13 @@
           "kategori": "tip",
           "aciklama": "Bir yöntemin üst sınıftaki yöntemi geçersiz kıldığını statik denetçiye bildirir.",
           "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 695 type deyimi (tip X = int)",
+          "kategori": "tip",
+          "aciklama": "tip X = ... ile tür takma adı tanımlama.",
+          "pars_durumu": "kismi",
+          "not": "Yalnız AST/denetim (TypeAlias) katmanında desteklenir; çalışma zamanı çevirisi yoktur (tip → type eşlemesi bilinçli olarak yapılmaz)."
         }
       ]
     },
@@ -579,13 +588,15 @@
           "ad": "PEP 750 şablon dize değişmezleri (t-string)",
           "kategori": "sozdizimi",
           "aciklama": "t\"...\" ile güvenli biçimlendirme ve özel şablon işleme.",
-          "pars_durumu": "planlandi"
+          "pars_durumu": "destekleniyor",
+          "not": "ş\"...\" / Ş\"...\" → t\"...\" çevirisi, AST TemplateString ve sürüme duyarlı test var; çalışma zamanı 3.14+ koşullu (3.12’de skip). AST ayrıştırıcı ş önekini destekler; Python t\"...\" biçimini henüz ayrıştırmaz."
         },
         {
           "ad": "PEP 758 parantezsiz except ve except* ifadeleri",
           "kategori": "sozdizimi",
           "aciklama": "except ValueError as e: biçiminde parantez gerekmeden birden fazla istisna.",
-          "pars_durumu": "kismi"
+          "pars_durumu": "kismi",
+          "not": "hariç A, B: → except A, B: çevirisi var; çalışma zamanı 3.14+ koşullu ve sürüme duyarlı test mevcut. parse_ast parantezsiz çoklu hariç biçimini henüz ayrıştırmıyor; parantezli biçim her sürümde geçerli."
         },
         {
           "ad": "PEP 765 finally bloklarında akış kontrolü",
@@ -615,7 +626,8 @@
           "ad": "PEP 810 açık tembel içe aktarma",
           "kategori": "sozdizimi",
           "aciklama": "lazy import ile modüller yalnızca ilk kullanıldıklarında yüklenir.",
-          "pars_durumu": "planlandi"
+          "pars_durumu": "kismi",
+          "not": "tembel içe_aktar → lazy import çevirisi testli ve tembel değişkeni korunur; çalışma zamanı 3.15+ koşullu. parse_ast bu biçimi henüz ayrıştırmıyor."
         },
         {
           "ad": "PEP 814 frozendict yerleşik türü",
