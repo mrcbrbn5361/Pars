@@ -1,0 +1,208 @@
+name: PARS Python Uyum Otopilotu
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 0"
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+concurrency:
+  group: pars-python-autopilot-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  propose:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.merged == true &&
+       startsWith(github.event.pull_request.head.ref, 'automation/pars-v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      models: read
+    outputs:
+      has_patch: ${{ steps.ai.outputs.has_patch }}
+      feature: ${{ steps.ai.outputs.feature }}
+      summary: ${{ steps.ai.outputs.summary }}
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v7
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Python ve PARS envanterini tara
+        run: python tools/pars_autopilot/scan.py scan-report
+
+      - name: Tarama raporunu sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: pars-python-compat-report
+          path: scan-report/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: GitHub Models ile uyarlama adayı üret
+        id: ai
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PARS_AI_MODEL: openai/gpt-4.1-mini
+        run: |
+          python tools/pars_autopilot/propose.py \
+            --report scan-report/python-3.12.json \
+            --output candidate.patch \
+            --metadata candidate.json
+
+      - name: Aday yamayı sakla
+        if: ${{ steps.ai.outputs.has_patch == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pars-python-candidate
+          path: |
+            candidate.patch
+            candidate.json
+          if-no-files-found: error
+          retention-days: 7
+
+  validate:
+    needs: propose
+    if: needs.propose.outputs.has_patch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.15"]
+    permissions:
+      contents: read
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v7
+
+      - name: Aday yamayı indir
+        uses: actions/download-artifact@v4
+        with:
+          name: pars-python-candidate
+          path: candidate
+
+      - name: Yama uygulanabilirliğini denetle
+        run: |
+          git apply --check candidate/candidate.patch
+          git apply candidate/candidate.patch
+
+      - name: Python ${{ matrix.python-version }} kur
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Sürümü deterministik olarak hazırla
+        run: |
+          python tools/pars_autopilot/versioning.py \
+            --bump --summary-file candidate/candidate.json
+
+      - name: Geliştirme bağımlılıklarını kur
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint
+        run: flake8 pars/ testler/ --max-line-length=100 --extend-ignore=E501,W503,E241
+
+      - name: Tip kontrolü
+        run: mypy pars/ --ignore-missing-imports
+
+      - name: Temiz tip denetimi
+        run: python -m pars --denetle testler/denetim_temiz.pars
+
+      - name: Tam test paketi
+        run: pytest testler/ -v
+
+      - name: C11 native motor
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror parsc/*.c -o parsc_bin
+          ./parsc_bin ornekler/native_c11_ornek.pars -o ornek.c
+          gcc -std=c11 -O2 ornek.c -o ornek
+          ./ornek | grep -q "5! = 120"
+
+  publish:
+    needs: [propose, validate]
+    if: needs.propose.outputs.has_patch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v7
+
+      - name: Test edilmiş adayı indir
+        uses: actions/download-artifact@v4
+        with:
+          name: pars-python-candidate
+          path: candidate
+
+      - name: Yama ve sürümü hazırla
+        id: surum
+        env:
+          OZET: ${{ needs.propose.outputs.summary }}
+        run: |
+          git apply candidate/candidate.patch
+          python tools/pars_autopilot/versioning.py --bump --summary "$OZET"
+          VERSION="$(python -c 'import pars; print(pars.__version__)')"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "branch=automation/pars-v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Taslak PR oluştur
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.surum.outputs.version }}
+          BRANCH: ${{ steps.surum.outputs.branch }}
+          FEATURE: ${{ needs.propose.outputs.feature }}
+          SUMMARY: ${{ needs.propose.outputs.summary }}
+        run: |
+          ACIK="$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')"
+          if [ "$ACIK" != "0" ]; then
+            echo "Bu sürüm için açık PR zaten var: $BRANCH"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add pars/ testler/ dokuman/ vscode-uzantisi/package.json CHANGELOG.md
+          git commit -m "feat: PARS $VERSION - $FEATURE"
+          git push --set-upstream origin "$BRANCH"
+
+          cat > pr-body.md <<EOF
+          ## PARS $VERSION — Python uyumluluk adayı
+
+          **Özellik:** $FEATURE
+
+          **Özet:** $SUMMARY
+
+          ### Otomatik doğrulama
+          - Python 3.10 ve 3.15 üzerinde tam pytest paketi
+          - flake8 ve mypy
+          - PARS tip denetimi
+          - C11 parsc derleme ve örnek çalıştırma
+
+          Bu PR otomasyon tarafından taslak olarak açıldı. Birleştirme ve yayınlama
+          bakımcı incelemesine bağlıdır. Bir sonraki sürüm döngüsü yalnızca bu PR
+          main dalına birleştirildikten sonra başlar.
+          EOF
+
+          gh pr create \
+            --draft \
+            --base main \
+            --head "$BRANCH" \
+            --title "PARS $VERSION: $FEATURE" \
+            --body-file pr-body.md
