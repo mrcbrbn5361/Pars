@@ -32,3 +32,26 @@ def test_turkce_i_harfleri_birbirinden_ayri_tanimlayicilardir() -> None:
     ad_alani: dict[str, object] = {}
     exec(compile(cevrilmis, "<pars-turkce-i>", "exec"), ad_alani)
     assert [ad_alani[ad] for ad in ("I", "İ", "ı", "i")] == ["I", "İ", "ı", "i"]
+
+
+
+def test_ayrisik_unicode_turkce_anahtar_sozcuk_nfc_ile_cozulur() -> None:
+    """NFD biçimindeki Türkçe anahtar sözcükler NFC eşlemesiyle tanınır."""
+    import unicodedata
+
+    anahtar = unicodedata.normalize("NFD", "eğer")
+    kod = f"{anahtar} doğru:\n    sonuc = 1"
+    cevrilmis = cevir(kod)
+    assert cevrilmis == "if True:\n    sonuc = 1"
+    compile(cevrilmis, "<pars-nfc-keyword>", "exec")
+
+
+def test_ayrisik_turkce_tanimlayici_tek_token_olarak_korunur() -> None:
+    """Birleşik işaretli NFD tanımlayıcı tokenizer tarafından bölünmez."""
+    import unicodedata
+
+    ad = unicodedata.normalize("NFD", "çağrı")
+    assert tokenize(ad) == [("ISIM", ad)]
+    kod = f"{ad} = 42"
+    assert cevir(kod) == kod
+    compile(kod, "<pars-nfd-name>", "exec")
