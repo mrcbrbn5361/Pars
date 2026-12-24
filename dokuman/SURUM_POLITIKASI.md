@@ -20,12 +20,18 @@ y bir artar ve x sıfırlanır; y=9 ve x=9 ise z bir artar, y ve x sıfırlanır
 | 1.8.9 | **1.9.0** |
 | 1.9.9 | **2.0.0** |
 | 2.9.9 | **3.0.0** |
+| 3.0.0 | 3.0.1 |
+| 3.0.9 | **3.1.0** |
+| 3.9.9 | **4.0.0** |
+| 4.9.9 | **5.0.0** |
 | 9.9.9 | **10.0.0** |
 | 10.9.9 | **11.0.0** |
 | 11.9.9 | **12.0.0** |
+| 99.9.9 | **100.0.0** |
+| 123.9.9 | **124.0.0** |
 
 **1.0.10, 1.10.0 veya 10.0.10 gibi sürümler geçersizdir.**
-Ana sürüm sınırsızdır; 10.0.0 son sürüm değildir.
+Ana sürüm sınırsızdır; 10.0.0, 100.0.0 veya başka bir ana sürüm son sürüm değildir. 3.0.0 sonrasında da aynı devir kuralı kesintisiz uygulanır: 3.0.1 → … → 3.9.9 → 4.0.0.
 
 ## Sürüm anlamı
 
