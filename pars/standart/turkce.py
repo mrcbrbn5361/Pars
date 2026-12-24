@@ -21,6 +21,15 @@ küçük_harf = _cekirdek.kucuk_harf
 büyük_harf = _cekirdek.buyuk_harf
 başlık = _cekirdek.baslik_harf
 
+# Python adlı köprü takma adları.
+# ``METOT_ESLEME`` noktalı çağrılarda ``küçük_harf`` → ``lower`` ve
+# ``büyük_harf`` → ``upper`` olarak çevirir (metin metotları için). Bu
+# modül üzerinden yapılan noktalı çağrıların (``türkçe.küçük_harf(...)``)
+# çeviri sonrası doğru Türkçe duyarlı fonksiyona düşmesi için bu Python
+# adlarıyla takma ad verilir.
+lower = kucuk_harf
+upper = buyuk_harf
+
 
 def harfler() -> str:
     """Türk alfabesinin 58 harfini (29 küçük + 29 büyük) döndürür."""
@@ -44,6 +53,8 @@ __all__ = [
     'küçük_harf',
     'büyük_harf',
     'başlık',
+    'lower',
+    'upper',
     'harfler',
     'kucuk_harfler',
     'buyuk_harfler',
