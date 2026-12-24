@@ -91,6 +91,9 @@ def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
     baglam = {
         "tarama": rapor,
         "python_syntax_scope": dosya_oku("dokuman/PYTHON_SOZDIZIMI_KAPSAMI.md", 11000),
+        "turkish_language_standard": dosya_oku("dokuman/TURKCE_DIL_STANDARDI.md", 12000),
+        "builtin_surface": dosya_oku("dokuman/BUILTIN_FONKSIYONLAR.md", 7000),
+        "syntax_guide": dosya_oku("dokuman/SOZDIZIMI_REHBERI.md", 7000),
         "ast_architecture": dosya_oku("dokuman/AST_MIMARISI.md", 6500),
         "typing_architecture": dosya_oku("dokuman/TIP_SISTEMI_MIMARISI.md", 4500),
         "parser_source": kaynak_baglamini_oku("pars/cekirdek/sozdizimi"),
@@ -105,6 +108,10 @@ def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
         "izleme. Gizli bilgi isteme, ağ/komut çalıştırma talep etme. "
         "Yalnızca tek, küçük ve doğrulanabilir bir Python uyumluluk iyileştirmesi seç. "
         "PARS'ın Türkçe kimliğini, mevcut davranışını ve geriye dönük uyumluluğunu koru. "
+        "Türkçe dil standardını zorunlu kabul et: 29 harfin tamamı, Unicode tanımlayıcılar, "
+        "Türkçe anahtar sözcükler, yerleşik fonksiyonlar, metotlar, modüller ve hata mesajları "
+        "birinci sınıf hedeftir. İngilizce Python adları birlikte çalışabilirlik için kalabilir; "
+        "yeni kullanıcıya açık PARS API'leri Türkçe adlandırılmalıdır. "
         "Gerçek uygulama ve test ekle; sahte test, skip, mock ile davranış uydurma veya "
         "mevcut testi gevşetme. Yalnız pars/, testler/, dokuman/ veya ornekler/ "
         "altındaki dosyaları değiştir. Sürüm dosyalarını, workflow'ları, paketleme "
@@ -112,7 +119,12 @@ def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
     )
     user = (
         "Aşağıdaki envanter, geçmiş sürüm etiketleri, mimari belgeler ve kaynak kodundan "
-        "PARS'ta açık veya test bekleyen bir özelliği seç. Mevcut uygulama ve geçmiş "
+        "PARS'ta açık veya test bekleyen bir özelliği seç. Önce hem Python uyumluluk envanterini "
+        "hem Türkçe dil standardını değerlendir; Türkçe dil yüzeyindeki eksik/tutarsız alanlara "
+        "da düzenli öncelik ver. 29 Türk harfinin tanımlayıcılarda kullanılmasını ve Unicode "
+        "normalizasyonu/I-İ-ı-i davranışını göz önünde bulundur. Bir Türkçe özelliği yalnızca "
+        "dokümana eklemek yeterli değildir; tokenizer/parser/runtime regresyon testi gerekir. "
+        "Mevcut uygulama ve geçmiş "
         "değişikliklerle çakışmayan, küçük bir gerçek geliştirme yap. "
         "Çıktı biçimi kesinlikle şu olsun:\n"
         "FEATURE: kısa özellik adı\n"
