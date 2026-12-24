@@ -55,6 +55,9 @@ jobs:
     - name: PARS tip denetimi
       run: python -m pars --denetle testler/denetim_temiz.pars
 
+    - name: Python ve Türkçe dil envanterini tara
+      run: python tools/pars_autopilot/scan.py scan-report
+
     - name: Tam test paketi
       run: pytest testler/ -q
 
