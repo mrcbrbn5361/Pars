@@ -4,6 +4,121 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini ve
 [Semantic Versioning](https://semver.org/lang/tr/) ilkelerini izler.
 Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md)
 
+## [1.0.6] - yayımlanmadı (geliştirme, 2026-12-24)
+
+> **Durum:** 1.0.6 geliştirme aşamasındadır ve **yayımlanmamıştır**.
+> `pars/__init__.py` içindeki `__version__` hâlâ `1.0.5`'tir; test/CI kalite
+> kapısı ve sürüm yükseltmesi bekleniyor. Ayrıntılı durum:
+> [`dokuman/PARS_MEVCUT_DURUM.md`](dokuman/PARS_MEVCUT_DURUM.md); uyarlama
+> planı: [`dokuman/PARS_1.0.6_UYARLAMA_PLANI.md`](dokuman/PARS_1.0.6_UYARLAMA_PLANI.md).
+
+### Eklenen
+
+- `pars/cekirdek/turkce.py`: Türkçe alfabe ve Unicode yardımcıları —
+  29 küçük + 29 büyük Türk harfi (`KUCUK_HARFLER`, `BUYUK_HARFLER`,
+  `HARFLER` = 58 karakter), `kucuk_harf`/`küçük_harf` (`I→ı`, `İ→i`),
+  `buyuk_harf`/`büyük_harf` (`i→İ`, `ı→I`), `baslik_harf`/`başlık_harf`,
+  `kimlik_dogrula`, `python_kimlik_dogrula`, `nfc`, `nfd`,
+  `nfc_olmayanlar`, `normalizasyon_cekismeleri`.
+- `pars/standart/turkce.py`: **35. standart modül** `türkçe` / `turkce`
+  (`pars.standart.__all__` içinde `turkce`, `STANDART_MODULLER` içinde
+  `türkçe`); `pars/standart/__init__.py` ve `pars/cekirdek/yurutucu.py`
+  kayıtları.
+- `pars/cekirdek/tokenizer.py`: birleşik işaret blokları (`U+0300–U+036F`,
+  `U+1AB0–U+1AFF`, `U+1DC0–U+1DFF`, `U+20D0–U+20FF`, `U+FE20–U+FE2F`)
+  tanımlayıcı devamı olarak kabul edilir; çekirdek `kimlik_dogrula` bunları
+  reddeder.
+- `pars/cekirdek/esleme.py`: `PARS_BUILTINS` içine 10 yeni Türkçe/Unicode ad
+  (5 çift) eklendi (toplam **125**): `küçük_harf`/`kucuk_harf`,
+  `büyük_harf`/`buyuk_harf`, `başlık_harf`/`baslik_harf`,
+  `kimlik_doğrula`/`kimlik_dogrula`,
+  `python_kimlik_doğrula`/`python_kimlik_dogrula`. `METOT_ESLEME`
+  21 → **25** kayıt: `büyük_harf`→`upper`, `küçük_harf`→`lower`,
+  `sil`→`remove`, `güncelle`→`update`.
+- `pars/cekirdek/ceviri.py`: `ekle`, `sil`, `güncelle` metot çağrıları için
+  çalışma zamanı köprüsü istisnası (`_KOPRU_ILE_COZULEN_METOTLAR`);
+  `fonksiyon sil(...)` / `def sil(...)` tanımlarında `sil` adının korunması;
+  ayrıca `tembel içe_aktar` → `lazy import`, `ş"..."`/`Ş"..."` → `t"..."`,
+  `verden` → `yield from` ve `hariç*` → `except*` çevirileri (çeviri
+  düzeyinde; uçtan uca testler 1.0.6 hedefi).
+- Otopilot altyapısı (`tools/pars_autopilot/`): `versioning.py` (9-devri
+  sürüm motoru), `state.py` (atomik JSON yazımı, kilit, görev durumları,
+  ilerleme kaydı), `inventory.py` (canlı çalışma zamanı envanteri),
+  `cpython_tarayici.py` (CPython 3.0–3.15 kaynak tarayıcısı), `cli.py`
+  (`durum`, `sonraki`, `gorev`, `envanter`, `katalog`, `surum`, `ilerleme`,
+  `kontrol`, `kilidi-ac` komutları), `veriler/python_surumleri.json`
+  (16 sürüm / 90 öne çıkan özellik) ve `veriler/pypi_kategorileri.json`
+  (15 kategori / 75 paket).
+- `.autopilot/` kalıcı durum deposu: `STATE.json`, `ROADMAP.json`
+  (23 aşama / 54 görev), `INVENTORY.json`, `PROGRESS.json`,
+  `FAILURES.json`, `VERSION.json`, `LOCK.json`, `PYTHON_KATALOGU.json`.
+  Güncel özet: 13 görev `implemented` (`1.1`–`1.6`, `1.8`, `1.9`,
+  `2.1`–`2.5`), 41 görev `pending`; `0.1` ve `0.2` kodda mevcut olsa da
+  kayıtta `pending`; `passed` görev sayısı 0.
+- CPython 3.0–3.15 kaynak tabanlı API kataloğu: 16 final arşiv
+  (3.0.1 … 3.15.3; toplam 367.950.866 bayt), **13.384** benzersiz kimlik,
+  3.15'te **10.975** mevcut, **2.409** kaldırılmış; kategori bazlı sayımlar,
+  sürüm maskeleri, `yeni_eklenenler_surume_gore`, 37 taranamayan kayıt,
+  5 hariç modül (`__future__`, `__main__`, `_dummy_thread`, `_thread`,
+  `_tkinter`) ve 3.15 `builtins` **73** doğrulaması (yalnız
+  `Doc/builtins/functions.rst` özet tablosu tanımıyla eşleşir).
+- PyPI canlı depo sayıları anlık görüntüsü (2026-12-24T17:37:30Z):
+  979.172 proje / 10.650.254 release / 24.146.212 dosya. Bu sayılar depo
+  genelidir; 3.0–3.15 uyumlu paket sayısı değildir ve Python özellik
+  toplamına eklenemez.
+- Belgeler: `dokuman/PARS_OTOPILOT.md`, `dokuman/PARS_YOL_HARITASI.md`,
+  `dokuman/PARS_1.0.6_UYARLAMA_PLANI.md`,
+  `dokuman/PARS_MEVCUT_DURUM.md`, `dokuman/PYTHON_UYUMLULUK.md`,
+  `dokuman/PARS_SURUM_POLITIKASI.md`, `dokuman/TURKCE_DIL_STANDARDI.md`,
+  `dokuman/TURKCE_API.md`, `dokuman/PARS_STANDART_KUTUPHANE.md`,
+  `dokuman/PARS_SOZDIZIMI.md`, `dokuman/PARS_PAKET_YONETICISI.md` ve
+  güncellenen `dokuman/BUILTIN_FONKSIYONLAR.md`,
+  `dokuman/SOZDIZIMI_REHBERI.md`, `dokuman/STANDART_KUTUPHANE.md`,
+  `dokuman/README.md`, `dokuman/PYTHON_SOZDIZIMI_KAPSAMI.md`,
+  `dokuman/DEGISIKLIK_GUNLUGU.md` ile bu dosya.
+
+### Düzeltilen / Değişen
+
+- `sil` anahtar kelimesi `sil` adlı fonksiyon/metot tanımında ad olarak
+  korunur (`fonksiyon sil(x): ...`); `liste.sil(x)` çağrısı çalışma zamanı
+  köprüsüyle `remove`'a gider.
+- `güncelle` ve `ekle` metot çağrıları çevirici tarafından statik olarak
+  `update`/`append`'e çevrilmez; nesnede Türkçe metot varsa o, yoksa Python
+  karşılığı kullanılır.
+- Belge düzeltmeleri: `PARS_SOZDIZIMI.md` içindeki `ş`/`Ş` satırı şablon
+  dizesi öneki (`ş"..."` → `t"..."`) olarak düzeltildi; NFC/NFD örnekleri
+  `s\u0327`/`ş` gibi gerçekten NFD olan yazımlarla güncellendi; standart
+  modül sayısı 34 → **35**, görev sayısı 52 → **54**, CPython kataloğu
+  **13.384 / 10.975 / 2.409** sayılarıyla belgelendi.
+
+### Bilinen sorunlar ve 1.0.6 hedefleri
+
+- `türkçe.küçük_harf(...)` ve `türkçe.büyük_harf(...)` noktalı modül
+  çağrıları çevirici tarafından `lower`/`upper`'a çevrilir ve çalışma
+  zamanında hata verir; `küçük_harf(...)` yerleşiği, ASCII
+  `türkçe.kucuk_harf(...)` veya `den_aktar türkçe içe_aktar ...` çalışır.
+  Düzeltme 1.0.6 hedefidir.
+- `hariç*`, `fonksiyon f[T]`, `tip X = int`, `ş"..."`, `tembel içe_aktar`
+  ve `hariç A, B:` biçimleri için uçtan uca/sürüme duyarlı testler
+  yazılmadı; `tip` tür takma adı çalışma zamanı çeviricisinde desteklenmez.
+- `0.1` ve `0.2` görevleri kodda mevcut olmasına karşın ROADMAP'te
+  `pending`; `1.7` (alfabe/kimlik regresyon testleri) ve `2.6` (standart
+  modül/köprü testleri) `pending`; `passed` görev yok.
+- `değişken`, `işlev`, `döngü` anahtar kelimeleri 1.0.6'da yoktur ve
+  hedeflenmemektedir; `yaz` = `print`, `yazdır` = `repr` ayrımı değişmez.
+- `frozendict` ve `sentinel` için Türkçe yerleşik adlar 1.0.8 builtins
+  dalgasına planlandı; 3.0–3.15 standart kütüphane API'lerinin toplu
+  Türkçeleştirmesi 1.1.x sürüm dalgalarına bırakıldı
+  ([`dokuman/PARS_1.0.6_UYARLAMA_PLANI.md`](dokuman/PARS_1.0.6_UYARLAMA_PLANI.md)).
+
+### Test ve kalite kapısı
+
+- Değişiklik öncesi tam koşu: **1826 passed** (5 dk 25 sn); `parsc`/native
+  testleri hariç **1768 passed**. Bu sayılar 1.0.6 değişiklikleri sonrası
+  final sonuçlar değildir; tam test + CI (Ubuntu/Windows, Python 3.10–3.15,
+  `flake8`, `mypy`, `pars --denetle`, `%84` kapsam) beklenmektedir.
+  **Kalite kapısı bekleniyor.**
+
 ## [1.0.5] - 2026-12-15
 
 ### Eklenen

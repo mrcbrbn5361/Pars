@@ -1,9 +1,13 @@
 # Standart Kütüphane
 
 PARS standart kütüphanesi, Python modüllerini Türkçe sarmalayıcılarla sunar.
-1.0.4 ile `pars/standart/` altında 34 Türkçe modül dosyası bulunur. Ayrıca
-tüm genel Python standart modülleri dinamik çeviri köprüsüyle erişilebilir
-(Windows'ta 169 modül).
+1.0.6 çalışma ağacında `pars/standart/` altında **35** Türkçe modül dosyası
+bulunur (`__init__.py` dışında 35 modül; `1.0.5`'e kadar 34 idi; 35. modül
+`türkçe`/`turkce`). `pars.standart.__all__` 35 ad dışa aktarır. Ayrıca tüm
+genel Python standart modülleri dinamik çeviri köprüsüyle erişilebilir
+(Windows'ta 169 modül); envanterde dinamik köprü için 50 Türkçe/İngilizce üye
+adı eşlemesi kayıtlıdır. Güncel modül listesi:
+[`PARS_STANDART_KUTUPHANE.md`](PARS_STANDART_KUTUPHANE.md).
 
 Modüller `içe_aktar <modül>` ile veya doğrudan ad alanında hazır gelir.
 
@@ -355,6 +359,39 @@ deneme.calistir(Testler)
 
 `Deneme`, `TestDurumu`, `calistir`, `kosum`, `iddia_esit`, `iddia_dogru`,
 `iddia_yanlis`, `iddia_icinde`, `atla`.
+
+## türkçe / turkce
+
+29 harfli Türk alfabesi, Türkçe büyük/küçük/başlık dönüşümleri, kimlik
+doğrulama ve Unicode NFC/NFD çakışma tespiti. Dosya: `pars/standart/turkce.py`
+(35. modül); `içe_aktar türkçe` ve `içe_aktar turkce` kabul edilir.
+
+```pars
+içe_aktar türkçe
+
+yaz(türkçe.harfler())                # 58 karakter (29 küçük + 29 büyük)
+yaz(türkçe.başlık("istanbul ışık"))  # İstanbul Işık
+yaz(türkçe.kucuk_harf("IŞIK"))       # ışık
+yaz(türkçe.nfc_olmayanlar(["s\u0327", "ş"]))  # [ş]
+
+# ASCII içe aktarma / doğrudan ad
+içe_aktar turkce olarak t2
+yaz(t2.buyuk_harf("ışık"))           # IŞIK
+den_aktar türkçe içe_aktar büyük_harf
+yaz(büyük_harf("ışık"))               # IŞIK
+```
+
+`kucuk_harf` / `küçük_harf`, `buyuk_harf` / `büyük_harf`, `baslik` / `başlık`
+(çekirdekte `baslik_harf`), `harfler`, `kucuk_harfler`, `buyuk_harfler`,
+`kimlik_dogrula`, `python_kimlik_dogrula`, `nfc_olmayanlar`,
+`normalizasyon_cekismeleri`. `nfc` ve `nfd` yalnızca
+`pars.cekirdek.turkce` içindedir.
+
+> **Bilinen sınır:** `türkçe.küçük_harf(...)` ve `türkçe.büyük_harf(...)`
+> noktalı çağrıları çevirici tarafından `lower`/`upper`'a çevrilir; yukarıdaki
+> gibi bağımsız `küçük_harf(...)` / `büyük_harf(...)`, ASCII
+> `türkçe.kucuk_harf(...)` / `türkçe.buyuk_harf(...)` veya `den_aktar`
+> biçimini kullanın. Ayrıntı: [`TURKCE_API.md`](TURKCE_API.md).
 
 ## kopru / köprü
 

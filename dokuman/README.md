@@ -97,6 +97,20 @@ pars ornekler/15_async_await.pars
 pars ornekler/20_tam_proje_ornegi.pars
 ```
 
+## 1.0.6 Belge Seti
+
+- [PARS_MEVCUT_DURUM.md](PARS_MEVCUT_DURUM.md) — güncel durum, kapsam ve riskler
+- [PARS_1.0.6_UYARLAMA_PLANI.md](PARS_1.0.6_UYARLAMA_PLANI.md) — Python 3.0–3.15 kademeli uyarlama planı
+- [PARS_YOL_HARITASI.md](PARS_YOL_HARITASI.md) — 23 aşama / 54 görev
+- [PARS_OTOPILOT.md](PARS_OTOPILOT.md) — otopilot, durum dosyaları ve komutlar
+- [PYTHON_UYUMLULUK.md](PYTHON_UYUMLULUK.md) — CPython kataloğu, 73 doğrulaması ve yöntem sınırları
+- [TURKCE_DIL_STANDARDI.md](TURKCE_DIL_STANDARDI.md) — 29 harf, kimlik ve NFC/NFD politikası
+- [TURKCE_API.md](TURKCE_API.md) — Türkçe harf/kimlik API referansı
+- [PARS_STANDART_KUTUPHANE.md](PARS_STANDART_KUTUPHANE.md) — 35 standart modül kataloğu
+- [PARS_SURUM_POLITIKASI.md](PARS_SURUM_POLITIKASI.md) — 9-devri ve yayın prosedürü
+- [PYTHON_SOZDIZIMI_KAPSAMI.md](PYTHON_SOZDIZIMI_KAPSAMI.md) — Python sözdizimi kapsam envanteri
+- [DEGISIKLIK_GUNLUGU.md](DEGISIKLIK_GUNLUGU.md) — 1.0.6 geliştirme özeti (tek kaynak: [../CHANGELOG.md](../CHANGELOG.md))
+
 ## Geliştirme
 
 ```bash

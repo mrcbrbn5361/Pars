@@ -5,7 +5,8 @@ PARS, tüm Python kütüphanelerini doğrudan destekler.
 ## Otomatik dinamik çeviri köprüsü
 
 Python standart kütüphanesinin genel modülleri (Windows'ta 169 modül) ve
-PARS'ın 34 Türkçe standart modülü aynı köprü katmanından
+PARS'ın **35** Türkçe standart modülü (1.0.6 çalışma ağacı; 35. modül
+`türkçe`) aynı köprü katmanından
 (`pars.cekirdek.dinamik_kopru`) yüklenebilir. Köprü önce yerel Türkçe modülü
 arar; yoksa Python modülünü Türkçe adları destekleyen bir vekile sarar.
 Orijinal İngilizce adlar geriye dönük uyumluluk için korunur:

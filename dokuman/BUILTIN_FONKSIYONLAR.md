@@ -1,7 +1,16 @@
 # Yerleşik Fonksiyonlar
 
 PARS, Python'un yerleşik fonksiyonlarını Türkçe karşılıklarıyla sunar.
-ASCII yazımlar da geçerlidir (örn. `tam_sayi`).
+ASCII yazımlar da geçerlidir (örn. `tam_sayi`). `PARS_BUILTINS` toplam
+**125** ad içerir (112'si Python yerleşiğine/davranışına eşlenir; ayrıntılı
+envanter `.autopilot/INVENTORY.json` → `yerlesik_eslesmesi`).
+
+> **Önemli ayrım — `yaz` ≠ `yazdır`:**
+> `yaz(...)` → Python `print(...)` (ekrana yazdırır);
+> `yazdır(...)` → Python `repr(...)` (değerin tırnaklı/kaçışlı **gösterimini**
+> üretir; ekrana yazdırma yapmaz). Örnek: `yaz("İstanbul")` → `İstanbul`;
+> `yazdır("İstanbul")` → `'İstanbul'`. Bu ayrım geriye uyumluluk için
+> korunur; `yazdır` `print`'e çevrilmez.
 
 ## Giriş / Çıkış
 
@@ -76,6 +85,42 @@ ASCII yazımlar da geçerlidir (örn. `tam_sayi`).
 | `ikili(n)` | `bin(n)` |
 | `biçimle(...)` | `format(...)` |
 | `yazdır(x)` | `repr(x)` |
+
+## Türkçe / Unicode (1.0.6 çalışma ağacı)
+
+Türkçe harf dönüşümleri ve kimlik doğrulama için **10 yeni ad** (5 Türkçe /
+ASCII çift) `PARS_BUILTINS` içine bağlanmıştır:
+
+| PARS | ASCII yazım | Açıklama | Hedef |
+| --- | --- | --- | --- |
+| `küçük_harf(metin)` | `kucuk_harf(metin)` | Türkçe küçük harf: `I→ı`, `İ→i`; diğerleri `str.lower()` | `pars.cekirdek.turkce.kucuk_harf` |
+| `büyük_harf(metin)` | `buyuk_harf(metin)` | Türkçe büyük harf: `i→İ`, `ı→I`; diğerleri `str.upper()` | `pars.cekirdek.turkce.buyuk_harf` |
+| `başlık_harf(metin)` | `baslik_harf(metin)` | Sözcük başları Türkçe büyük, kalanı Türkçe küçük | `pars.cekirdek.turkce.baslik_harf` |
+| `kimlik_doğrula(ad)` | `kimlik_dogrula(ad)` | PARS çekirdek tanımlayıcı standardı (29 Türkçe + ASCII harf + `_`; devamında ASCII rakamlar; anahtar kelime denetimi yapmaz) | `pars.cekirdek.turkce.kimlik_dogrula` |
+| `python_kimlik_doğrula(ad)` | `python_kimlik_dogrula(ad)` | Python XID kimlik kuralı (`str.isidentifier()`) | `pars.cekirdek.turkce.python_kimlik_dogrula` |
+
+```pars
+yaz(küçük_harf("IŞIK İSTANBUL"))   # ışık istanbul
+yaz(büyük_harf("ışık istanbul"))   # IŞIK İSTANBUL
+yaz(başlık_harf("istanbul ışık"))  # İstanbul Işık
+yaz(kimlik_doğrula("öğrenci_adı")) # doğru
+yaz(python_kimlik_doğrula("Δx"))   # doğru
+yazdır(küçük_harf("I"))            # 'ı'  (yazdır = repr)
+```
+
+> **Metot eşlemesiyle karıştırmayın:** `metin.küçük_harf()` ve
+> `metin.büyük_harf()` Python `lower()`/`upper()` davranışına gider
+> (`"I".küçük_harf()` → `i`). Türkçe `I/İ` kuralı için yukarıdaki bağımsız
+> `küçük_harf(...)` / `büyük_harf(...)` kullanılır.
+>
+> `nfc`, `nfd`, `nfc_olmayanlar` ve `normalizasyon_cekismeleri` yerleşik
+> **değildir**; `içe_aktar türkçe` sonrası `türkçe.nfc_olmayanlar(...)` veya
+> `pars.cekirdek.turkce` üzerinden erişilir. `türkçe.modül` çağrılarında
+> bilinen bir sınır vardır: `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)`
+> çevirici tarafından `lower`/`upper`'a çevrilir; ASCII `türkçe.kucuk_harf(...)`
+> veya bağımsız yerleşikleri kullanın. Ayrıntı:
+> [`TURKCE_API.md`](TURKCE_API.md),
+> [`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md).
 
 ## İnceleyiciler
 

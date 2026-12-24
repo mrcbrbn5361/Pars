@@ -12,6 +12,34 @@ boy = 1.75
 öğrenci_adı = "Ayşe"
 ```
 
+## Türkçe harfler, kimlik ve Unicode
+
+PARS çekirdek tanımlayıcı standardı 29 küçük + 29 büyük Türk harfini
+(`abcçdefgğhıijklmnoöprsştuüvyz` / `ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ`), ASCII
+harfleri ve `_` başlangıcını; devamında ASCII rakamlarını kabul eder.
+`q`, `w`, `x` Türk alfabesinde yoktur (ASCII uyumluluk için tanımlayıcıda
+geçerlidir). Birleşik işaretli NFD yazımları tokenizer'da tek token olarak
+okunur ama çekirdek kimlik doğrulamasında reddedilir; kaynakta NFC esastır
+ve normalizasyon çakışmaları otomatik değiştirilmez, raporlanır:
+
+```pars
+içe_aktar türkçe
+
+yaz(küçük_harf("IŞIK İSTANBUL"))   # ışık istanbul
+yaz(başlık_harf("istanbul ışık"))  # İstanbul Işık
+yaz(kimlik_doğrula("öğrenci_adı")) # doğru
+yaz(türkçe.nfc_olmayanlar(["s\u0327", "ş"]))  # [ş]
+```
+
+Kurallar: [`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md); API:
+[`TURKCE_API.md`](TURKCE_API.md); yeni belgeler:
+[`PARS_OTOPILOT.md`](PARS_OTOPILOT.md),
+[`PARS_YOL_HARITASI.md`](PARS_YOL_HARITASI.md),
+[`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
+`değişken`, `işlev`, `döngü` anahtar kelimeleri **henüz yoktur** (1.0.6'da
+hedeflenmiyor); `ş"..."` şablon dizesi (Python 3.14+) ve `tembel içe_aktar`
+(Python 3.15+) çeviri desteği vardır.
+
 ## Koşullar
 
 ```pars
@@ -158,7 +186,7 @@ fonksiyon sayıcı(n):
 fonksiyon düzleştir(liste):
     için eleman içinde liste:
         eğer türünden_mi(eleman, list):
-            ver from düzleştir(eleman)
+            verden düzleştir(eleman)
         değilse:
             ver eleman
 ```
@@ -195,3 +223,13 @@ yaz(tanımsız)   # Ad Hatası + ipucu
 
 PARS, Python hatalarını Türkçe adlarıyla, hatalı satırı ve akıllı ipucunu
 gösterir.
+
+## İlgili belgeler
+
+- Sözdizimi kaynağı ve anahtar kelime tablosu: [`PARS_SOZDIZIMI.md`](PARS_SOZDIZIMI.md)
+- Türkçe dil standardı: [`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md)
+- Türkçe API: [`TURKCE_API.md`](TURKCE_API.md)
+- Yerleşikler: [`BUILTIN_FONKSIYONLAR.md`](BUILTIN_FONKSIYONLAR.md)
+- 1.0.6 uyarlama planı: [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md)
+- Otopilot: [`PARS_OTOPILOT.md`](PARS_OTOPILOT.md)
+- Yol haritası: [`PARS_YOL_HARITASI.md`](PARS_YOL_HARITASI.md)
