@@ -175,7 +175,25 @@ def main() -> int:
         f"- Python {satir['python']}: {satir['ozellik']} — {satir['durum']}"
         for satir in bekleyen
     )
-    md.extend(["", "## Kapsam notu", "", veri["kapsam_notu"], ""])
+    turkce = veri["turkce_dil_yuzeyi"]
+    md.extend([
+        "",
+        "## Türkçe dil yüzeyi",
+        "",
+        f"- Türk alfabesi: {turkce['turk_alfabesi_toplam_bicim_sayisi']}/58 harf biçimi tokenizer tarafından tanınıyor.",
+        f"- Anahtar sözcük eşlemesi: {turkce['anahtar_sozcuk_esleme_sayisi']}",
+        f"- Yerleşik ad: {turkce['yerlesik_ad_sayisi']}",
+        f"- Metot eşlemesi: {turkce['metot_esleme_sayisi']}",
+        f"- İstisna eşlemesi: {turkce['istisna_esleme_sayisi']}",
+        f"- Desteklenmeyen harfler: {', '.join(turkce['desteklenmeyen_harfler']) or 'yok'}",
+        "",
+        turkce["sinir"],
+        "",
+        "## Kapsam notu",
+        "",
+        veri["kapsam_notu"],
+        "",
+    ])
     (hedef / f"python-{veri['python_ana_surumu']}.md").write_text(
         "\n".join(md), encoding="utf-8"
     )
