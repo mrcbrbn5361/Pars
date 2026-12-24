@@ -24,7 +24,7 @@
           ],
           "durum": "pending",
           "id": "0.2",
-          "notlar": "Otopilot teslimi sonrası Kalite departmanı onayı beklenir."
+          "notlar": "Otopilot teslimi sonrası Kalite departmanı onayı beklenir. Gerçek kaynak tabanlı sayılar PYTHON_KATALOGU.json'dan alınacak."
         }
       ],
       "id": "ASAMA-0"
@@ -96,6 +96,25 @@
           "durum": "pending",
           "id": "1.7",
           "notlar": "Kalite departmanı görevidir."
+        },
+        {
+          "ad": "CPython 3.0–3.15 kaynak tabanlı API kataloğu (kimlik + sürüm matrisi + kaldırılanlar)",
+          "dosyalar": [
+            "tools/pars_autopilot/cpython_tarayici.py",
+            ".autopilot/PYTHON_KATALOGU.json"
+          ],
+          "durum": "implemented",
+          "id": "1.8",
+          "notlar": "CPython resmi 16 final kaynak arşivi (3.0.1–3.15.3) indirilip güvenli çıkarıldı; RST, Grammar/Grammar|python.gram, Parser/Python.asdl ve Lib/*.py AST (regex yedeğiyle) taranarak 13.384 benzersiz API kimliği üretildi. Katalog: python -m tools.pars_autopilot katalog --tara --yaz"
+        },
+        {
+          "ad": "PyPI canlı depo sayıları anlık görüntüsü (uyumluluk değil, envanter notu)",
+          "dosyalar": [
+            ".autopilot/PYTHON_KATALOGU.json"
+          ],
+          "durum": "implemented",
+          "id": "1.9",
+          "notlar": "https://pypi.org/ ana sayfasından canlı proje/release/dosya sayıları zaman damgasıyla katalogdaki pypi_durumu alanına kaydedildi; uyumluluk veya Python özellik toplamı değildir."
         }
       ],
       "id": "ASAMA-1"
@@ -660,7 +679,7 @@
       "id": "ASAMA-22"
     }
   ],
-  "guncelleme_zamani": "2026-12-24T16:42:08Z",
+  "guncelleme_zamani": "2026-12-24T17:33:25Z",
   "hedef_surum": "1.0.6",
   "mevcut_surum": "1.0.5",
   "proje": "PARS",

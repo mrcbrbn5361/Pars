@@ -1,5 +1,5 @@
 {
-  "guncelleme_zamani": "2026-12-24T16:42:08Z",
+  "guncelleme_zamani": "2026-12-24T17:33:25Z",
   "kayitlar": [],
   "ozet": {
     "asama_durumlari": {
@@ -33,7 +33,7 @@
     "gorev_durum_sayilari": {
       "blocked": 0,
       "failed": 0,
-      "implemented": 11,
+      "implemented": 13,
       "in_progress": 0,
       "passed": 0,
       "pending": 41,
@@ -41,9 +41,9 @@
     },
     "kayit_sayisi": 0,
     "son_calistirma": null,
-    "son_guncelleme": "2026-12-24T16:42:09Z",
-    "tamamlanan_gorev": 11,
-    "toplam_gorev": 52
+    "son_guncelleme": "2026-12-24T17:33:25Z",
+    "tamamlanan_gorev": 13,
+    "toplam_gorev": 54
   },
   "sema_surumu": 1
 }

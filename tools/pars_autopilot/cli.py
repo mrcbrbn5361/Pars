@@ -5,6 +5,7 @@ Kullanım:
     python -m tools.pars_autopilot sonraki [--sec]
     python -m tools.pars_autopilot gorev <gorev_id> <durum> [--not METIN]
     python -m tools.pars_autopilot envanter [--yaz]
+    python -m tools.pars_autopilot katalog [--indir] [--tara] [--yaz] [--ozet]
     python -m tools.pars_autopilot surum [--sonraki] [--yaz]
     python -m tools.pars_autopilot ilerleme --calistirma-id ID --toplam N \
         --basarili N --basarisiz N [--lint METIN] [--mypy METIN] [--not METIN]
@@ -21,7 +22,7 @@ import sys
 from pathlib import Path
 from typing import Any, Sequence
 
-from . import inventory, state, versioning
+from . import cpython_tarayici, inventory, state, versioning
 
 __all__ = ['main']
 
@@ -165,6 +166,49 @@ def _envanter_komutu(args: argparse.Namespace) -> int:
     ) + '\n'
     _yaz(f'Envanter dosyası: {hedef}')
     _yaz('İçerik değişmedi, yeniden yazılmadı.' if onceki == yeni else 'Envanter yazıldı.')
+    return 0
+
+
+def _katalog_komutu(args: argparse.Namespace) -> int:
+    if args.indir:
+        _yaz('CPython kaynak arşivleri hazırlanıyor...')
+        kaynaklar = cpython_tarayici.kaynaklari_indir(yazdir=_yaz)
+        _yaz(f'Kaynaklar hazır: {len(kaynaklar)} arşiv.')
+        if not (args.tara or args.yaz or args.ozet):
+            return 0
+
+    if args.tara or args.yaz:
+        if args.yaz:
+            _yaz('CPython kaynakları taranıyor ve katalog yazılıyor...')
+            veri, degisti, yol = cpython_tarayici.katalog_uret_ve_yaz(
+                pypi_yenile=bool(args.pypi_yenile), yazdir=_yaz
+            )
+            _yaz(f'Katalog dosyası: {yol}')
+            _yaz('İçerik değişmedi, yeniden yazılmadı.' if not degisti else 'Katalog yazıldı.')
+            if args.ozet:
+                _yaz(cpython_tarayici.katalog_ozet_metni(veri))
+            return 0
+        _yaz('CPython kaynakları taranıyor...')
+        veri = cpython_tarayici.tarama_yap(yazdir=_yaz)
+        if args.ozet:
+            _yaz(cpython_tarayici.katalog_ozet_metni(veri))
+        else:
+            toplam = veri.get('hesaplanan_toplamlar', {})
+            _yaz(
+                'Tarama tamamlandı: {} benzersiz API (3.15 mevcut: {}, kaldırılmış: {}).'.format(
+                    toplam.get('benzersiz_api_tarihsel_birlesim', 0),
+                    toplam.get('bu_aralikta_hala_mevcut', 0),
+                    toplam.get('bu_aralikta_kaldirilmis', 0),
+                )
+            )
+        return 0
+
+    try:
+        veri = cpython_tarayici.katalog_oku()
+    except cpython_tarayici.KatalogHatasi as hata:
+        _hata(f'Hata: {hata}')
+        return 1
+    _yaz(cpython_tarayici.katalog_ozet_metni(veri))
     return 0
 
 
@@ -349,6 +393,15 @@ def _kontrol_komutu(_args: argparse.Namespace) -> int:
         sorunlar.append('INVENTORY canlı çalışma zamanı envanteriyle uyuşmuyor; '
                         'envanter --yaz komutunu çalıştırın.')
 
+    katalog_yolu = dizin / cpython_tarayici.KATALOG_DOSYA_ADI
+    if katalog_yolu.exists():
+        try:
+            katalog_verisi = json.loads(katalog_yolu.read_text(encoding='utf-8'))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as hata:
+            sorunlar.append(f'PYTHON_KATALOGU.json okunamadı: {hata}')
+        else:
+            sorunlar.extend(cpython_tarayici.katalog_dogrula(katalog_verisi))
+
     if not isinstance(kilit.get('kilitli'), bool):
         sorunlar.append('LOCK.kilitli alanı mantıksal değil.')
     elif kilit['kilitli'] and (not isinstance(kilit.get('pid'), int)
@@ -406,6 +459,21 @@ def _parser_olustur() -> _TurkceArgumanParser:
     p_envanter.add_argument('--yaz', action='store_true',
                             help='INVENTORY.json dosyasını günceller.')
     p_envanter.set_defaults(islev=_envanter_komutu)
+
+    p_katalog = alt.add_parser('katalog', add_help=False,
+                               help='CPython kaynak tabanlı API kataloğunu üretir.')
+    p_katalog.add_argument('--yardim', '-h', action='help', help='Yardım.')
+    p_katalog.add_argument('--indir', action='store_true',
+                           help='CPython kaynak arşivlerini indirir/çıkarır.')
+    p_katalog.add_argument('--tara', action='store_true',
+                           help='CPython kaynaklarını tarar.')
+    p_katalog.add_argument('--yaz', action='store_true',
+                           help='.autopilot/PYTHON_KATALOGU.json dosyasını yazar.')
+    p_katalog.add_argument('--ozet', action='store_true',
+                           help='Kategori bazlı sayıları Türkçe yazdırır.')
+    p_katalog.add_argument('--pypi-yenile', action='store_true',
+                           help='PyPI canlı depo sayılarını yeniden çeker.')
+    p_katalog.set_defaults(islev=_katalog_komutu)
 
     p_surum = alt.add_parser('surum', add_help=False,
                              help='Sürüm ve bir sonraki sürümü gösterir/yazar.')

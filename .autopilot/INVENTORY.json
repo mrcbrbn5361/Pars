@@ -934,6 +934,78 @@
       ]
     }
   ],
+  "python_katalogu": {
+    "benzersiz_api_tarihsel_birlesim": 13384,
+    "bu_aralikta_hala_mevcut": 10975,
+    "bu_aralikta_kaldirilmis": 2409,
+    "dosya": "PYTHON_KATALOGU.json",
+    "kategori_bazinda": {
+      "ast:node": {
+        "3.15_mevcut": 125,
+        "benzersiz": 139,
+        "kaldirilmis": 14
+      },
+      "builtins:constant": {
+        "3.15_mevcut": 10,
+        "benzersiz": 10,
+        "kaldirilmis": 0
+      },
+      "builtins:exception": {
+        "3.15_mevcut": 72,
+        "benzersiz": 73,
+        "kaldirilmis": 1
+      },
+      "builtins:function": {
+        "3.15_mevcut": 49,
+        "benzersiz": 70,
+        "kaldirilmis": 21
+      },
+      "builtins:type": {
+        "3.15_mevcut": 21,
+        "benzersiz": 21,
+        "kaldirilmis": 0
+      },
+      "module:class": {
+        "3.15_mevcut": 1547,
+        "benzersiz": 1798,
+        "kaldirilmis": 251
+      },
+      "module:class.method": {
+        "3.15_mevcut": 5051,
+        "benzersiz": 6517,
+        "kaldirilmis": 1466
+      },
+      "module:data": {
+        "3.15_mevcut": 1257,
+        "benzersiz": 1415,
+        "kaldirilmis": 158
+      },
+      "module:function": {
+        "3.15_mevcut": 2509,
+        "benzersiz": 2939,
+        "kaldirilmis": 430
+      },
+      "syntax:grammar_rule": {
+        "3.15_mevcut": 258,
+        "benzersiz": 324,
+        "kaldirilmis": 66
+      },
+      "syntax:keyword": {
+        "3.15_mevcut": 40,
+        "benzersiz": 41,
+        "kaldirilmis": 1
+      },
+      "syntax:operator": {
+        "3.15_mevcut": 36,
+        "benzersiz": 37,
+        "kaldirilmis": 1
+      }
+    },
+    "mevcut": true,
+    "not": "Kaynak tabanlı otoriter katalog .autopilot/PYTHON_KATALOGU.json; python_surumleri özeti geriye uyumluluk için korunur.",
+    "olusturma_zamani": "2026-12-24T17:39:33Z",
+    "sema_surumu": 1
+  },
   "python_metotlari": {
     "bool": [
       "as_integer_ratio",

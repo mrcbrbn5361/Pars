@@ -3,6 +3,8 @@
   "kaynak": "https://docs.python.org/3/whatsnew/index.html",
   "surum_durumu_kaynagi": "https://devguide.python.org/versions/",
   "not": "Özellikler official What's New belgelerinden derlenmiştir; pars_durumu PARS çevirici/çalışma zamanındaki mevcut karşılığı gösterir.",
+  "otoriter_katalog": ".autopilot/PYTHON_KATALOGU.json",
+  "katalog_notu": "CPython 3.0–3.15 kaynak tabanlı otoriter API kataloğu .autopilot/PYTHON_KATALOGU.json dosyasındadır; bu dosyadaki öne çıkan özellik özeti geriye uyumluluk için korunur.",
   "kategoriler": [
     "sozdizimi",
     "yerlesik",

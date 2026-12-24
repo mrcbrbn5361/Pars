@@ -13,6 +13,7 @@ from typing import Any
 
 __all__ = [
     'cli',
+    'cpython_tarayici',
     'inventory',
     'state',
     'versioning',
@@ -35,6 +36,6 @@ def __getattr__(ad: str) -> Any:
     if ad in _YENIDEN_AKTARIMLAR:
         modul = importlib.import_module(f'{__name__}.{_YENIDEN_AKTARIMLAR[ad]}')
         return getattr(modul, ad)
-    if ad in ('cli', 'inventory', 'state', 'versioning'):
+    if ad in ('cli', 'cpython_tarayici', 'inventory', 'state', 'versioning'):
         return importlib.import_module(f'{__name__}.{ad}')
     raise AttributeError(f'modül {__name__!r} içinde {ad!r} bulunamadı')

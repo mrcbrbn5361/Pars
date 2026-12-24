@@ -81,6 +81,50 @@ def _orani(bolunen: int, bolen: int) -> float:
     return round(bolunen / bolen, 4)
 
 
+def _python_katalogu_ozeti(dizin: Path | None = None) -> dict[str, Any]:
+    """``PYTHON_KATALOGU.json`` varsa özet pointer'ını, yoksa durum bilgisini döndürür."""
+    hedef = state._dizin_al(dizin) / 'PYTHON_KATALOGU.json'
+    if not hedef.is_file():
+        return {
+            'dosya': 'PYTHON_KATALOGU.json',
+            'mevcut': False,
+            'not': 'Kaynak tabanlı katalog henüz üretilmedi; '
+                   'python -m tools.pars_autopilot katalog --tara --yaz ile oluşturulur.',
+        }
+    try:
+        veri = json.loads(hedef.read_text(encoding='utf-8'))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as hata:
+        return {
+            'dosya': 'PYTHON_KATALOGU.json',
+            'mevcut': False,
+            'hata': str(hata),
+        }
+    if not isinstance(veri, dict):
+        return {
+            'dosya': 'PYTHON_KATALOGU.json',
+            'mevcut': False,
+            'hata': 'Katalog kökü JSON nesnesi değil.',
+        }
+    toplam = veri.get('hesaplanan_toplamlar', {})
+    if not isinstance(toplam, dict):
+        toplam = {}
+    kategori_bazinda = toplam.get('kategori_bazinda', {})
+    if not isinstance(kategori_bazinda, dict):
+        kategori_bazinda = {}
+    return {
+        'dosya': 'PYTHON_KATALOGU.json',
+        'mevcut': True,
+        'sema_surumu': veri.get('sema_surumu'),
+        'olusturma_zamani': veri.get('olusturma_zamani'),
+        'benzersiz_api_tarihsel_birlesim': toplam.get('benzersiz_api_tarihsel_birlesim'),
+        'bu_aralikta_hala_mevcut': toplam.get('bu_aralikta_hala_mevcut'),
+        'bu_aralikta_kaldirilmis': toplam.get('bu_aralikta_kaldirilmis'),
+        'kategori_bazinda': kategori_bazinda,
+        'not': 'Kaynak tabanlı otoriter katalog .autopilot/PYTHON_KATALOGU.json; '
+               'python_surumleri özeti geriye uyumluluk için korunur.',
+    }
+
+
 def _tip_al(ad: str) -> Any:
     """Noktalı veya yerleşik tip adını gerçek çalışma zamanı nesnesine çevirir."""
     if '.' in ad:
@@ -162,7 +206,6 @@ def envanter_uret(dizin: Path | None = None) -> dict[str, Any]:
     Returns:
         Kararlı sıralı, UTF-8/JSON serileştirilebilir envanter sözlüğü.
     """
-    del dizin  # Envanter yalnızca çalışma zamanı ve katalog verisine dayanır.
     esleme = importlib.import_module('pars.cekirdek.esleme')
     yurutucu = importlib.import_module('pars.cekirdek.yurutucu')
     dinamik = importlib.import_module('pars.cekirdek.dinamik_kopru')
@@ -293,6 +336,7 @@ def envanter_uret(dizin: Path | None = None) -> dict[str, Any]:
         },
         'turkce_eslemeler': turkce_eslemeler,
         'python_surumleri': surumler,
+        'python_katalogu': _python_katalogu_ozeti(dizin),
         'pypi_kategorileri': pypi_kategoriler,
         'uyumluluk_ozeti': {
             'python_surumu': platform.python_version(),
