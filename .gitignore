@@ -53,9 +53,10 @@ site/
 # VS Code extension packaging
 *.vsix
 
-# Playwright MCP outputs
+# Playwright MCP çıktıları
 .playwright-mcp/
 .pars_tur_kaydi.json
+
 
 # PARS Python compatibility autopilot reports and candidates
 pars-python-compat-report/
