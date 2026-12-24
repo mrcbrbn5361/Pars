@@ -110,9 +110,23 @@ def rapor_olustur() -> dict:
 
     yerlesikler = sorted(dir(builtins))
     pars_builtin_degerleri = tuple(PARS_BUILTINS.values())
+    # PARS'ın davranış eşdeğeri sarmalayıcıları, Python built-in'leriyle
+    # açıkça eşleştir; yalnızca nesne kimliği karşılaştırması yeterli değildir.
+    builtin_sarmalayicilari = {
+        "print": "_yaz",
+        "input": "_girdial",
+        "open": "_utf8_acik",
+        "range": "_aralik",
+    }
+    pars_esleme_degerleri = set(pars_builtin_degerleri)
+    pars_esleme_degerleri.update(
+        vars(__import__("pars.cekirdek.esleme", fromlist=["_yaz"]))[ad]
+        for ad in builtin_sarmalayicilari.values()
+    )
     builtin_karsilananlar = sorted(
         ad for ad, nesne in vars(builtins).items()
-        if any(nesne is pars_nesne for pars_nesne in pars_builtin_degerleri)
+        if nesne in pars_esleme_degerleri
+        or ad in builtin_sarmalayicilari
     )
     builtin_karsilanmayanlar = sorted(
         ad for ad in yerlesikler if ad not in builtin_karsilananlar
