@@ -9,6 +9,9 @@ import keyword
 import sys
 from pathlib import Path
 
+from pars.cekirdek.esleme import KELIME_ESLEME, METOT_ESLEME, PARS_BUILTINS, PARS_ISTISNALAR
+from pars.cekirdek.tokenizer import tokenize
+
 KOK = Path(__file__).resolve().parents[2]
 DOKUMAN = KOK / "dokuman" / "PYTHON_SOZDIZIMI_KAPSAMI.md"
 
@@ -67,6 +70,37 @@ def proje_kaynak_ozeti() -> dict[str, int]:
     }
 
 
+def turkce_dil_yuzeyi() -> dict:
+    """Türkçe API envanterini ve Türk alfabesinin tokenizer desteğini ölç."""
+    kucuk = "abcçdefgğhıijklmnoöprsştuüvyz"
+    buyuk = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"
+    harfler = kucuk + buyuk
+    desteklenmeyen = []
+    for harf in harfler:
+        tokenlar = tokenize(harf)
+        if tokenlar != [("ISIM", harf)]:
+            desteklenmeyen.append(harf)
+    return {
+        "turk_alfabesi_kucuk_harf_sayisi": len(kucuk),
+        "turk_alfabesi_buyuk_harf_sayisi": len(buyuk),
+        "turk_alfabesi_toplam_bicim_sayisi": len(harfler),
+        "tokenizer_tum_harfleri_taniyor": not desteklenmeyen,
+        "desteklenmeyen_harfler": desteklenmeyen,
+        "anahtar_sozcuk_esleme_sayisi": len(KELIME_ESLEME),
+        "yerlesik_ad_sayisi": len(PARS_BUILTINS),
+        "metot_esleme_sayisi": len(METOT_ESLEME),
+        "istisna_esleme_sayisi": len(PARS_ISTISNALAR),
+        "anahtar_sozcukler": sorted(KELIME_ESLEME),
+        "yerlesik_adlar": sorted(PARS_BUILTINS),
+        "metotlar": sorted(METOT_ESLEME),
+        "istisnalar": sorted(PARS_ISTISNALAR),
+        "sinir": (
+            "Bu bölüm ad envanterini ve tek harf tokenizer desteğini ölçer; "
+            "bütün API'lerin Türkçe ve işlevsel olduğunu tek başına kanıtlamaz."
+        ),
+    }
+
+
 def rapor_olustur() -> dict:
     try:
         import pars
@@ -105,6 +139,7 @@ def rapor_olustur() -> dict:
             satir for satir in ozellikler if satir["durum"] in {"❓", "🔧", "⏳"}
         ],
         "pars_kaynak_ozeti": proje_kaynak_ozeti(),
+        "turkce_dil_yuzeyi": turkce_dil_yuzeyi(),
         "kapsam_notu": (
             "Bu rapor çalışan Python yorumlayıcısının API yüzeyini ölçer. "
             "Python 3.0-3.9 tarihsel sürüm envanteri dokümantasyon matrisinden gelir; "
