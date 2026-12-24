@@ -14,7 +14,6 @@ lib/
 lib64/
 parts/
 sdist/
-var/
 wheels/
 *.egg-info/
 .installed.cfg
@@ -53,6 +52,13 @@ site/
 # VS Code extension packaging
 *.vsix
 
-# Playwright MCP çıktıları
+# Playwright MCP outputs
 .playwright-mcp/
 .pars_tur_kaydi.json
+
+# PARS Python compatibility autopilot reports and candidates
+pars-python-compat-report/
+scan-report/
+candidate/
+candidate.patch
+candidate.json
