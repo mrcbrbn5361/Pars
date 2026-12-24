@@ -1,0 +1,49 @@
+{
+  "guncelleme_zamani": "2026-12-24T16:42:08Z",
+  "kayitlar": [],
+  "ozet": {
+    "asama_durumlari": {
+      "ASAMA-0": "pending",
+      "ASAMA-1": "in_progress",
+      "ASAMA-10": "pending",
+      "ASAMA-11": "pending",
+      "ASAMA-12": "pending",
+      "ASAMA-13": "pending",
+      "ASAMA-14": "pending",
+      "ASAMA-15": "pending",
+      "ASAMA-16": "pending",
+      "ASAMA-17": "pending",
+      "ASAMA-18": "pending",
+      "ASAMA-19": "pending",
+      "ASAMA-2": "in_progress",
+      "ASAMA-20": "pending",
+      "ASAMA-21": "pending",
+      "ASAMA-22": "pending",
+      "ASAMA-3": "pending",
+      "ASAMA-4": "pending",
+      "ASAMA-5": "pending",
+      "ASAMA-6": "pending",
+      "ASAMA-7": "pending",
+      "ASAMA-8": "pending",
+      "ASAMA-9": "pending"
+    },
+    "basarisiz_gorev": 0,
+    "engelli_gorev": 0,
+    "gecen_gorev": 0,
+    "gorev_durum_sayilari": {
+      "blocked": 0,
+      "failed": 0,
+      "implemented": 11,
+      "in_progress": 0,
+      "passed": 0,
+      "pending": 41,
+      "testing": 0
+    },
+    "kayit_sayisi": 0,
+    "son_calistirma": null,
+    "son_guncelleme": "2026-12-24T16:42:09Z",
+    "tamamlanan_gorev": 11,
+    "toplam_gorev": 52
+  },
+  "sema_surumu": 1
+}

@@ -1,0 +1,2699 @@
+{
+  "metot_eslesmesi": {
+    "al": "get",
+    "anahtarlar": "keys",
+    "araya_ekle": "insert",
+    "başlıyor_mu": "startswith",
+    "birleştir": "join",
+    "bitiyor_mu": "endswith",
+    "böl": "split",
+    "büyük_harf": "upper",
+    "büyüt": "upper",
+    "değerler": "values",
+    "değiştir": "replace",
+    "ekle": "append",
+    "güncelle": "update",
+    "küçük_harf": "lower",
+    "küçült": "lower",
+    "kırp": "strip",
+    "satır_oku": "readline",
+    "satırları_oku": "readlines",
+    "sil": "remove",
+    "sırala": "sort",
+    "temizle": "clear",
+    "ters_çevir": "reverse",
+    "uzat": "extend",
+    "çıkar": "pop",
+    "öğeler": "items"
+  },
+  "metot_kapsami": {
+    "bool": {
+      "eslenen_metotlar": [],
+      "eslenen_sayisi": 0,
+      "eslenmeyen_metotlar": [
+        "as_integer_ratio",
+        "bit_count",
+        "bit_length",
+        "conjugate",
+        "from_bytes",
+        "is_integer",
+        "to_bytes"
+      ],
+      "kapsam_orani": 0.0,
+      "python_metot_sayisi": 7
+    },
+    "bytearray": {
+      "eslenen_metotlar": [
+        "append",
+        "clear",
+        "endswith",
+        "extend",
+        "insert",
+        "join",
+        "lower",
+        "pop",
+        "remove",
+        "replace",
+        "reverse",
+        "split",
+        "startswith",
+        "strip",
+        "upper"
+      ],
+      "eslenen_sayisi": 15,
+      "eslenmeyen_metotlar": [
+        "capitalize",
+        "center",
+        "copy",
+        "count",
+        "decode",
+        "expandtabs",
+        "find",
+        "fromhex",
+        "hex",
+        "index",
+        "isalnum",
+        "isalpha",
+        "isascii",
+        "isdigit",
+        "islower",
+        "isspace",
+        "istitle",
+        "isupper",
+        "ljust",
+        "lstrip",
+        "maketrans",
+        "partition",
+        "removeprefix",
+        "removesuffix",
+        "rfind",
+        "rindex",
+        "rjust",
+        "rpartition",
+        "rsplit",
+        "rstrip",
+        "splitlines",
+        "swapcase",
+        "title",
+        "translate",
+        "zfill"
+      ],
+      "kapsam_orani": 0.3,
+      "python_metot_sayisi": 50
+    },
+    "bytes": {
+      "eslenen_metotlar": [
+        "endswith",
+        "join",
+        "lower",
+        "replace",
+        "split",
+        "startswith",
+        "strip",
+        "upper"
+      ],
+      "eslenen_sayisi": 8,
+      "eslenmeyen_metotlar": [
+        "capitalize",
+        "center",
+        "count",
+        "decode",
+        "expandtabs",
+        "find",
+        "fromhex",
+        "hex",
+        "index",
+        "isalnum",
+        "isalpha",
+        "isascii",
+        "isdigit",
+        "islower",
+        "isspace",
+        "istitle",
+        "isupper",
+        "ljust",
+        "lstrip",
+        "maketrans",
+        "partition",
+        "removeprefix",
+        "removesuffix",
+        "rfind",
+        "rindex",
+        "rjust",
+        "rpartition",
+        "rsplit",
+        "rstrip",
+        "splitlines",
+        "swapcase",
+        "title",
+        "translate",
+        "zfill"
+      ],
+      "kapsam_orani": 0.1905,
+      "python_metot_sayisi": 42
+    },
+    "complex": {
+      "eslenen_metotlar": [],
+      "eslenen_sayisi": 0,
+      "eslenmeyen_metotlar": [
+        "conjugate"
+      ],
+      "kapsam_orani": 0.0,
+      "python_metot_sayisi": 1
+    },
+    "dict": {
+      "eslenen_metotlar": [
+        "clear",
+        "get",
+        "items",
+        "keys",
+        "pop",
+        "update",
+        "values"
+      ],
+      "eslenen_sayisi": 7,
+      "eslenmeyen_metotlar": [
+        "copy",
+        "fromkeys",
+        "popitem",
+        "setdefault"
+      ],
+      "kapsam_orani": 0.6364,
+      "python_metot_sayisi": 11
+    },
+    "float": {
+      "eslenen_metotlar": [],
+      "eslenen_sayisi": 0,
+      "eslenmeyen_metotlar": [
+        "as_integer_ratio",
+        "conjugate",
+        "fromhex",
+        "hex",
+        "is_integer"
+      ],
+      "kapsam_orani": 0.0,
+      "python_metot_sayisi": 5
+    },
+    "frozenset": {
+      "eslenen_metotlar": [],
+      "eslenen_sayisi": 0,
+      "eslenmeyen_metotlar": [
+        "copy",
+        "difference",
+        "intersection",
+        "isdisjoint",
+        "issubset",
+        "issuperset",
+        "symmetric_difference",
+        "union"
+      ],
+      "kapsam_orani": 0.0,
+      "python_metot_sayisi": 8
+    },
+    "int": {
+      "eslenen_metotlar": [],
+      "eslenen_sayisi": 0,
+      "eslenmeyen_metotlar": [
+        "as_integer_ratio",
+        "bit_count",
+        "bit_length",
+        "conjugate",
+        "from_bytes",
+        "is_integer",
+        "to_bytes"
+      ],
+      "kapsam_orani": 0.0,
+      "python_metot_sayisi": 7
+    },
+    "io.TextIOWrapper": {
+      "eslenen_metotlar": [
+        "readline",
+        "readlines"
+      ],
+      "eslenen_sayisi": 2,
+      "eslenmeyen_metotlar": [
+        "close",
+        "detach",
+        "fileno",
+        "flush",
+        "isatty",
+        "read",
+        "readable",
+        "reconfigure",
+        "seek",
+        "seekable",
+        "tell",
+        "truncate",
+        "writable",
+        "write",
+        "writelines"
+      ],
+      "kapsam_orani": 0.1176,
+      "python_metot_sayisi": 17
+    },
+    "list": {
+      "eslenen_metotlar": [
+        "append",
+        "clear",
+        "extend",
+        "insert",
+        "pop",
+        "remove",
+        "reverse",
+        "sort"
+      ],
+      "eslenen_sayisi": 8,
+      "eslenmeyen_metotlar": [
+        "copy",
+        "count",
+        "index"
+      ],
+      "kapsam_orani": 0.7273,
+      "python_metot_sayisi": 11
+    },
+    "range": {
+      "eslenen_metotlar": [],
+      "eslenen_sayisi": 0,
+      "eslenmeyen_metotlar": [
+        "count",
+        "index"
+      ],
+      "kapsam_orani": 0.0,
+      "python_metot_sayisi": 2
+    },
+    "set": {
+      "eslenen_metotlar": [
+        "clear",
+        "pop",
+        "remove",
+        "update"
+      ],
+      "eslenen_sayisi": 4,
+      "eslenmeyen_metotlar": [
+        "add",
+        "copy",
+        "difference",
+        "difference_update",
+        "discard",
+        "intersection",
+        "intersection_update",
+        "isdisjoint",
+        "issubset",
+        "issuperset",
+        "symmetric_difference",
+        "symmetric_difference_update",
+        "union"
+      ],
+      "kapsam_orani": 0.2353,
+      "python_metot_sayisi": 17
+    },
+    "str": {
+      "eslenen_metotlar": [
+        "endswith",
+        "join",
+        "lower",
+        "replace",
+        "split",
+        "startswith",
+        "strip",
+        "upper"
+      ],
+      "eslenen_sayisi": 8,
+      "eslenmeyen_metotlar": [
+        "capitalize",
+        "casefold",
+        "center",
+        "count",
+        "encode",
+        "expandtabs",
+        "find",
+        "format",
+        "format_map",
+        "index",
+        "isalnum",
+        "isalpha",
+        "isascii",
+        "isdecimal",
+        "isdigit",
+        "isidentifier",
+        "islower",
+        "isnumeric",
+        "isprintable",
+        "isspace",
+        "istitle",
+        "isupper",
+        "ljust",
+        "lstrip",
+        "maketrans",
+        "partition",
+        "removeprefix",
+        "removesuffix",
+        "rfind",
+        "rindex",
+        "rjust",
+        "rpartition",
+        "rsplit",
+        "rstrip",
+        "splitlines",
+        "swapcase",
+        "title",
+        "translate",
+        "zfill"
+      ],
+      "kapsam_orani": 0.1702,
+      "python_metot_sayisi": 47
+    },
+    "tuple": {
+      "eslenen_metotlar": [],
+      "eslenen_sayisi": 0,
+      "eslenmeyen_metotlar": [
+        "count",
+        "index"
+      ],
+      "kapsam_orani": 0.0,
+      "python_metot_sayisi": 2
+    }
+  },
+  "pars_istisnalari": [
+    {
+      "ad": "AdHatasi",
+      "python": "NameError"
+    },
+    {
+      "ad": "AdHatası",
+      "python": "NameError"
+    },
+    {
+      "ad": "AnahtarHatasi",
+      "python": "KeyError"
+    },
+    {
+      "ad": "AnahtarHatası",
+      "python": "KeyError"
+    },
+    {
+      "ad": "BaglantiHatasi",
+      "python": "ConnectionError"
+    },
+    {
+      "ad": "BağlantıHatası",
+      "python": "ConnectionError"
+    },
+    {
+      "ad": "BellekHatasi",
+      "python": "MemoryError"
+    },
+    {
+      "ad": "BellekHatası",
+      "python": "MemoryError"
+    },
+    {
+      "ad": "DegerHatasi",
+      "python": "ValueError"
+    },
+    {
+      "ad": "DeğerHatası",
+      "python": "ValueError"
+    },
+    {
+      "ad": "DosyaBulunamadi",
+      "python": "FileNotFoundError"
+    },
+    {
+      "ad": "DosyaBulunamadı",
+      "python": "FileNotFoundError"
+    },
+    {
+      "ad": "DurdurmaIsareti",
+      "python": "KeyboardInterrupt"
+    },
+    {
+      "ad": "EszamanlamaHatasi",
+      "python": "RuntimeError"
+    },
+    {
+      "ad": "EşzamanlamaHatası",
+      "python": "RuntimeError"
+    },
+    {
+      "ad": "Hata",
+      "python": "Exception"
+    },
+    {
+      "ad": "IceAktarmaHatasi",
+      "python": "ImportError"
+    },
+    {
+      "ad": "IddiaHatasi",
+      "python": "AssertionError"
+    },
+    {
+      "ad": "IndeksHatasi",
+      "python": "IndexError"
+    },
+    {
+      "ad": "IptalHatasi",
+      "python": "CancelledError"
+    },
+    {
+      "ad": "IterasyonBitti",
+      "python": "StopIteration"
+    },
+    {
+      "ad": "IzinHatasi",
+      "python": "PermissionError"
+    },
+    {
+      "ad": "KlayvyeKesmesi",
+      "python": "KeyboardInterrupt"
+    },
+    {
+      "ad": "KullanimUyarisi",
+      "python": "DeprecationWarning"
+    },
+    {
+      "ad": "KullanimUyarısı",
+      "python": "DeprecationWarning"
+    },
+    {
+      "ad": "ModulBulunamadi",
+      "python": "ModuleNotFoundError"
+    },
+    {
+      "ad": "ModülBulunamadı",
+      "python": "ModuleNotFoundError"
+    },
+    {
+      "ad": "NitelikHatasi",
+      "python": "AttributeError"
+    },
+    {
+      "ad": "NitelikHatası",
+      "python": "AttributeError"
+    },
+    {
+      "ad": "OzyinelemeSiniri",
+      "python": "RecursionError"
+    },
+    {
+      "ad": "RuntimeHatasi",
+      "python": "RuntimeError"
+    },
+    {
+      "ad": "RuntimeHatası",
+      "python": "RuntimeError"
+    },
+    {
+      "ad": "SifiraBolmeHatasi",
+      "python": "ZeroDivisionError"
+    },
+    {
+      "ad": "SistemCikisi",
+      "python": "SystemExit"
+    },
+    {
+      "ad": "SistemHatasi",
+      "python": "OSError"
+    },
+    {
+      "ad": "SistemHatası",
+      "python": "OSError"
+    },
+    {
+      "ad": "SistemÇıkışı",
+      "python": "SystemExit"
+    },
+    {
+      "ad": "SozdizimHatasi",
+      "python": "SyntaxError"
+    },
+    {
+      "ad": "SözDizimiHatası",
+      "python": "SyntaxError"
+    },
+    {
+      "ad": "SıfıraBölmeHatası",
+      "python": "ZeroDivisionError"
+    },
+    {
+      "ad": "TasmaHatasi",
+      "python": "OverflowError"
+    },
+    {
+      "ad": "TaşmaHatası",
+      "python": "OverflowError"
+    },
+    {
+      "ad": "TurHatasi",
+      "python": "TypeError"
+    },
+    {
+      "ad": "TürHatası",
+      "python": "TypeError"
+    },
+    {
+      "ad": "UnicodeCozumlemeHatasi",
+      "python": "UnicodeDecodeError"
+    },
+    {
+      "ad": "UnicodeKodlamaHatasi",
+      "python": "UnicodeEncodeError"
+    },
+    {
+      "ad": "UnicodeKodlamaHatası",
+      "python": "UnicodeEncodeError"
+    },
+    {
+      "ad": "UnicodeÇözümlemeHatası",
+      "python": "UnicodeDecodeError"
+    },
+    {
+      "ad": "UreticiCikisi",
+      "python": "GeneratorExit"
+    },
+    {
+      "ad": "Uyari",
+      "python": "Warning"
+    },
+    {
+      "ad": "Uyarı",
+      "python": "Warning"
+    },
+    {
+      "ad": "UygulanmadiHatasi",
+      "python": "NotImplementedError"
+    },
+    {
+      "ad": "UygulanmadıHatası",
+      "python": "NotImplementedError"
+    },
+    {
+      "ad": "YenidenBaslatma",
+      "python": "StopAsyncIteration"
+    },
+    {
+      "ad": "YenidenBaşlatma",
+      "python": "StopAsyncIteration"
+    },
+    {
+      "ad": "ZamanAsimi",
+      "python": "TimeoutError"
+    },
+    {
+      "ad": "ZamanAsimiHatasi",
+      "python": "TimeoutError"
+    },
+    {
+      "ad": "ZamanAşımı",
+      "python": "TimeoutError"
+    },
+    {
+      "ad": "ZamanAşımıHatası",
+      "python": "TimeoutError"
+    },
+    {
+      "ad": "ÖzyinelemeSınırı",
+      "python": "RecursionError"
+    },
+    {
+      "ad": "ÜreticiÇıkışı",
+      "python": "GeneratorExit"
+    },
+    {
+      "ad": "İddiaHatası",
+      "python": "AssertionError"
+    },
+    {
+      "ad": "İndeksHatası",
+      "python": "IndexError"
+    },
+    {
+      "ad": "İptalHatası",
+      "python": "CancelledError"
+    },
+    {
+      "ad": "İzinHatası",
+      "python": "PermissionError"
+    },
+    {
+      "ad": "İçeAktarmaHatası",
+      "python": "ImportError"
+    }
+  ],
+  "pars_yerlesikleri": [
+    "acik",
+    "alt_sinifi_mi",
+    "alt_sınıfı_mı",
+    "aralik",
+    "aralık",
+    "açık",
+    "baslik_harf",
+    "bayt",
+    "bayt_dizisi",
+    "başlık_harf",
+    "bellek_görünümü",
+    "bicimle",
+    "biçimle",
+    "buyuk_harf",
+    "büyük_harf",
+    "cagrılabilir_mi",
+    "calistir_kod",
+    "cikis",
+    "degerlendir",
+    "demet",
+    "demete_cevir",
+    "demete_çevir",
+    "derle",
+    "değerlendir",
+    "dilimle",
+    "dir",
+    "dogru",
+    "dondurulmus_kume",
+    "dondurulmuş_küme",
+    "doğru",
+    "filtre",
+    "girdial",
+    "guc",
+    "güç",
+    "harita",
+    "herhangi",
+    "ikili",
+    "iter_et",
+    "karakter",
+    "karakter_kodu",
+    "karmasik",
+    "karmaşık",
+    "kimlik",
+    "kimlik_dogrula",
+    "kimlik_doğrula",
+    "kucuk_harf",
+    "kume",
+    "kumeye_cevir",
+    "küme",
+    "kümeye_çevir",
+    "küçük_harf",
+    "liste",
+    "listeye_cevir",
+    "listeye_çevir",
+    "maksimum",
+    "mantiksal",
+    "mantıksal",
+    "minimum",
+    "modul_al",
+    "modul_yukle",
+    "modül_al",
+    "modül_yükle",
+    "mutlak",
+    "nesne",
+    "nitelik_al",
+    "nitelik_ata",
+    "nitelik_sil",
+    "nitelik_var_mi",
+    "nitelik_var_mı",
+    "numaralandir",
+    "numaralandır",
+    "oku",
+    "onaltili",
+    "onaltılık",
+    "ondalikli",
+    "ondalıklı",
+    "ozellik",
+    "ozellikler",
+    "paket_listele",
+    "paket_yukle",
+    "paket_yükle",
+    "python_kimlik_dogrula",
+    "python_kimlik_doğrula",
+    "repr",
+    "sekizlik",
+    "sikistir",
+    "sinif_metot",
+    "sirala",
+    "sonraki",
+    "sozluge_cevir",
+    "sozluk",
+    "statik_metot",
+    "super",
+    "sözlük",
+    "sözlüğe_çevir",
+    "süper",
+    "sıkıştır",
+    "sınıf_metot",
+    "sırala",
+    "tam_sayi",
+    "tam_sayı",
+    "tersine",
+    "tip",
+    "toplam",
+    "tumu",
+    "turundan_mi",
+    "tümü",
+    "türünden_mi",
+    "uzunluk",
+    "yanlis",
+    "yanlış",
+    "yardim",
+    "yardım",
+    "yaz",
+    "yazdir",
+    "yazdır",
+    "yaziya_cevir",
+    "yazıya_çevir",
+    "yok",
+    "yuvarlak",
+    "çalıştır",
+    "çağrılabilir_mi",
+    "çıkış",
+    "özellik",
+    "özellikler"
+  ],
+  "pypi_kategorileri": [
+    {
+      "aciklama": "Sayısal hesaplama, tablo işleme ve bilimsel veri analizi.",
+      "ad": "veri_bilimi",
+      "paketler": [
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn",
+        "matplotlib"
+      ]
+    },
+    {
+      "aciklama": "HTTP istemcileri ve web uygulama çerçeveleri.",
+      "ad": "web_ve_http",
+      "paketler": [
+        "requests",
+        "httpx",
+        "django",
+        "flask",
+        "fastapi"
+      ]
+    },
+    {
+      "aciklama": "Derin öğrenme, model eğitimi ve dil modeli uygulamaları.",
+      "ad": "yapay_zeka",
+      "paketler": [
+        "torch",
+        "tensorflow",
+        "transformers",
+        "openai",
+        "langchain"
+      ]
+    },
+    {
+      "aciklama": "Birim testi, özellik tabanlı test ve test verisi üretimi.",
+      "ad": "test_ve_dogrulama",
+      "paketler": [
+        "pytest",
+        "hypothesis",
+        "tox",
+        "faker",
+        "coverage"
+      ]
+    },
+    {
+      "aciklama": "İlişkisel ve belge tabanlı veritabanı sürücüleri ile ORM araçları.",
+      "ad": "veritabani",
+      "paketler": [
+        "sqlalchemy",
+        "psycopg2-binary",
+        "pymongo",
+        "redis",
+        "alembic"
+      ]
+    },
+    {
+      "aciklama": "Masaüstü grafik kullanıcı arayüzü geliştirme kitleri.",
+      "ad": "masaustu_arayuz",
+      "paketler": [
+        "pyqt6",
+        "PySide6",
+        "wxpython",
+        "kivy",
+        "customtkinter"
+      ]
+    },
+    {
+      "aciklama": "Eşzamansız ağ iletişimi, WebSocket ve görev kuyrukları.",
+      "ad": "ag_ve_esenkron",
+      "paketler": [
+        "aiohttp",
+        "websockets",
+        "grpcio",
+        "celery",
+        "httpx"
+      ]
+    },
+    {
+      "aciklama": "Grafik, çizim, görüntü işleme ve etkileşimli paneller.",
+      "ad": "gorsellestirme",
+      "paketler": [
+        "matplotlib",
+        "seaborn",
+        "plotly",
+        "bokeh",
+        "pillow"
+      ]
+    },
+    {
+      "aciklama": "Yapılandırma, ofis belgeleri, PDF ve elektronik tablo işlemleri.",
+      "ad": "dosya_ve_belge",
+      "paketler": [
+        "pyyaml",
+        "openpyxl",
+        "python-docx",
+        "pypdf",
+        "pillow"
+      ]
+    },
+    {
+      "aciklama": "Şifreleme, kimlik doğrulama ve parola karma işlemleri.",
+      "ad": "guvenlik_ve_sifreleme",
+      "paketler": [
+        "cryptography",
+        "pyjwt",
+        "bcrypt",
+        "passlib",
+        "requests-oauthlib"
+      ]
+    },
+    {
+      "aciklama": "Komut satırı arayüzü, zengin terminal çıktısı ve uzaktan otomasyon.",
+      "ad": "otomasyon_ve_cli",
+      "paketler": [
+        "click",
+        "typer",
+        "rich",
+        "invoke",
+        "fabric"
+      ]
+    },
+    {
+      "aciklama": "Şema doğrulama, serileştirme ve yapılandırılmış veri modelleri.",
+      "ad": "veri_dogrulama",
+      "paketler": [
+        "pydantic",
+        "attrs",
+        "marshmallow",
+        "jsonschema",
+        "orjson"
+      ]
+    },
+    {
+      "aciklama": "İstatistiksel modelleme, gradyan artırma ve hiperparametre arama.",
+      "ad": "istatistik_ve_optimizasyon",
+      "paketler": [
+        "statsmodels",
+        "xgboost",
+        "lightgbm",
+        "optuna",
+        "scikit-learn"
+      ]
+    },
+    {
+      "aciklama": "Biçimlendirme, statik tip denetimi ve kod çözümleme araçları.",
+      "ad": "kod_kalitesi",
+      "paketler": [
+        "flake8",
+        "mypy",
+        "black",
+        "ruff",
+        "pylint"
+      ]
+    },
+    {
+      "aciklama": "Oyun geliştirme, video/işitsel işleme ve görüntü yakalama.",
+      "ad": "oyun_ve_multimedya",
+      "paketler": [
+        "pygame",
+        "opencv-python",
+        "moviepy",
+        "pydub",
+        "mutagen"
+      ]
+    }
+  ],
+  "python_metotlari": {
+    "bool": [
+      "as_integer_ratio",
+      "bit_count",
+      "bit_length",
+      "conjugate",
+      "from_bytes",
+      "is_integer",
+      "to_bytes"
+    ],
+    "bytearray": [
+      "append",
+      "capitalize",
+      "center",
+      "clear",
+      "copy",
+      "count",
+      "decode",
+      "endswith",
+      "expandtabs",
+      "extend",
+      "find",
+      "fromhex",
+      "hex",
+      "index",
+      "insert",
+      "isalnum",
+      "isalpha",
+      "isascii",
+      "isdigit",
+      "islower",
+      "isspace",
+      "istitle",
+      "isupper",
+      "join",
+      "ljust",
+      "lower",
+      "lstrip",
+      "maketrans",
+      "partition",
+      "pop",
+      "remove",
+      "removeprefix",
+      "removesuffix",
+      "replace",
+      "reverse",
+      "rfind",
+      "rindex",
+      "rjust",
+      "rpartition",
+      "rsplit",
+      "rstrip",
+      "split",
+      "splitlines",
+      "startswith",
+      "strip",
+      "swapcase",
+      "title",
+      "translate",
+      "upper",
+      "zfill"
+    ],
+    "bytes": [
+      "capitalize",
+      "center",
+      "count",
+      "decode",
+      "endswith",
+      "expandtabs",
+      "find",
+      "fromhex",
+      "hex",
+      "index",
+      "isalnum",
+      "isalpha",
+      "isascii",
+      "isdigit",
+      "islower",
+      "isspace",
+      "istitle",
+      "isupper",
+      "join",
+      "ljust",
+      "lower",
+      "lstrip",
+      "maketrans",
+      "partition",
+      "removeprefix",
+      "removesuffix",
+      "replace",
+      "rfind",
+      "rindex",
+      "rjust",
+      "rpartition",
+      "rsplit",
+      "rstrip",
+      "split",
+      "splitlines",
+      "startswith",
+      "strip",
+      "swapcase",
+      "title",
+      "translate",
+      "upper",
+      "zfill"
+    ],
+    "complex": [
+      "conjugate"
+    ],
+    "dict": [
+      "clear",
+      "copy",
+      "fromkeys",
+      "get",
+      "items",
+      "keys",
+      "pop",
+      "popitem",
+      "setdefault",
+      "update",
+      "values"
+    ],
+    "float": [
+      "as_integer_ratio",
+      "conjugate",
+      "fromhex",
+      "hex",
+      "is_integer"
+    ],
+    "frozenset": [
+      "copy",
+      "difference",
+      "intersection",
+      "isdisjoint",
+      "issubset",
+      "issuperset",
+      "symmetric_difference",
+      "union"
+    ],
+    "int": [
+      "as_integer_ratio",
+      "bit_count",
+      "bit_length",
+      "conjugate",
+      "from_bytes",
+      "is_integer",
+      "to_bytes"
+    ],
+    "io.TextIOWrapper": [
+      "close",
+      "detach",
+      "fileno",
+      "flush",
+      "isatty",
+      "read",
+      "readable",
+      "readline",
+      "readlines",
+      "reconfigure",
+      "seek",
+      "seekable",
+      "tell",
+      "truncate",
+      "writable",
+      "write",
+      "writelines"
+    ],
+    "list": [
+      "append",
+      "clear",
+      "copy",
+      "count",
+      "extend",
+      "index",
+      "insert",
+      "pop",
+      "remove",
+      "reverse",
+      "sort"
+    ],
+    "range": [
+      "count",
+      "index"
+    ],
+    "set": [
+      "add",
+      "clear",
+      "copy",
+      "difference",
+      "difference_update",
+      "discard",
+      "intersection",
+      "intersection_update",
+      "isdisjoint",
+      "issubset",
+      "issuperset",
+      "pop",
+      "remove",
+      "symmetric_difference",
+      "symmetric_difference_update",
+      "union",
+      "update"
+    ],
+    "str": [
+      "capitalize",
+      "casefold",
+      "center",
+      "count",
+      "encode",
+      "endswith",
+      "expandtabs",
+      "find",
+      "format",
+      "format_map",
+      "index",
+      "isalnum",
+      "isalpha",
+      "isascii",
+      "isdecimal",
+      "isdigit",
+      "isidentifier",
+      "islower",
+      "isnumeric",
+      "isprintable",
+      "isspace",
+      "istitle",
+      "isupper",
+      "join",
+      "ljust",
+      "lower",
+      "lstrip",
+      "maketrans",
+      "partition",
+      "removeprefix",
+      "removesuffix",
+      "replace",
+      "rfind",
+      "rindex",
+      "rjust",
+      "rpartition",
+      "rsplit",
+      "rstrip",
+      "split",
+      "splitlines",
+      "startswith",
+      "strip",
+      "swapcase",
+      "title",
+      "translate",
+      "upper",
+      "zfill"
+    ],
+    "tuple": [
+      "count",
+      "index"
+    ]
+  },
+  "python_surumleri": [
+    {
+      "ozellikler": [
+        {
+          "aciklama": "print artık deyim değil fonksiyondur; ayraç ve son parametreleri eklenmiştir.",
+          "ad": "print() bir fonksiyondur",
+          "kategori": "yerlesik",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "Metin (str) ile ikili veri (bytes) ayrılmış, ikili değişmez ve değişken diziler eklenmiştir.",
+          "ad": "bytes ve bytearray türleri",
+          "kategori": "yerlesik",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "İç içe fonksiyonlarda dış kapsamdaki bir değişkene atama yapılmasını sağlar.",
+          "ad": "nonlocal anahtar kelimesi",
+          "kategori": "sozdizimi",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "Süslü parantez tabanlı yeni biçimlendirme dili ve biçim belirtimleri.",
+          "ad": "PEP 3101 str.format() biçimlendirmesi",
+          "kategori": "yerlesik",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "range(), dict.keys(), dict.values() ve dict.items() liste yerine görünüm/yineleyici döndürür.",
+          "ad": "Görünüm ve yineleyiciler",
+          "kategori": "yerlesik",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "Bir istisnanın nedenini başka bir istisnaya bağlayarak __cause__ alanını doldurur.",
+          "ad": "İstisna zincirleme (raise ... from ...)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        }
+      ],
+      "surum": "3.0",
+      "yayim_yili": 2008
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Ekleme sırasını garanti eden sözlük türü eklenmiştir.",
+          "ad": "PEP 372 collections.OrderedDict",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "{:,} biçim belirtimiyle sayılara binlik ayırıcı eklenmesini sağlar.",
+          "ad": "PEP 378 binlik ayırıcı biçimlendirmesi",
+          "kategori": "yerlesik",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "İstisna beklentileri with bloğu içinde yazılabilir hâle gelmiştir.",
+          "ad": "unittest.assertRaises bağlam yöneticisi",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "math modülüne faktöriyel ve çeşitli yuvarlama/karşılaştırma iyileştirmeleri eklenmiştir.",
+          "ad": "math.factorial ve sayısal iyileştirmeler",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "os ve urllib modüllerinde güvenlik ve taşınabilirlik düzeltmeleri yapılmıştır.",
+          "ad": "Açık/kapalı yıkıcı olmayan dizin taraması",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.1",
+      "yayim_yili": 2009
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Uzantı modüllerinin sürümler arasında yeniden derlenmeden çalışmasını sağlayan sınırlı API.",
+          "ad": "PEP 384 kararlı ABI",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Komut satırı seçenekleri ve alt komutlar için standart ayrıştırıcı.",
+          "ad": "PEP 389 argparse modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "ThreadPoolExecutor ve ProcessPoolExecutor ile üst düzey eşzamanlılık arayüzü.",
+          "ad": "PEP 3148 concurrent.futures",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "logging.config.dictConfig ile yapılandırma dosyasız günlük kurulumu.",
+          "ad": "PEP 391 sözlük tabanlı günlük yapılandırması",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Sonuçları önbelleğe alan dekoratör standart kütüphaneye eklenmiştir.",
+          "ad": "functools.lru_cache",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.2",
+      "yayim_yili": 2011
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Yalıtılmış Python ortamları oluşturmak için yerleşik venv modülü.",
+          "ad": "PEP 405 sanal ortamlar (venv)",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "__init__.py gerektirmeyen ad alanı paketleri desteklenmiştir.",
+          "ad": "PEP 420 örtük ad alanı paketleri",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Unicode dizileri karakter genişliğine göre bellek verimli biçimde saklanır.",
+          "ad": "PEP 393 esnek dize gösterimi",
+          "kategori": "yerlesik",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "Alt üreteçlere temsilci göndermek için yield from deyimi.",
+          "ad": "PEP 380 yield from",
+          "kategori": "sozdizimi",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "OSError altında tekilleştirilmiş dosya ve ağ hata sınıfları.",
+          "ad": "PEP 3151 işletim sistemi istisna hiyerarşisi",
+          "kategori": "yerlesik",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "IP adresi hesaplama ve ölümcül hata izi raporlama modülleri eklenmiştir.",
+          "ad": "ipaddress ve faulthandler modülleri",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.3",
+      "yayim_yili": 2012
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Python kurulumunda pip açıkça başlatılabilir hâle gelmiştir.",
+          "ad": "PEP 453 ensurepip ile pip kurulumu",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Olay döngüsü ve eşzamansız G/Ç için standart çerçeve.",
+          "ad": "asyncio modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Nesne yönelimli dosya sistemi yolu temsili ve işlemleri.",
+          "ad": "pathlib modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Adlandırılmış sabit kümeleri için Enum ve IntEnum türleri.",
+          "ad": "enum modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Temel istatistiksel hesaplar ve bellek ayırma izleme araçları.",
+          "ad": "statistics ve tracemalloc modülleri",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.4",
+      "yayim_yili": 2014
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Eşzamansız fonksiyonlar ve await ifadeleri için yerel sözdizim.",
+          "ad": "PEP 492 async ve await sözdizimi",
+          "kategori": "sozdizimi",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "İşlev imzaları ve değişkenler için standart tip açıklama çerçevesi.",
+          "ad": "PEP 484 tip ipuçları",
+          "kategori": "tip",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Matris çarpımı için ayrı @ işleci ve __matmul__ protokolü.",
+          "ad": "PEP 465 matris çarpma işleci @",
+          "kategori": "sozdizimi",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Çağrı, liste, sözlük ve küme değişmezlerinde birden fazla * ve ** açma.",
+          "ad": "PEP 448 ek açma genellemeleri",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Tip yardımcıları ve çalıştırılabilir Python zip uygulamaları.",
+          "ad": "typing ve zipapp modülleri",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "kismi"
+        }
+      ],
+      "surum": "3.5",
+      "yayim_yili": 2015
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "f\"...\" içinde ifade değerlendirme ve biçimlendirme.",
+          "ad": "PEP 498 biçimlendirilmiş dize değişmezleri (f-string)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "x: int = 1 biçiminde değişken tip açıklaması.",
+          "ad": "PEP 526 değişken açıklama sözdizimi",
+          "kategori": "tip",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "1_000_000 gibi okunabilir sayı yazımı.",
+          "ad": "PEP 515 sayı değişmezlerinde alt çizgi",
+          "kategori": "sozdizimi",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "async for, async with ve eşzamansız kavrama desteği.",
+          "ad": "PEP 525/530 eşzamansız üreteç ve kavramalar",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Windows'ta konsol ve dosya sistemi kodlaması UTF-8'e yönelmiştir.",
+          "ad": "PEP 528/529 Windows UTF-8 konsol ve dosya sistemi",
+          "kategori": "diger",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "Kriptografik güvenli rastgele değer üretimi için üst düzey API.",
+          "ad": "secrets modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.6",
+      "yayim_yili": 2016
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "from __future__ import annotations ile tip açıklamaları dize olarak saklanır.",
+          "ad": "PEP 563 açıklamaların ertelenmiş değerlendirmesi",
+          "kategori": "tip",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Hata ayıklayıcıyı çağırmak için standart giriş noktası.",
+          "ad": "PEP 553 yerleşik breakpoint()",
+          "kategori": "yerlesik",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "-X utf8 ile sistem yerel ayarından bağımsız UTF-8 kodlaması.",
+          "ad": "PEP 540 zorunlu UTF-8 çalışma kipi",
+          "kategori": "diger",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "@dataclass dekoratörü ile veri taşıyan sınıfların otomatik üretimi.",
+          "ad": "dataclasses modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Eşzamansız görevler için bağlam yerel değişkenleri.",
+          "ad": "contextvars modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.7",
+      "yayim_yili": 2018
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Koşul ve kavrama içinde değişkene atama yapıp değerini kullanma.",
+          "ad": "Atama ifadeleri (walrus :=)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "İşlev imzasında / ayıracıyla anahtar sözcük olarak verilemeyen parametreler.",
+          "ad": "Yalnızca konumsal parametreler (/)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "f'{x=}' ile ifade metni ve değeri birlikte yazdırılır.",
+          "ad": "f-string = kendini belgeleyen ifadeler",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "sys.addaudithook ile güvenlik olaylarını izleme altyapısı.",
+          "ad": "PEP 578 çalışma zamanı denetim kancaları",
+          "kategori": "diger",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Bant dışı veri tamponları ve daha verimli serileştirme.",
+          "ad": "Pickle protokol 5",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.8",
+      "yayim_yili": 2019
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "d1 | d2 ile yeni sözlük, d1 |= d2 ile yerinde güncelleme.",
+          "ad": "Sözlük birleştirme ve güncelleme işleçleri (| ve |=)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Dize başındaki veya sonundaki belirli öneki/son eki güvenle kaldırma.",
+          "ad": "str.removeprefix() ve str.removesuffix()",
+          "kategori": "yerlesik",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "list[int], dict[str, int] gibi yerleşik genel tür yazımı (PEP 585).",
+          "ad": "Standart koleksiyonlarda tip ipuçları",
+          "kategori": "tip",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Daha öngörülebilir sözdizimi hataları ve esnek dil uzantıları sağlayan ayrıştırıcı.",
+          "ad": "Yeni PEG ayrıştırıcı",
+          "kategori": "diger",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "IANA saat dilimi veritabanı ve grafik/topolojik sıralama desteği.",
+          "ad": "zoneinfo ve graphlib modülleri",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.9",
+      "yayim_yili": 2020
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Değer, dizi, sözlük ve sınıf kalıplarına göre dallanma.",
+          "ad": "PEP 634 yapısal kalıp eşleştirme (match/case)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "aciklama": "Birleşik türleri Union[...] yerine | işleciyle yazma.",
+          "ad": "PEP 604 birleşim tipi işleci (X | Y)",
+          "kategori": "tip",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "with (a() as x, b() as y): biçiminde çoklu bağlam yöneticisi.",
+          "ad": "Parantezli bağlam yöneticileri",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Hata ayıklama ve izleme araçları için daha doğru satır eşlemesi.",
+          "ad": "PEP 626 kesin satır numaraları",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Açık tür diğer adları ve tür daraltma işlevleri için standart yardımcılar.",
+          "ad": "PEP 613 TypeAlias ve PEP 647 TypeGuard",
+          "kategori": "tip",
+          "pars_durumu": "planlandi"
+        }
+      ],
+      "surum": "3.10",
+      "yayim_yili": 2021
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Hata satırındaki tam ifade aralığını işaretleyen gelişmiş izleme çizgileri.",
+          "ad": "PEP 657 izleme çizgisinde ince ayrıntılı hata konumu",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Aynı anda oluşan birden fazla istisnayı ExceptionGroup ile işleme.",
+          "ad": "PEP 654 istisna grupları ve except*",
+          "kategori": "sozdizimi",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "add_note() ile istisnaya ek bağlam bilgisi ekleme.",
+          "ad": "PEP 678 istisnalara not ekleme",
+          "kategori": "yerlesik",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Kendi sınıfına dönüşü ve çok boyutlu genel türleri ifade etme.",
+          "ad": "PEP 673 Self ve PEP 646 değişken genel türler",
+          "kategori": "tip",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "TOML dosyalarını okumak için salt okunur standart ayrıştırıcı.",
+          "ad": "tomllib modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Yapılandırılmış eşzamansız görev grupları ve iptal yönetimi.",
+          "ad": "asyncio.TaskGroup",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.11",
+      "yayim_yili": 2022
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "def fonk[T](x: T) -> T ve type Tip = ... ile yerel genel tür tanımı.",
+          "ad": "PEP 695 tür parametre sözdizimi",
+          "kategori": "tip",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "f-string içinde iç içe tırnaklar, yorumlar ve çok satırlı ifadeler.",
+          "ad": "PEP 701 f-string sözdiziminin biçimselleştirilmesi",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "Alt yorumlayıcıların bağımsız global kilit ile çalışabilmesi.",
+          "ad": "PEP 684 yorumlayıcı başına ayrı GIL",
+          "kategori": "diger",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Liste, sözlük ve küme kavramaları için optimize edilmiş çalışma zamanı.",
+          "ad": "PEP 701/709 kavrama iç satırına alma",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Bir yöntemin üst sınıftaki yöntemi geçersiz kıldığını statik denetçiye bildirir.",
+          "ad": "PEP 698 @override dekoratörü",
+          "kategori": "tip",
+          "pars_durumu": "planlandi"
+        }
+      ],
+      "surum": "3.12",
+      "yayim_yili": 2023
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Renkli izleme çizgileri, çok satırlı düzenleme ve gelişmiş tamamlama.",
+          "ad": "Geliştirilmiş etkileşimli yorumlayıcı (REPL)",
+          "kategori": "diger",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "GIL olmadan çalışan deneysel yapılandırma (-X freethreaded).",
+          "ad": "PEP 703 deneysel serbest iş parçacıklı CPython",
+          "kategori": "diger",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Sık çalışan bayt kodunu makine koduna çeviren deneysel JIT.",
+          "ad": "PEP 744 deneysel JIT derleyicisi",
+          "kategori": "diger",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "İşlev kapsamında locals() artık bağımsız bir eşleme döndürür.",
+          "ad": "PEP 667 locals() değişim semantiği",
+          "kategori": "yerlesik",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "Değişmez nesnelerin belirli alanları değiştirilmiş kopyasını üretir.",
+          "ad": "copy.replace()",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "aifc, audioop, cgi, crypt, imghdr, telnetlib vb. eski modüller kaldırıldı.",
+          "ad": "PEP 594 kullanımdan kaldırılan modüllerin kaldırılması",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "SQLite tabanlı dbm arka ucu standart kütüphaneye eklenmiştir.",
+          "ad": "dbm.sqlite3",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.13",
+      "yayim_yili": 2024
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "Tip açıklamaları gerektiğinde değerlendirilir; from __future__ import annotations gereksizleşir.",
+          "ad": "PEP 649 ve PEP 749 ertelenmiş açıklama değerlendirmesi",
+          "kategori": "tip",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Bir süreç içinde birden fazla yorumlayıcıyı yönetmek için standart modül.",
+          "ad": "PEP 734 concurrent.interpreters",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "t\"...\" ile güvenli biçimlendirme ve özel şablon işleme.",
+          "ad": "PEP 750 şablon dize değişmezleri (t-string)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "except ValueError as e: biçiminde parantez gerekmeden birden fazla istisna.",
+          "ad": "PEP 758 parantezsiz except ve except* ifadeleri",
+          "kategori": "sozdizimi",
+          "pars_durumu": "kismi"
+        },
+        {
+          "aciklama": "finally içinde return/break/continue için sözdizimi uyarısı ve yasaklama eğilimi.",
+          "ad": "PEP 765 finally bloklarında akış kontrolü",
+          "kategori": "sozdizimi",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Zstandard sıkıştırma algoritması için standart kütüphane desteği.",
+          "ad": "PEP 784 compression.zstd",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "aciklama": "sys.remote_exec ile çalışan sürece güvenli biçimde hata ayıklama kodu gönderme.",
+          "ad": "PEP 768 güvenli harici hata ayıklayıcı arayüzü",
+          "kategori": "diger",
+          "pars_durumu": "planlandi"
+        }
+      ],
+      "surum": "3.14",
+      "yayim_yili": 2025
+    },
+    {
+      "ozellikler": [
+        {
+          "aciklama": "lazy import ile modüller yalnızca ilk kullanıldıklarında yüklenir.",
+          "ad": "PEP 810 açık tembel içe aktarma",
+          "kategori": "sozdizimi",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Değiştirilemez sözlük için yerleşik frozendict türü.",
+          "ad": "PEP 814 frozendict yerleşik türü",
+          "kategori": "yerlesik",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Tekil ve yeniden üretilebilir benzersiz işaret değerleri üretimi.",
+          "ad": "PEP 661 sentinel yerleşik türü",
+          "kategori": "yerlesik",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Liste/sözlük/küme kavramalarında yineleyici ve eşleme açma desteği.",
+          "ad": "PEP 798 kavramalarda açma (* ve **)",
+          "kategori": "sozdizimi",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Yüksek frekanslı istatistiksel örnekleme profilleyicisi ve profilleme paketi.",
+          "ad": "PEP 799 ayrılmış profilleme paketi ve Tachyon",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "GIL'siz yapılarda uzantı modülleri için kararlı ikili arayüz.",
+          "ad": "PEP 803 serbest iş parçacıklı derlemeler için kararlı ABI",
+          "kategori": "diger",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "Tam sayılarla sınırlı matematik işlevleri ve sabitler.",
+          "ad": "math.integer modülü",
+          "kategori": "standart_kutuphane",
+          "pars_durumu": "uyumluluk"
+        }
+      ],
+      "surum": "3.15",
+      "yayim_yili": 2026
+    }
+  ],
+  "python_yerlesikleri": [
+    "ArithmeticError",
+    "AssertionError",
+    "AttributeError",
+    "BaseException",
+    "BaseExceptionGroup",
+    "BlockingIOError",
+    "BrokenPipeError",
+    "BufferError",
+    "BytesWarning",
+    "ChildProcessError",
+    "ConnectionAbortedError",
+    "ConnectionError",
+    "ConnectionRefusedError",
+    "ConnectionResetError",
+    "DeprecationWarning",
+    "EOFError",
+    "Ellipsis",
+    "EncodingWarning",
+    "EnvironmentError",
+    "Exception",
+    "ExceptionGroup",
+    "False",
+    "FileExistsError",
+    "FileNotFoundError",
+    "FloatingPointError",
+    "FutureWarning",
+    "GeneratorExit",
+    "IOError",
+    "ImportError",
+    "ImportWarning",
+    "IndentationError",
+    "IndexError",
+    "InterruptedError",
+    "IsADirectoryError",
+    "KeyError",
+    "KeyboardInterrupt",
+    "LookupError",
+    "MemoryError",
+    "ModuleNotFoundError",
+    "NameError",
+    "None",
+    "NotADirectoryError",
+    "NotImplemented",
+    "NotImplementedError",
+    "OSError",
+    "OverflowError",
+    "PendingDeprecationWarning",
+    "PermissionError",
+    "ProcessLookupError",
+    "RecursionError",
+    "ReferenceError",
+    "ResourceWarning",
+    "RuntimeError",
+    "RuntimeWarning",
+    "StopAsyncIteration",
+    "StopIteration",
+    "SyntaxError",
+    "SyntaxWarning",
+    "SystemError",
+    "SystemExit",
+    "TabError",
+    "TimeoutError",
+    "True",
+    "TypeError",
+    "UnboundLocalError",
+    "UnicodeDecodeError",
+    "UnicodeEncodeError",
+    "UnicodeError",
+    "UnicodeTranslateError",
+    "UnicodeWarning",
+    "UserWarning",
+    "ValueError",
+    "Warning",
+    "WindowsError",
+    "ZeroDivisionError",
+    "abs",
+    "aiter",
+    "all",
+    "anext",
+    "any",
+    "ascii",
+    "bin",
+    "bool",
+    "breakpoint",
+    "bytearray",
+    "bytes",
+    "callable",
+    "chr",
+    "classmethod",
+    "compile",
+    "complex",
+    "copyright",
+    "credits",
+    "delattr",
+    "dict",
+    "dir",
+    "divmod",
+    "enumerate",
+    "eval",
+    "exec",
+    "exit",
+    "filter",
+    "float",
+    "format",
+    "frozenset",
+    "getattr",
+    "globals",
+    "hasattr",
+    "hash",
+    "help",
+    "hex",
+    "id",
+    "input",
+    "int",
+    "isinstance",
+    "issubclass",
+    "iter",
+    "len",
+    "license",
+    "list",
+    "locals",
+    "map",
+    "max",
+    "memoryview",
+    "min",
+    "next",
+    "object",
+    "oct",
+    "open",
+    "ord",
+    "pow",
+    "print",
+    "property",
+    "quit",
+    "range",
+    "repr",
+    "reversed",
+    "round",
+    "set",
+    "setattr",
+    "slice",
+    "sorted",
+    "staticmethod",
+    "str",
+    "sum",
+    "super",
+    "tuple",
+    "type",
+    "vars",
+    "zip"
+  ],
+  "sema_surumu": 1,
+  "standart_kutuphane": {
+    "all_sayisi": 35,
+    "dinamik_kopru": true,
+    "dinamik_kopru_modulu": "pars.cekirdek.dinamik_kopru",
+    "modul_sayisi": 35,
+    "moduller": [
+      {
+        "ad": "ag",
+        "gorunen_ad": "ağ",
+        "yol": "pars.standart.ag"
+      },
+      {
+        "ad": "arguman",
+        "gorunen_ad": "argüman",
+        "yol": "pars.standart.arguman"
+      },
+      {
+        "ad": "deneme",
+        "gorunen_ad": "deneme",
+        "yol": "pars.standart.deneme"
+      },
+      {
+        "ad": "dosya",
+        "gorunen_ad": "dosya",
+        "yol": "pars.standart.dosya"
+      },
+      {
+        "ad": "fonksiyonel",
+        "gorunen_ad": "fonksiyonel",
+        "yol": "pars.standart.fonksiyonel"
+      },
+      {
+        "ad": "gunluk",
+        "gorunen_ad": "günlük",
+        "yol": "pars.standart.gunluk"
+      },
+      {
+        "ad": "ikili_arama",
+        "gorunen_ad": "ikili arama",
+        "yol": "pars.standart.ikili_arama"
+      },
+      {
+        "ad": "iplik",
+        "gorunen_ad": "iplik",
+        "yol": "pars.standart.iplik"
+      },
+      {
+        "ad": "islemci",
+        "gorunen_ad": "işlemci",
+        "yol": "pars.standart.islemci"
+      },
+      {
+        "ad": "isletim",
+        "gorunen_ad": "işletim",
+        "yol": "pars.standart.isletim"
+      },
+      {
+        "ad": "istatistik",
+        "gorunen_ad": "istatistik",
+        "yol": "pars.standart.istatistik"
+      },
+      {
+        "ad": "karmasik",
+        "gorunen_ad": "karmaşık",
+        "yol": "pars.standart.karmasik"
+      },
+      {
+        "ad": "kesir",
+        "gorunen_ad": "kesir",
+        "yol": "pars.standart.kesir"
+      },
+      {
+        "ad": "koleksiyonlar",
+        "gorunen_ad": "koleksiyonlar",
+        "yol": "pars.standart.koleksiyonlar"
+      },
+      {
+        "ad": "kopru",
+        "gorunen_ad": "köprü",
+        "yol": "pars.standart.kopru"
+      },
+      {
+        "ad": "kopya",
+        "gorunen_ad": "kopya",
+        "yol": "pars.standart.kopya"
+      },
+      {
+        "ad": "liste",
+        "gorunen_ad": "liste",
+        "yol": "pars.standart.liste"
+      },
+      {
+        "ad": "matematik",
+        "gorunen_ad": "matematik",
+        "yol": "pars.standart.matematik"
+      },
+      {
+        "ad": "metin",
+        "gorunen_ad": "metin",
+        "yol": "pars.standart.metin"
+      },
+      {
+        "ad": "oncelikli_kuyruk",
+        "gorunen_ad": "öncelikli kuyruk",
+        "yol": "pars.standart.oncelikli_kuyruk"
+      },
+      {
+        "ad": "ondalik",
+        "gorunen_ad": "ondalık",
+        "yol": "pars.standart.ondalik"
+      },
+      {
+        "ad": "rastgele",
+        "gorunen_ad": "rastgele",
+        "yol": "pars.standart.rastgele"
+      },
+      {
+        "ad": "sayi",
+        "gorunen_ad": "sayı",
+        "yol": "pars.standart.sayi"
+      },
+      {
+        "ad": "sifreleme",
+        "gorunen_ad": "şifreleme",
+        "yol": "pars.standart.sifreleme"
+      },
+      {
+        "ad": "sikistirma",
+        "gorunen_ad": "sıkıştırma",
+        "yol": "pars.standart.sikistirma"
+      },
+      {
+        "ad": "sistem",
+        "gorunen_ad": "sistem",
+        "yol": "pars.standart.sistem"
+      },
+      {
+        "ad": "surec",
+        "gorunen_ad": "süreç",
+        "yol": "pars.standart.surec"
+      },
+      {
+        "ad": "takvim",
+        "gorunen_ad": "takvim",
+        "yol": "pars.standart.takvim"
+      },
+      {
+        "ad": "türkçe",
+        "gorunen_ad": "turkce",
+        "yol": "pars.standart.turkce"
+      },
+      {
+        "ad": "veri",
+        "gorunen_ad": "veri",
+        "yol": "pars.standart.veri"
+      },
+      {
+        "ad": "veri_siniflari",
+        "gorunen_ad": "veri_sınıfları",
+        "yol": "pars.standart.veri_siniflari"
+      },
+      {
+        "ad": "veritabani",
+        "gorunen_ad": "veritabanı",
+        "yol": "pars.standart.veritabani"
+      },
+      {
+        "ad": "yinelenebilirler",
+        "gorunen_ad": "yinelenebilirler",
+        "yol": "pars.standart.yinelenebilirler"
+      },
+      {
+        "ad": "yol",
+        "gorunen_ad": "yol",
+        "yol": "pars.standart.yol"
+      },
+      {
+        "ad": "zaman",
+        "gorunen_ad": "zaman",
+        "yol": "pars.standart.zaman"
+      }
+    ],
+    "not": "Elle yazılmış Türkçe modüller ve dinamik vekil köprüsü birlikte kullanılır.",
+    "pars_standart_all": [
+      "ag",
+      "arguman",
+      "deneme",
+      "dosya",
+      "fonksiyonel",
+      "gunluk",
+      "ikili_arama",
+      "iplik",
+      "islemci",
+      "isletim",
+      "istatistik",
+      "karmasik",
+      "kesir",
+      "koleksiyonlar",
+      "kopru",
+      "kopya",
+      "liste",
+      "matematik",
+      "metin",
+      "oncelikli_kuyruk",
+      "ondalik",
+      "rastgele",
+      "sayi",
+      "sifreleme",
+      "sikistirma",
+      "sistem",
+      "surec",
+      "takvim",
+      "turkce",
+      "veri",
+      "veri_siniflari",
+      "veritabani",
+      "yinelenebilirler",
+      "yol",
+      "zaman"
+    ],
+    "tanimli_adlar": [
+      "ag",
+      "arguman",
+      "deneme",
+      "dosya",
+      "fonksiyonel",
+      "gunluk",
+      "ikili_arama",
+      "iplik",
+      "islemci",
+      "isletim",
+      "istatistik",
+      "karmasik",
+      "kesir",
+      "koleksiyonlar",
+      "kopru",
+      "kopya",
+      "liste",
+      "matematik",
+      "metin",
+      "oncelikli_kuyruk",
+      "ondalik",
+      "rastgele",
+      "sayi",
+      "sifreleme",
+      "sikistirma",
+      "sistem",
+      "surec",
+      "takvim",
+      "türkçe",
+      "veri",
+      "veri_siniflari",
+      "veritabani",
+      "yinelenebilirler",
+      "yol",
+      "zaman"
+    ]
+  },
+  "tarayici": {
+    "ad": "tools.pars_autopilot.inventory",
+    "kaynaklar": [
+      "pars.cekirdek.esleme",
+      "pars.cekirdek.yurutucu",
+      "pars.cekirdek.dinamik_kopru",
+      "pars.standart",
+      "builtins",
+      "veriler/python_surumleri.json",
+      "veriler/pypi_kategorileri.json"
+    ],
+    "platform": "Windows",
+    "python_surumu": "3.12.10"
+  },
+  "turkce_eslemeler": {
+    "anahtar_kelimeler": {
+      "bekle": "await",
+      "degil": "not",
+      "degilse": "else",
+      "den_aktar": "from",
+      "dene": "try",
+      "devam": "continue",
+      "değil": "not",
+      "değilse": "else",
+      "dogru": "True",
+      "dondur": "return",
+      "doğru": "True",
+      "döndür": "return",
+      "dır": "is",
+      "eger": "if",
+      "esezamansiz": "async",
+      "esles": "match",
+      "eğer": "if",
+      "eşleş": "match",
+      "eşzamansız": "async",
+      "fonksiyon": "def",
+      "gec": "pass",
+      "genel": "global",
+      "geç": "pass",
+      "global": "global",
+      "haric": "except",
+      "hariç": "except",
+      "ice_aktar": "import",
+      "icin": "for",
+      "icinde": "in",
+      "icindedir": "in",
+      "iddia": "assert",
+      "iken": "while",
+      "ile": "with",
+      "içe_aktar": "import",
+      "için": "for",
+      "içinde": "in",
+      "içindedir": "in",
+      "kalip": "case",
+      "kalıp": "case",
+      "kes": "break",
+      "lambda": "lambda",
+      "olarak": "as",
+      "ozdes": "is",
+      "sil": "del",
+      "sinif": "class",
+      "sonunda": "finally",
+      "super": "super",
+      "süper": "super",
+      "sınıf": "class",
+      "ve": "and",
+      "ver": "yield",
+      "verden": "yield from",
+      "veya": "or",
+      "yanlis": "False",
+      "yanlış": "False",
+      "yerel_degil": "nonlocal",
+      "yerel_değil": "nonlocal",
+      "yok": "None",
+      "yoksa": "elif",
+      "yukselt": "raise",
+      "yükselt": "raise",
+      "özdeş": "is"
+    },
+    "ascii_sayisi": 41,
+    "benzersiz_python_anahtar_kelimeleri": [
+      "False",
+      "None",
+      "True",
+      "and",
+      "as",
+      "assert",
+      "async",
+      "await",
+      "break",
+      "case",
+      "class",
+      "continue",
+      "def",
+      "del",
+      "elif",
+      "else",
+      "except",
+      "finally",
+      "for",
+      "from",
+      "global",
+      "if",
+      "import",
+      "in",
+      "is",
+      "lambda",
+      "match",
+      "nonlocal",
+      "not",
+      "or",
+      "pass",
+      "raise",
+      "return",
+      "super",
+      "try",
+      "while",
+      "with",
+      "yield",
+      "yield from"
+    ],
+    "benzersiz_sayisi": 39,
+    "dinamik_kopru_esleme_sayisi": 50,
+    "dinamik_kopru_eslemeleri": {
+      "add": "ekle",
+      "b64decode": "b64_coz",
+      "b64encode": "b64_kodla",
+      "check": "kontrol_et",
+      "close": "kapat",
+      "copy": "kopyala",
+      "create": "olustur",
+      "decode": "coz",
+      "dedent": "girintiyi_kaldir",
+      "delete": "sil",
+      "dump": "dok",
+      "encode": "kodla",
+      "endswith": "bitiyor_mu",
+      "fill": "doldur",
+      "find": "bul",
+      "format": "bicimle",
+      "get": "al",
+      "indent": "girintile",
+      "items": "ogeler",
+      "join": "birlestir",
+      "keys": "anahtarlar",
+      "list": "listele",
+      "load": "yukle",
+      "lower": "kucult",
+      "match": "esle",
+      "move": "tasi",
+      "now": "simdi",
+      "open": "ac",
+      "parse": "ayristir",
+      "path": "yol",
+      "quote": "alintila",
+      "read": "oku",
+      "remove": "cikar",
+      "replace": "degistir",
+      "run": "calistir",
+      "search": "ara",
+      "shorten": "kisalt",
+      "sleep": "bekle",
+      "split": "bol",
+      "startswith": "basliyor_mu",
+      "strip": "kirp",
+      "today": "bugun",
+      "unquote": "alintiyi_coz",
+      "update": "guncelle",
+      "upper": "buyut",
+      "urlencode": "url_kodla",
+      "urlparse": "url_ayristir",
+      "values": "degerler",
+      "wrap": "sar",
+      "write": "yaz"
+    },
+    "kategori_sayilari": {
+      "anahtar_kelime": 62,
+      "dinamik_kopru": 50,
+      "istisna": 66,
+      "metot": 25,
+      "yerlesik": 125
+    },
+    "sayisi": 62,
+    "turkce_karakterli_sayisi": 21
+  },
+  "uyumluluk_ozeti": {
+    "anahtar_kelime_sayisi": 62,
+    "benzersiz_python_istisna_sayisi": 32,
+    "dinamik_kopru": true,
+    "eslenen_pars_yerlesik_sayisi": 112,
+    "eslenen_python_metot_sayisi": 23,
+    "eslenen_python_yerlesik_sayisi": 68,
+    "istisna_sayisi": 66,
+    "metot_esleme_sayisi": 25,
+    "ortalama_metot_kapsam_orani": 0.2291,
+    "pars_durum_sayilari": {
+      "destekleniyor": 10,
+      "kismi": 18,
+      "planlandi": 21,
+      "uyumluluk": 41
+    },
+    "pars_standart_all_sayisi": 35,
+    "pars_yerlesik_sayisi": 125,
+    "pypi_kategori_sayisi": 15,
+    "pypi_paket_sayisi": 75,
+    "python_ozellik_sayisi": 90,
+    "python_surum_sayisi": 16,
+    "python_surumu": "3.12.10",
+    "python_yerlesik_sayisi": 150,
+    "standart_modul_sayisi": 35,
+    "yerlesik_kapsam_orani": 0.4533
+  },
+  "yerlesik_eslesmesi": {
+    "acik": "open",
+    "alt_sinifi_mi": "issubclass",
+    "alt_sınıfı_mı": "issubclass",
+    "aralik": "range",
+    "aralık": "range",
+    "açık": "open",
+    "bayt": "bytes",
+    "bayt_dizisi": "bytearray",
+    "bellek_görünümü": "memoryview",
+    "bicimle": "format",
+    "biçimle": "format",
+    "cagrılabilir_mi": "callable",
+    "calistir_kod": "exec",
+    "cikis": "quit",
+    "degerlendir": "eval",
+    "demet": "tuple",
+    "demete_cevir": "tuple",
+    "demete_çevir": "tuple",
+    "derle": "compile",
+    "değerlendir": "eval",
+    "dilimle": "slice",
+    "dir": "dir",
+    "dogru": "True",
+    "dondurulmus_kume": "frozenset",
+    "dondurulmuş_küme": "frozenset",
+    "doğru": "True",
+    "filtre": "filter",
+    "girdial": "input",
+    "guc": "pow",
+    "güç": "pow",
+    "harita": "map",
+    "herhangi": "any",
+    "ikili": "bin",
+    "iter_et": "iter",
+    "karakter": "chr",
+    "karakter_kodu": "ord",
+    "karmasik": "complex",
+    "karmaşık": "complex",
+    "kimlik": "id",
+    "kume": "set",
+    "kumeye_cevir": "set",
+    "küme": "set",
+    "kümeye_çevir": "set",
+    "liste": "list",
+    "listeye_cevir": "list",
+    "listeye_çevir": "list",
+    "maksimum": "max",
+    "mantiksal": "bool",
+    "mantıksal": "bool",
+    "minimum": "min",
+    "modul_al": "importlib.import_module",
+    "modul_yukle": "__import__",
+    "modül_al": "importlib.import_module",
+    "modül_yükle": "__import__",
+    "mutlak": "abs",
+    "nesne": "object",
+    "nitelik_al": "getattr",
+    "nitelik_ata": "setattr",
+    "nitelik_sil": "delattr",
+    "nitelik_var_mi": "hasattr",
+    "nitelik_var_mı": "hasattr",
+    "numaralandir": "enumerate",
+    "numaralandır": "enumerate",
+    "oku": "input",
+    "onaltili": "hex",
+    "onaltılık": "hex",
+    "ondalikli": "float",
+    "ondalıklı": "float",
+    "ozellik": "property",
+    "ozellikler": "vars",
+    "repr": "repr",
+    "sekizlik": "oct",
+    "sikistir": "zip",
+    "sinif_metot": "classmethod",
+    "sirala": "sorted",
+    "sonraki": "next",
+    "sozluge_cevir": "dict",
+    "sozluk": "dict",
+    "statik_metot": "staticmethod",
+    "super": "super",
+    "sözlük": "dict",
+    "sözlüğe_çevir": "dict",
+    "süper": "super",
+    "sıkıştır": "zip",
+    "sınıf_metot": "classmethod",
+    "sırala": "sorted",
+    "tam_sayi": "int",
+    "tam_sayı": "int",
+    "tersine": "reversed",
+    "tip": "type",
+    "toplam": "sum",
+    "tumu": "all",
+    "turundan_mi": "isinstance",
+    "tümü": "all",
+    "türünden_mi": "isinstance",
+    "uzunluk": "len",
+    "yanlis": "False",
+    "yanlış": "False",
+    "yardim": "help",
+    "yardım": "help",
+    "yaz": "print",
+    "yazdir": "repr",
+    "yazdır": "repr",
+    "yaziya_cevir": "str",
+    "yazıya_çevir": "str",
+    "yok": "None",
+    "yuvarlak": "round",
+    "çalıştır": "exec",
+    "çağrılabilir_mi": "callable",
+    "çıkış": "quit",
+    "özellik": "property",
+    "özellikler": "vars"
+  },
+  "yerlesik_kapsami": {
+    "eslenen_pars_yerlesik_sayisi": 112,
+    "eslenen_python_yerlesik_sayisi": 68,
+    "eslenmeyen_pars_yerlesikler": [
+      "baslik_harf",
+      "başlık_harf",
+      "buyuk_harf",
+      "büyük_harf",
+      "kimlik_dogrula",
+      "kimlik_doğrula",
+      "kucuk_harf",
+      "küçük_harf",
+      "paket_listele",
+      "paket_yukle",
+      "paket_yükle",
+      "python_kimlik_dogrula",
+      "python_kimlik_doğrula"
+    ],
+    "eslenmeyen_python_yerlesikler": [
+      "ArithmeticError",
+      "AssertionError",
+      "AttributeError",
+      "BaseException",
+      "BaseExceptionGroup",
+      "BlockingIOError",
+      "BrokenPipeError",
+      "BufferError",
+      "BytesWarning",
+      "ChildProcessError",
+      "ConnectionAbortedError",
+      "ConnectionError",
+      "ConnectionRefusedError",
+      "ConnectionResetError",
+      "DeprecationWarning",
+      "EOFError",
+      "Ellipsis",
+      "EncodingWarning",
+      "EnvironmentError",
+      "Exception",
+      "ExceptionGroup",
+      "FileExistsError",
+      "FileNotFoundError",
+      "FloatingPointError",
+      "FutureWarning",
+      "GeneratorExit",
+      "IOError",
+      "ImportError",
+      "ImportWarning",
+      "IndentationError",
+      "IndexError",
+      "InterruptedError",
+      "IsADirectoryError",
+      "KeyError",
+      "KeyboardInterrupt",
+      "LookupError",
+      "MemoryError",
+      "ModuleNotFoundError",
+      "NameError",
+      "NotADirectoryError",
+      "NotImplemented",
+      "NotImplementedError",
+      "OSError",
+      "OverflowError",
+      "PendingDeprecationWarning",
+      "PermissionError",
+      "ProcessLookupError",
+      "RecursionError",
+      "ReferenceError",
+      "ResourceWarning",
+      "RuntimeError",
+      "RuntimeWarning",
+      "StopAsyncIteration",
+      "StopIteration",
+      "SyntaxError",
+      "SyntaxWarning",
+      "SystemError",
+      "SystemExit",
+      "TabError",
+      "TimeoutError",
+      "TypeError",
+      "UnboundLocalError",
+      "UnicodeDecodeError",
+      "UnicodeEncodeError",
+      "UnicodeError",
+      "UnicodeTranslateError",
+      "UnicodeWarning",
+      "UserWarning",
+      "ValueError",
+      "Warning",
+      "WindowsError",
+      "ZeroDivisionError",
+      "aiter",
+      "anext",
+      "ascii",
+      "breakpoint",
+      "copyright",
+      "credits",
+      "divmod",
+      "exit",
+      "globals",
+      "hash",
+      "license",
+      "locals"
+    ],
+    "pars_kapsam_orani": 0.896,
+    "pars_yerlesik_sayisi": 125,
+    "python_kapsam_orani": 0.4533,
+    "python_yerlesik_sayisi": 150,
+    "sarmalayicilar": {
+      "importlib.import_module": [
+        "modul_al",
+        "modül_al"
+      ],
+      "input": [
+        "girdial",
+        "oku"
+      ],
+      "open": [
+        "acik",
+        "açık"
+      ],
+      "print": [
+        "yaz"
+      ],
+      "range": [
+        "aralik",
+        "aralık"
+      ]
+    }
+  }
+}

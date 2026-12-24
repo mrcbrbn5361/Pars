@@ -1,0 +1,669 @@
+{
+  "asamalar": [
+    {
+      "ad": "Aşama 0 — Otopilot temeli ve sürüm hazırlığı",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "9-devri sürüm motoru ve tek kaynak sürüm denetimi",
+          "dosyalar": [
+            "pars/__init__.py",
+            "tools/pars_autopilot/versioning.py"
+          ],
+          "durum": "pending",
+          "id": "0.1",
+          "notlar": "Mevcut 1.0.5, hedef 1.0.6; kural: 9-devri."
+        },
+        {
+          "ad": "Atomik durum, kilit ve canlı çalışma zamanı envanteri",
+          "dosyalar": [
+            "tools/pars_autopilot/state.py",
+            "tools/pars_autopilot/inventory.py",
+            "tools/pars_autopilot/cli.py",
+            ".autopilot/STATE.json"
+          ],
+          "durum": "pending",
+          "id": "0.2",
+          "notlar": "Otopilot teslimi sonrası Kalite departmanı onayı beklenir."
+        }
+      ],
+      "id": "ASAMA-0"
+    },
+    {
+      "ad": "Aşama 1 — Türkçe alfabe ve Unicode kimlik desteği",
+      "durum": "in_progress",
+      "gorevler": [
+        {
+          "ad": "Türkçe karakter normalize yardımcıları",
+          "dosyalar": [
+            "pars/cekirdek/turkce.py"
+          ],
+          "durum": "implemented",
+          "id": "1.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Unicode ve Türkçe kimlik doğrulama",
+          "dosyalar": [
+            "pars/cekirdek/turkce.py"
+          ],
+          "durum": "implemented",
+          "id": "1.2",
+          "notlar": ""
+        },
+        {
+          "ad": "NFC/NFD kimlik karşılaştırması",
+          "dosyalar": [
+            "pars/cekirdek/turkce.py"
+          ],
+          "durum": "implemented",
+          "id": "1.3",
+          "notlar": ""
+        },
+        {
+          "ad": "Türkçe büyük/küçük ve başlık harfi dönüşümleri",
+          "dosyalar": [
+            "pars/cekirdek/turkce.py"
+          ],
+          "durum": "implemented",
+          "id": "1.4",
+          "notlar": ""
+        },
+        {
+          "ad": "Türkçe harf yardımcılarının PARS yerleşiklerine bağlanması",
+          "dosyalar": [
+            "pars/cekirdek/esleme.py"
+          ],
+          "durum": "implemented",
+          "id": "1.5",
+          "notlar": ""
+        },
+        {
+          "ad": "Standart türkçe modülünün kayıt ve dışa aktarımı",
+          "dosyalar": [
+            "pars/standart/__init__.py",
+            "pars/cekirdek/yurutucu.py"
+          ],
+          "durum": "implemented",
+          "id": "1.6",
+          "notlar": ""
+        },
+        {
+          "ad": "Alfabe ve kimlik regresyon testleri",
+          "dosyalar": [
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "1.7",
+          "notlar": "Kalite departmanı görevidir."
+        }
+      ],
+      "id": "ASAMA-1"
+    },
+    {
+      "ad": "Aşama 2 — Türkçe standart modüller ve dinamik köprü",
+      "durum": "in_progress",
+      "gorevler": [
+        {
+          "ad": "35 Türkçe standart modülün çalışma zamanı kaydı",
+          "dosyalar": [
+            "pars/cekirdek/yurutucu.py"
+          ],
+          "durum": "implemented",
+          "id": "2.1",
+          "notlar": ""
+        },
+        {
+          "ad": "pars.standart.__all__ dışa aktarma listesi",
+          "dosyalar": [
+            "pars/standart/__init__.py"
+          ],
+          "durum": "implemented",
+          "id": "2.2",
+          "notlar": ""
+        },
+        {
+          "ad": "Otomatik dinamik Türkçe vekil köprüsü",
+          "dosyalar": [
+            "pars/cekirdek/dinamik_kopru.py"
+          ],
+          "durum": "implemented",
+          "id": "2.3",
+          "notlar": ""
+        },
+        {
+          "ad": "Türkçe/İngilizce üye adı çözümleme",
+          "dosyalar": [
+            "pars/cekirdek/dinamik_kopru.py"
+          ],
+          "durum": "implemented",
+          "id": "2.4",
+          "notlar": ""
+        },
+        {
+          "ad": "Standart modül yükleme ve çözümleme entegrasyonu",
+          "dosyalar": [
+            "pars/cekirdek/yurutucu.py"
+          ],
+          "durum": "implemented",
+          "id": "2.5",
+          "notlar": ""
+        },
+        {
+          "ad": "Standart modül ve köprü dokümantasyonu ile testleri",
+          "dosyalar": [
+            "dokuman/",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "2.6",
+          "notlar": "İçerik ve Kalite departmanları görevidir."
+        }
+      ],
+      "id": "ASAMA-2"
+    },
+    {
+      "ad": "Aşama 3 — Tokenizer ve parser sağlamlaştırma",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Kayıpsız tokenizasyon ve kaçış dizisi kenar durumları",
+          "dosyalar": [
+            "pars/cekirdek/tokenizer.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "3.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Satır numarası koruyan çeviri ve hata konumu",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py"
+          ],
+          "durum": "pending",
+          "id": "3.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-3"
+    },
+    {
+      "ad": "Aşama 4 — Anahtar kelime kapsamı",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Eksik Python anahtar kelimeleri için Türkçe eşlemeler",
+          "dosyalar": [
+            "pars/cekirdek/esleme.py"
+          ],
+          "durum": "pending",
+          "id": "4.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Anahtar kelime çakışma ve bağlam testleri",
+          "dosyalar": [
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "4.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-4"
+    },
+    {
+      "ad": "Aşama 5 — Yerleşik fonksiyon kapsamı",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Eşlenmemiş Python yerleşiklerinin Türkçe karşılıkları",
+          "dosyalar": [
+            "pars/cekirdek/esleme.py"
+          ],
+          "durum": "pending",
+          "id": "5.1",
+          "notlar": "Hedef: mevcut %45 yerleşik kapsamının genişletilmesi."
+        },
+        {
+          "ad": "Sarmalayıcı davranış ve parametre uyumluluğu",
+          "dosyalar": [
+            "pars/cekirdek/esleme.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "5.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-5"
+    },
+    {
+      "ad": "Aşama 6 — Veri tipleri ve metot eşlemeleri",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "14 temel tip için metot kapsamı genişletme",
+          "dosyalar": [
+            "pars/cekirdek/esleme.py",
+            "pars/cekirdek/dinamik_kopru.py"
+          ],
+          "durum": "pending",
+          "id": "6.1",
+          "notlar": "Envanterdeki metot_kapsami bölümü temel alınacaktır."
+        },
+        {
+          "ad": "Türkçe metot adı çakışmalarının giderilmesi",
+          "dosyalar": [
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "6.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-6"
+    },
+    {
+      "ad": "Aşama 7 — İstisna hiyerarşisi",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Python istisna sınıflarının eksik Türkçe adları",
+          "dosyalar": [
+            "pars/cekirdek/esleme.py"
+          ],
+          "durum": "pending",
+          "id": "7.1",
+          "notlar": "66 kayıt, 32 benzersiz Python istisna sınıfı."
+        },
+        {
+          "ad": "İstisna yükseltme ve yakalama uçtan uca testleri",
+          "dosyalar": [
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "7.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-7"
+    },
+    {
+      "ad": "Aşama 8 — Sınıf ve nesne modeli",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Kalıtım, süper() ve nitelik protokolü doğrulaması",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "8.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Veri sınıfları ve özellik dekoratörü desteği",
+          "dosyalar": [
+            "pars/cekirdek/"
+          ],
+          "durum": "pending",
+          "id": "8.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-8"
+    },
+    {
+      "ad": "Aşama 9 — Fonksiyonlar ve dekoratörler",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Konumsal/anahtar sözcük parametre ve immutability denetimi",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "9.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Dekoratör ve kapsam (nonlocal/global) testleri",
+          "dosyalar": [
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "9.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-9"
+    },
+    {
+      "ad": "Aşama 10 — Üreteçler ve yineleyiciler",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "ver / verden ve yineleyici protokolü doğrulaması",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "10.1",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-10"
+    },
+    {
+      "ad": "Aşama 11 — Eşzamansızlık ve eşzamanlılık",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "eşzamansız / bekle ve async kavrama kapsamı",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "11.1",
+          "notlar": ""
+        },
+        {
+          "ad": "asyncio ve concurrent.futures Türkçe erişim desteği",
+          "dosyalar": [
+            "pars/standart/",
+            "pars/cekirdek/dinamik_kopru.py"
+          ],
+          "durum": "pending",
+          "id": "11.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-11"
+    },
+    {
+      "ad": "Aşama 12 — Yapısal kalıp eşleştirme",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "eşleş / kalıp kalıplarının uçtan uca çevirisi",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "12.1",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-12"
+    },
+    {
+      "ad": "Aşama 13 — Tip açıklamaları ve typing",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Türkçe tip açıklaması ve birleşim tipi desteği",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py",
+            "pars/standart/"
+          ],
+          "durum": "pending",
+          "id": "13.1",
+          "notlar": ""
+        },
+        {
+          "ad": "PEP 649/695 uyumluluk değerlendirmesi",
+          "dosyalar": [
+            "pars/cekirdek/",
+            "dokuman/"
+          ],
+          "durum": "pending",
+          "id": "13.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-13"
+    },
+    {
+      "ad": "Aşama 14 — Standart kütüphane derinliği",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Yeni Python sürümlerindeki standart modüllerin incelenmesi",
+          "dosyalar": [
+            "tools/pars_autopilot/veriler/python_surumleri.json",
+            "pars/standart/"
+          ],
+          "durum": "pending",
+          "id": "14.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Kaldırılan modüller (PEP 594) için uyumluluk uyarıları",
+          "dosyalar": [
+            "pars/cekirdek/dinamik_kopru.py"
+          ],
+          "durum": "pending",
+          "id": "14.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-14"
+    },
+    {
+      "ad": "Aşama 15 — Harici Python paket uyumu",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "PyPI başlangıç kataloğü ve dinamik vekil testleri",
+          "dosyalar": [
+            "tools/pars_autopilot/veriler/pypi_kategorileri.json",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "15.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Modül_al / içe_aktar ile üçüncü taraf paket senaryoları",
+          "dosyalar": [
+            "pars/cekirdek/",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "15.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-15"
+    },
+    {
+      "ad": "Aşama 16 — Yerel PARS paketleri",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "parskur paket yükleme ve listeleme akışı doğrulaması",
+          "dosyalar": [
+            "pars/cli/paket.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "16.1",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-16"
+    },
+    {
+      "ad": "Aşama 17 — AST ve derleyici katmanı",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Çeviri çıktısının AST denetimi ve güvenli dönüşüm",
+          "dosyalar": [
+            "pars/cekirdek/ceviri.py",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "17.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Hata mesajlarının Türkçeleştirilmesi",
+          "dosyalar": [
+            "pars/cekirdek/"
+          ],
+          "durum": "pending",
+          "id": "17.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-17"
+    },
+    {
+      "ad": "Aşama 18 — Performans ve bellek",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Tokenizasyon ve çeviri için performans ölçümü",
+          "dosyalar": [
+            "pars/cekirdek/",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "18.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Bellek profilleme ve gereksiz kopyaların azaltılması",
+          "dosyalar": [
+            "pars/cekirdek/"
+          ],
+          "durum": "pending",
+          "id": "18.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-18"
+    },
+    {
+      "ad": "Aşama 19 — Geliştirici araçları",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Otopilot CLI ve durum raporlamasının olgunlaştırılması",
+          "dosyalar": [
+            "tools/pars_autopilot/",
+            "pars_otomasyon/"
+          ],
+          "durum": "pending",
+          "id": "19.1",
+          "notlar": ""
+        },
+        {
+          "ad": "VS Code uzantısı ve sözdizimi eşlemesinin güncellenmesi",
+          "dosyalar": [
+            "vscode-uzantisi/"
+          ],
+          "durum": "pending",
+          "id": "19.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-19"
+    },
+    {
+      "ad": "Aşama 20 — Regresyon ve uyumluluk",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Tam test paketi ve Python 3.10–3.15 uyumluluk taraması",
+          "dosyalar": [
+            "testler/",
+            ".github/"
+          ],
+          "durum": "pending",
+          "id": "20.1",
+          "notlar": ""
+        },
+        {
+          "ad": "flake8 ve mypy kapılarının doğrulanması",
+          "dosyalar": [
+            ".flake8",
+            ".github/"
+          ],
+          "durum": "pending",
+          "id": "20.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-20"
+    },
+    {
+      "ad": "Aşama 21 — 1.0.6 aday sürüm",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Sürüm 1.0.5 → 1.0.6 geçişi ve VERSION/STATE eşlemesi",
+          "dosyalar": [
+            "pars/__init__.py",
+            ".autopilot/VERSION.json",
+            ".autopilot/STATE.json"
+          ],
+          "durum": "pending",
+          "id": "21.1",
+          "notlar": "9-devri kuralına göre son bileşen 1 artar."
+        },
+        {
+          "ad": "Aday sürüm notları ve dokümantasyon güncellemesi",
+          "dosyalar": [
+            "dokuman/",
+            "README.md"
+          ],
+          "durum": "pending",
+          "id": "21.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-21"
+    },
+    {
+      "ad": "Aşama 22 — 1.0.6 kararlı sürüm",
+      "durum": "pending",
+      "gorevler": [
+        {
+          "ad": "Son kalite kapısı ve teslim onayı",
+          "dosyalar": [
+            ".autopilot/",
+            "testler/"
+          ],
+          "durum": "pending",
+          "id": "22.1",
+          "notlar": ""
+        },
+        {
+          "ad": "Kararlı sürüm etiketi ve yayımlama kontrolü",
+          "dosyalar": [
+            ".github/"
+          ],
+          "durum": "pending",
+          "id": "22.2",
+          "notlar": ""
+        }
+      ],
+      "id": "ASAMA-22"
+    }
+  ],
+  "guncelleme_zamani": "2026-12-24T16:42:08Z",
+  "hedef_surum": "1.0.6",
+  "mevcut_surum": "1.0.5",
+  "proje": "PARS",
+  "sema_surumu": 1,
+  "surum_kurali": "9-devri"
+}

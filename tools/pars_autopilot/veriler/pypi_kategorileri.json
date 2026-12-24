@@ -1,0 +1,82 @@
+{
+  "sema_surumu": 1,
+  "kaynak": "https://pypi.org/",
+  "not": "Başlangıç kataloğudur; paketler PARS çalışma zamanına gömülü değildir. Python paketleri PARS içinden içe_aktar / _modul_al ile veya parskur aracılığıyla kullanılabilir.",
+  "kategoriler": [
+    {
+      "ad": "veri_bilimi",
+      "aciklama": "Sayısal hesaplama, tablo işleme ve bilimsel veri analizi.",
+      "paketler": ["numpy", "pandas", "scipy", "scikit-learn", "matplotlib"]
+    },
+    {
+      "ad": "web_ve_http",
+      "aciklama": "HTTP istemcileri ve web uygulama çerçeveleri.",
+      "paketler": ["requests", "httpx", "django", "flask", "fastapi"]
+    },
+    {
+      "ad": "yapay_zeka",
+      "aciklama": "Derin öğrenme, model eğitimi ve dil modeli uygulamaları.",
+      "paketler": ["torch", "tensorflow", "transformers", "openai", "langchain"]
+    },
+    {
+      "ad": "test_ve_dogrulama",
+      "aciklama": "Birim testi, özellik tabanlı test ve test verisi üretimi.",
+      "paketler": ["pytest", "hypothesis", "tox", "faker", "coverage"]
+    },
+    {
+      "ad": "veritabani",
+      "aciklama": "İlişkisel ve belge tabanlı veritabanı sürücüleri ile ORM araçları.",
+      "paketler": ["sqlalchemy", "psycopg2-binary", "pymongo", "redis", "alembic"]
+    },
+    {
+      "ad": "masaustu_arayuz",
+      "aciklama": "Masaüstü grafik kullanıcı arayüzü geliştirme kitleri.",
+      "paketler": ["pyqt6", "PySide6", "wxpython", "kivy", "customtkinter"]
+    },
+    {
+      "ad": "ag_ve_esenkron",
+      "aciklama": "Eşzamansız ağ iletişimi, WebSocket ve görev kuyrukları.",
+      "paketler": ["aiohttp", "websockets", "grpcio", "celery", "httpx"]
+    },
+    {
+      "ad": "gorsellestirme",
+      "aciklama": "Grafik, çizim, görüntü işleme ve etkileşimli paneller.",
+      "paketler": ["matplotlib", "seaborn", "plotly", "bokeh", "pillow"]
+    },
+    {
+      "ad": "dosya_ve_belge",
+      "aciklama": "Yapılandırma, ofis belgeleri, PDF ve elektronik tablo işlemleri.",
+      "paketler": ["pyyaml", "openpyxl", "python-docx", "pypdf", "pillow"]
+    },
+    {
+      "ad": "guvenlik_ve_sifreleme",
+      "aciklama": "Şifreleme, kimlik doğrulama ve parola karma işlemleri.",
+      "paketler": ["cryptography", "pyjwt", "bcrypt", "passlib", "requests-oauthlib"]
+    },
+    {
+      "ad": "otomasyon_ve_cli",
+      "aciklama": "Komut satırı arayüzü, zengin terminal çıktısı ve uzaktan otomasyon.",
+      "paketler": ["click", "typer", "rich", "invoke", "fabric"]
+    },
+    {
+      "ad": "veri_dogrulama",
+      "aciklama": "Şema doğrulama, serileştirme ve yapılandırılmış veri modelleri.",
+      "paketler": ["pydantic", "attrs", "marshmallow", "jsonschema", "orjson"]
+    },
+    {
+      "ad": "istatistik_ve_optimizasyon",
+      "aciklama": "İstatistiksel modelleme, gradyan artırma ve hiperparametre arama.",
+      "paketler": ["statsmodels", "xgboost", "lightgbm", "optuna", "scikit-learn"]
+    },
+    {
+      "ad": "kod_kalitesi",
+      "aciklama": "Biçimlendirme, statik tip denetimi ve kod çözümleme araçları.",
+      "paketler": ["flake8", "mypy", "black", "ruff", "pylint"]
+    },
+    {
+      "ad": "oyun_ve_multimedya",
+      "aciklama": "Oyun geliştirme, video/işitsel işleme ve görüntü yakalama.",
+      "paketler": ["pygame", "opencv-python", "moviepy", "pydub", "mutagen"]
+    }
+  ]
+}

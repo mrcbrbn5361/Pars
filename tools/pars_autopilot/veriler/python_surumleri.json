@@ -1,0 +1,657 @@
+{
+  "sema_surumu": 1,
+  "kaynak": "https://docs.python.org/3/whatsnew/index.html",
+  "surum_durumu_kaynagi": "https://devguide.python.org/versions/",
+  "not": "Özellikler official What's New belgelerinden derlenmiştir; pars_durumu PARS çevirici/çalışma zamanındaki mevcut karşılığı gösterir.",
+  "kategoriler": [
+    "sozdizimi",
+    "yerlesik",
+    "standart_kutuphane",
+    "tip",
+    "diger"
+  ],
+  "pars_durumlari": [
+    "destekleniyor",
+    "uyumluluk",
+    "kismi",
+    "planlandi"
+  ],
+  "surumler": [
+    {
+      "surum": "3.0",
+      "yayim_yili": 2008,
+      "ozellikler": [
+        {
+          "ad": "print() bir fonksiyondur",
+          "kategori": "yerlesik",
+          "aciklama": "print artık deyim değil fonksiyondur; ayraç ve son parametreleri eklenmiştir.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "bytes ve bytearray türleri",
+          "kategori": "yerlesik",
+          "aciklama": "Metin (str) ile ikili veri (bytes) ayrılmış, ikili değişmez ve değişken diziler eklenmiştir.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "nonlocal anahtar kelimesi",
+          "kategori": "sozdizimi",
+          "aciklama": "İç içe fonksiyonlarda dış kapsamdaki bir değişkene atama yapılmasını sağlar.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "PEP 3101 str.format() biçimlendirmesi",
+          "kategori": "yerlesik",
+          "aciklama": "Süslü parantez tabanlı yeni biçimlendirme dili ve biçim belirtimleri.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "Görünüm ve yineleyiciler",
+          "kategori": "yerlesik",
+          "aciklama": "range(), dict.keys(), dict.values() ve dict.items() liste yerine görünüm/yineleyici döndürür.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "İstisna zincirleme (raise ... from ...)",
+          "kategori": "sozdizimi",
+          "aciklama": "Bir istisnanın nedenini başka bir istisnaya bağlayarak __cause__ alanını doldurur.",
+          "pars_durumu": "kismi"
+        }
+      ]
+    },
+    {
+      "surum": "3.1",
+      "yayim_yili": 2009,
+      "ozellikler": [
+        {
+          "ad": "PEP 372 collections.OrderedDict",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Ekleme sırasını garanti eden sözlük türü eklenmiştir.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 378 binlik ayırıcı biçimlendirmesi",
+          "kategori": "yerlesik",
+          "aciklama": "{:,} biçim belirtimiyle sayılara binlik ayırıcı eklenmesini sağlar.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "unittest.assertRaises bağlam yöneticisi",
+          "kategori": "standart_kutuphane",
+          "aciklama": "İstisna beklentileri with bloğu içinde yazılabilir hâle gelmiştir.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "math.factorial ve sayısal iyileştirmeler",
+          "kategori": "standart_kutuphane",
+          "aciklama": "math modülüne faktöriyel ve çeşitli yuvarlama/karşılaştırma iyileştirmeleri eklenmiştir.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "Açık/kapalı yıkıcı olmayan dizin taraması",
+          "kategori": "diger",
+          "aciklama": "os ve urllib modüllerinde güvenlik ve taşınabilirlik düzeltmeleri yapılmıştır.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.2",
+      "yayim_yili": 2011,
+      "ozellikler": [
+        {
+          "ad": "PEP 384 kararlı ABI",
+          "kategori": "diger",
+          "aciklama": "Uzantı modüllerinin sürümler arasında yeniden derlenmeden çalışmasını sağlayan sınırlı API.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 389 argparse modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Komut satırı seçenekleri ve alt komutlar için standart ayrıştırıcı.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 3148 concurrent.futures",
+          "kategori": "standart_kutuphane",
+          "aciklama": "ThreadPoolExecutor ve ProcessPoolExecutor ile üst düzey eşzamanlılık arayüzü.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 391 sözlük tabanlı günlük yapılandırması",
+          "kategori": "standart_kutuphane",
+          "aciklama": "logging.config.dictConfig ile yapılandırma dosyasız günlük kurulumu.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "functools.lru_cache",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Sonuçları önbelleğe alan dekoratör standart kütüphaneye eklenmiştir.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.3",
+      "yayim_yili": 2012,
+      "ozellikler": [
+        {
+          "ad": "PEP 405 sanal ortamlar (venv)",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Yalıtılmış Python ortamları oluşturmak için yerleşik venv modülü.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 420 örtük ad alanı paketleri",
+          "kategori": "diger",
+          "aciklama": "__init__.py gerektirmeyen ad alanı paketleri desteklenmiştir.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 393 esnek dize gösterimi",
+          "kategori": "yerlesik",
+          "aciklama": "Unicode dizileri karakter genişliğine göre bellek verimli biçimde saklanır.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "PEP 380 yield from",
+          "kategori": "sozdizimi",
+          "aciklama": "Alt üreteçlere temsilci göndermek için yield from deyimi.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "PEP 3151 işletim sistemi istisna hiyerarşisi",
+          "kategori": "yerlesik",
+          "aciklama": "OSError altında tekilleştirilmiş dosya ve ağ hata sınıfları.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "ipaddress ve faulthandler modülleri",
+          "kategori": "standart_kutuphane",
+          "aciklama": "IP adresi hesaplama ve ölümcül hata izi raporlama modülleri eklenmiştir.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.4",
+      "yayim_yili": 2014,
+      "ozellikler": [
+        {
+          "ad": "PEP 453 ensurepip ile pip kurulumu",
+          "kategori": "diger",
+          "aciklama": "Python kurulumunda pip açıkça başlatılabilir hâle gelmiştir.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "asyncio modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Olay döngüsü ve eşzamansız G/Ç için standart çerçeve.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "pathlib modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Nesne yönelimli dosya sistemi yolu temsili ve işlemleri.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "enum modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Adlandırılmış sabit kümeleri için Enum ve IntEnum türleri.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "statistics ve tracemalloc modülleri",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Temel istatistiksel hesaplar ve bellek ayırma izleme araçları.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.5",
+      "yayim_yili": 2015,
+      "ozellikler": [
+        {
+          "ad": "PEP 492 async ve await sözdizimi",
+          "kategori": "sozdizimi",
+          "aciklama": "Eşzamansız fonksiyonlar ve await ifadeleri için yerel sözdizim.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "PEP 484 tip ipuçları",
+          "kategori": "tip",
+          "aciklama": "İşlev imzaları ve değişkenler için standart tip açıklama çerçevesi.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 465 matris çarpma işleci @",
+          "kategori": "sozdizimi",
+          "aciklama": "Matris çarpımı için ayrı @ işleci ve __matmul__ protokolü.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 448 ek açma genellemeleri",
+          "kategori": "sozdizimi",
+          "aciklama": "Çağrı, liste, sözlük ve küme değişmezlerinde birden fazla * ve ** açma.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "typing ve zipapp modülleri",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Tip yardımcıları ve çalıştırılabilir Python zip uygulamaları.",
+          "pars_durumu": "kismi"
+        }
+      ]
+    },
+    {
+      "surum": "3.6",
+      "yayim_yili": 2016,
+      "ozellikler": [
+        {
+          "ad": "PEP 498 biçimlendirilmiş dize değişmezleri (f-string)",
+          "kategori": "sozdizimi",
+          "aciklama": "f\"...\" içinde ifade değerlendirme ve biçimlendirme.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 526 değişken açıklama sözdizimi",
+          "kategori": "tip",
+          "aciklama": "x: int = 1 biçiminde değişken tip açıklaması.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 515 sayı değişmezlerinde alt çizgi",
+          "kategori": "sozdizimi",
+          "aciklama": "1_000_000 gibi okunabilir sayı yazımı.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "PEP 525/530 eşzamansız üreteç ve kavramalar",
+          "kategori": "sozdizimi",
+          "aciklama": "async for, async with ve eşzamansız kavrama desteği.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 528/529 Windows UTF-8 konsol ve dosya sistemi",
+          "kategori": "diger",
+          "aciklama": "Windows'ta konsol ve dosya sistemi kodlaması UTF-8'e yönelmiştir.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "secrets modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Kriptografik güvenli rastgele değer üretimi için üst düzey API.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.7",
+      "yayim_yili": 2018,
+      "ozellikler": [
+        {
+          "ad": "PEP 563 açıklamaların ertelenmiş değerlendirmesi",
+          "kategori": "tip",
+          "aciklama": "from __future__ import annotations ile tip açıklamaları dize olarak saklanır.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 553 yerleşik breakpoint()",
+          "kategori": "yerlesik",
+          "aciklama": "Hata ayıklayıcıyı çağırmak için standart giriş noktası.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 540 zorunlu UTF-8 çalışma kipi",
+          "kategori": "diger",
+          "aciklama": "-X utf8 ile sistem yerel ayarından bağımsız UTF-8 kodlaması.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "dataclasses modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "@dataclass dekoratörü ile veri taşıyan sınıfların otomatik üretimi.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "contextvars modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Eşzamansız görevler için bağlam yerel değişkenleri.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.8",
+      "yayim_yili": 2019,
+      "ozellikler": [
+        {
+          "ad": "Atama ifadeleri (walrus :=)",
+          "kategori": "sozdizimi",
+          "aciklama": "Koşul ve kavrama içinde değişkene atama yapıp değerini kullanma.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "Yalnızca konumsal parametreler (/)",
+          "kategori": "sozdizimi",
+          "aciklama": "İşlev imzasında / ayıracıyla anahtar sözcük olarak verilemeyen parametreler.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "f-string = kendini belgeleyen ifadeler",
+          "kategori": "sozdizimi",
+          "aciklama": "f'{x=}' ile ifade metni ve değeri birlikte yazdırılır.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 578 çalışma zamanı denetim kancaları",
+          "kategori": "diger",
+          "aciklama": "sys.addaudithook ile güvenlik olaylarını izleme altyapısı.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "Pickle protokol 5",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Bant dışı veri tamponları ve daha verimli serileştirme.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.9",
+      "yayim_yili": 2020,
+      "ozellikler": [
+        {
+          "ad": "Sözlük birleştirme ve güncelleme işleçleri (| ve |=)",
+          "kategori": "sozdizimi",
+          "aciklama": "d1 | d2 ile yeni sözlük, d1 |= d2 ile yerinde güncelleme.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "str.removeprefix() ve str.removesuffix()",
+          "kategori": "yerlesik",
+          "aciklama": "Dize başındaki veya sonundaki belirli öneki/son eki güvenle kaldırma.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "Standart koleksiyonlarda tip ipuçları",
+          "kategori": "tip",
+          "aciklama": "list[int], dict[str, int] gibi yerleşik genel tür yazımı (PEP 585).",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "Yeni PEG ayrıştırıcı",
+          "kategori": "diger",
+          "aciklama": "Daha öngörülebilir sözdizimi hataları ve esnek dil uzantıları sağlayan ayrıştırıcı.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "zoneinfo ve graphlib modülleri",
+          "kategori": "standart_kutuphane",
+          "aciklama": "IANA saat dilimi veritabanı ve grafik/topolojik sıralama desteği.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.10",
+      "yayim_yili": 2021,
+      "ozellikler": [
+        {
+          "ad": "PEP 634 yapısal kalıp eşleştirme (match/case)",
+          "kategori": "sozdizimi",
+          "aciklama": "Değer, dizi, sözlük ve sınıf kalıplarına göre dallanma.",
+          "pars_durumu": "destekleniyor"
+        },
+        {
+          "ad": "PEP 604 birleşim tipi işleci (X | Y)",
+          "kategori": "tip",
+          "aciklama": "Birleşik türleri Union[...] yerine | işleciyle yazma.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "Parantezli bağlam yöneticileri",
+          "kategori": "sozdizimi",
+          "aciklama": "with (a() as x, b() as y): biçiminde çoklu bağlam yöneticisi.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 626 kesin satır numaraları",
+          "kategori": "diger",
+          "aciklama": "Hata ayıklama ve izleme araçları için daha doğru satır eşlemesi.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 613 TypeAlias ve PEP 647 TypeGuard",
+          "kategori": "tip",
+          "aciklama": "Açık tür diğer adları ve tür daraltma işlevleri için standart yardımcılar.",
+          "pars_durumu": "planlandi"
+        }
+      ]
+    },
+    {
+      "surum": "3.11",
+      "yayim_yili": 2022,
+      "ozellikler": [
+        {
+          "ad": "PEP 657 izleme çizgisinde ince ayrıntılı hata konumu",
+          "kategori": "diger",
+          "aciklama": "Hata satırındaki tam ifade aralığını işaretleyen gelişmiş izleme çizgileri.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 654 istisna grupları ve except*",
+          "kategori": "sozdizimi",
+          "aciklama": "Aynı anda oluşan birden fazla istisnayı ExceptionGroup ile işleme.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 678 istisnalara not ekleme",
+          "kategori": "yerlesik",
+          "aciklama": "add_note() ile istisnaya ek bağlam bilgisi ekleme.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 673 Self ve PEP 646 değişken genel türler",
+          "kategori": "tip",
+          "aciklama": "Kendi sınıfına dönüşü ve çok boyutlu genel türleri ifade etme.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "tomllib modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "TOML dosyalarını okumak için salt okunur standart ayrıştırıcı.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "asyncio.TaskGroup",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Yapılandırılmış eşzamansız görev grupları ve iptal yönetimi.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.12",
+      "yayim_yili": 2023,
+      "ozellikler": [
+        {
+          "ad": "PEP 695 tür parametre sözdizimi",
+          "kategori": "tip",
+          "aciklama": "def fonk[T](x: T) -> T ve type Tip = ... ile yerel genel tür tanımı.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 701 f-string sözdiziminin biçimselleştirilmesi",
+          "kategori": "sozdizimi",
+          "aciklama": "f-string içinde iç içe tırnaklar, yorumlar ve çok satırlı ifadeler.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 684 yorumlayıcı başına ayrı GIL",
+          "kategori": "diger",
+          "aciklama": "Alt yorumlayıcıların bağımsız global kilit ile çalışabilmesi.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 701/709 kavrama iç satırına alma",
+          "kategori": "diger",
+          "aciklama": "Liste, sözlük ve küme kavramaları için optimize edilmiş çalışma zamanı.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 698 @override dekoratörü",
+          "kategori": "tip",
+          "aciklama": "Bir yöntemin üst sınıftaki yöntemi geçersiz kıldığını statik denetçiye bildirir.",
+          "pars_durumu": "planlandi"
+        }
+      ]
+    },
+    {
+      "surum": "3.13",
+      "yayim_yili": 2024,
+      "ozellikler": [
+        {
+          "ad": "Geliştirilmiş etkileşimli yorumlayıcı (REPL)",
+          "kategori": "diger",
+          "aciklama": "Renkli izleme çizgileri, çok satırlı düzenleme ve gelişmiş tamamlama.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 703 deneysel serbest iş parçacıklı CPython",
+          "kategori": "diger",
+          "aciklama": "GIL olmadan çalışan deneysel yapılandırma (-X freethreaded).",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 744 deneysel JIT derleyicisi",
+          "kategori": "diger",
+          "aciklama": "Sık çalışan bayt kodunu makine koduna çeviren deneysel JIT.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 667 locals() değişim semantiği",
+          "kategori": "yerlesik",
+          "aciklama": "İşlev kapsamında locals() artık bağımsız bir eşleme döndürür.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "copy.replace()",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Değişmez nesnelerin belirli alanları değiştirilmiş kopyasını üretir.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 594 kullanımdan kaldırılan modüllerin kaldırılması",
+          "kategori": "standart_kutuphane",
+          "aciklama": "aifc, audioop, cgi, crypt, imghdr, telnetlib vb. eski modüller kaldırıldı.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "dbm.sqlite3",
+          "kategori": "standart_kutuphane",
+          "aciklama": "SQLite tabanlı dbm arka ucu standart kütüphaneye eklenmiştir.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    },
+    {
+      "surum": "3.14",
+      "yayim_yili": 2025,
+      "ozellikler": [
+        {
+          "ad": "PEP 649 ve PEP 749 ertelenmiş açıklama değerlendirmesi",
+          "kategori": "tip",
+          "aciklama": "Tip açıklamaları gerektiğinde değerlendirilir; from __future__ import annotations gereksizleşir.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 734 concurrent.interpreters",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Bir süreç içinde birden fazla yorumlayıcıyı yönetmek için standart modül.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 750 şablon dize değişmezleri (t-string)",
+          "kategori": "sozdizimi",
+          "aciklama": "t\"...\" ile güvenli biçimlendirme ve özel şablon işleme.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 758 parantezsiz except ve except* ifadeleri",
+          "kategori": "sozdizimi",
+          "aciklama": "except ValueError as e: biçiminde parantez gerekmeden birden fazla istisna.",
+          "pars_durumu": "kismi"
+        },
+        {
+          "ad": "PEP 765 finally bloklarında akış kontrolü",
+          "kategori": "sozdizimi",
+          "aciklama": "finally içinde return/break/continue için sözdizimi uyarısı ve yasaklama eğilimi.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 784 compression.zstd",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Zstandard sıkıştırma algoritması için standart kütüphane desteği.",
+          "pars_durumu": "uyumluluk"
+        },
+        {
+          "ad": "PEP 768 güvenli harici hata ayıklayıcı arayüzü",
+          "kategori": "diger",
+          "aciklama": "sys.remote_exec ile çalışan sürece güvenli biçimde hata ayıklama kodu gönderme.",
+          "pars_durumu": "planlandi"
+        }
+      ]
+    },
+    {
+      "surum": "3.15",
+      "yayim_yili": 2026,
+      "ozellikler": [
+        {
+          "ad": "PEP 810 açık tembel içe aktarma",
+          "kategori": "sozdizimi",
+          "aciklama": "lazy import ile modüller yalnızca ilk kullanıldıklarında yüklenir.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 814 frozendict yerleşik türü",
+          "kategori": "yerlesik",
+          "aciklama": "Değiştirilemez sözlük için yerleşik frozendict türü.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 661 sentinel yerleşik türü",
+          "kategori": "yerlesik",
+          "aciklama": "Tekil ve yeniden üretilebilir benzersiz işaret değerleri üretimi.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 798 kavramalarda açma (* ve **)",
+          "kategori": "sozdizimi",
+          "aciklama": "Liste/sözlük/küme kavramalarında yineleyici ve eşleme açma desteği.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 799 ayrılmış profilleme paketi ve Tachyon",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Yüksek frekanslı istatistiksel örnekleme profilleyicisi ve profilleme paketi.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "PEP 803 serbest iş parçacıklı derlemeler için kararlı ABI",
+          "kategori": "diger",
+          "aciklama": "GIL'siz yapılarda uzantı modülleri için kararlı ikili arayüz.",
+          "pars_durumu": "planlandi"
+        },
+        {
+          "ad": "math.integer modülü",
+          "kategori": "standart_kutuphane",
+          "aciklama": "Tam sayılarla sınırlı matematik işlevleri ve sabitler.",
+          "pars_durumu": "uyumluluk"
+        }
+      ]
+    }
+  ]
+}
