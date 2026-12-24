@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -25,6 +26,29 @@ def dosya_oku(yol: str, limit: int = 9000) -> str:
     if not hedef.is_file():
         return "(dosya bulunamadı)"
     return hedef.read_text(encoding="utf-8")[:limit]
+
+
+def kaynak_baglamini_oku(dizin: str, en_fazla_dosya: int = 5,
+                         dosya_limiti: int = 5000) -> dict[str, str]:
+    kok = KOK / dizin
+    sonuc = {}
+    if not kok.exists():
+        return sonuc
+    for yol in sorted(kok.rglob("*.py"))[:en_fazla_dosya]:
+        sonuc[str(yol.relative_to(KOK))] = yol.read_text(encoding="utf-8")[:dosya_limiti]
+    return sonuc
+
+
+def depo_gecmisini_oku() -> dict[str, str]:
+    etiketler = subprocess.run(
+        ["git", "tag", "--list", "v*", "--sort=-version:refname"],
+        cwd=KOK, capture_output=True, text=True, check=False,
+    ).stdout.splitlines()
+    gecmis = subprocess.run(
+        ["git", "log", "-n", "30", "--oneline", "--decorate"],
+        cwd=KOK, capture_output=True, text=True, check=False,
+    ).stdout
+    return {"surum_etiketleri": etiketler[:20], "son_commitler": gecmis}
 
 
 def yanit_icerigi(veri: dict) -> str:
@@ -53,6 +77,10 @@ def yama_yollarini_dogrula(yama: str) -> None:
             raise ValueError(f"Güvensiz dosya yolu reddedildi: {yol}")
         if yol in KORUNAN or not yol.startswith(IZINLI_ON_EKLER):
             raise ValueError(f"İzin verilmeyen dosya değişikliği reddedildi: {yol}")
+    if not any(yol.startswith("pars/") for yol in yollar):
+        raise ValueError("Yama gerçek PARS kaynak kodunu değiştirmiyor.")
+    if not any(yol.startswith("testler/") for yol in yollar):
+        raise ValueError("Yama en az bir regresyon testi içermelidir.")
 
 
 def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
@@ -60,24 +88,15 @@ def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
     if not token:
         raise RuntimeError("GITHUB_TOKEN bulunamadı.")
 
-    kapsam = dosya_oku("dokuman/PYTHON_SOZDIZIMI_KAPSAMI.md", 11000)
-    ast_mimari = dosya_oku("dokuman/AST_MIMARISI.md", 6500)
-    tip_mimari = dosya_oku("dokuman/TIP_SISTEMI_MIMARISI.md", 4500)
-    kaynak_dosyalar = sorted(
-        str(yol.relative_to(KOK))
-        for klasor in (
-            KOK / "pars" / "cekirdek" / "sozdizimi",
-            KOK / "pars" / "cekirdek" / "anlambilim",
-        )
-        if klasor.exists()
-        for yol in klasor.rglob("*.py")
-    )
     baglam = {
         "tarama": rapor,
-        "python_syntax_scope": kapsam,
-        "ast_architecture": ast_mimari,
-        "typing_architecture": tip_mimari,
-        "parser_and_semantic_source_files": kaynak_dosyalar,
+        "python_syntax_scope": dosya_oku("dokuman/PYTHON_SOZDIZIMI_KAPSAMI.md", 11000),
+        "ast_architecture": dosya_oku("dokuman/AST_MIMARISI.md", 6500),
+        "typing_architecture": dosya_oku("dokuman/TIP_SISTEMI_MIMARISI.md", 4500),
+        "parser_source": kaynak_baglamini_oku("pars/cekirdek/sozdizimi"),
+        "semantic_source": kaynak_baglamini_oku("pars/cekirdek/anlambilim"),
+        "existing_differential_tests": dosya_oku("testler/test_ast_diferansiyel.py", 7000),
+        "repository_history": depo_gecmisini_oku(),
     }
 
     system = (
@@ -92,15 +111,17 @@ def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
         "dosyalarını ve CHANGELOG'u değiştirme."
     )
     user = (
-        "Aşağıdaki envanterden PARS'ta açık veya test bekleyen bir özelliği seç. "
-        "Kaynak kodu ve mimariyle gerçekten uyumlu, küçük bir geliştirme yap. "
+        "Aşağıdaki envanter, geçmiş sürüm etiketleri, mimari belgeler ve kaynak kodundan "
+        "PARS'ta açık veya test bekleyen bir özelliği seç. Mevcut uygulama ve geçmiş "
+        "değişikliklerle çakışmayan, küçük bir gerçek geliştirme yap. "
         "Çıktı biçimi kesinlikle şu olsun:\n"
         "FEATURE: kısa özellik adı\n"
         "SUMMARY: Türkçe tek cümle değişiklik özeti\n"
         "PATCH:\n"
         "diff --git a/... b/... ile başlayan unified diff\n"
         "Yalnızca bu biçimi döndür; Markdown kod çiti ekleme. "
-        "Yama uygulanabilir olmalı ve yeni test içermeli.\n\n"
+        "Yama uygulanabilir olmalı, pars/ altında gerçek kod değişikliği ve "
+        "testler/ altında yeni regresyon testi içermeli.\n\n"
         + json.dumps(baglam, ensure_ascii=False)
     )
     istek = json.dumps({
