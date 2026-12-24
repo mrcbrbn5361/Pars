@@ -109,6 +109,20 @@ def rapor_olustur() -> dict:
         pars_surum = "bilinmiyor"
 
     yerlesikler = sorted(dir(builtins))
+    pars_builtin_degerleri = tuple(PARS_BUILTINS.values())
+    builtin_karsilananlar = sorted(
+        ad for ad, nesne in vars(builtins).items()
+        if any(nesne is pars_nesne for pars_nesne in pars_builtin_degerleri)
+    )
+    builtin_karsilanmayanlar = sorted(
+        ad for ad in yerlesikler if ad not in builtin_karsilananlar
+    )
+    python_anahtar_sozcukleri = set(keyword.kwlist)
+    pars_anahtar_sozcukleri = set(KELIME_ESLEME.values())
+    eksik_anahtar_sozcukler = sorted(
+        ad for ad in python_anahtar_sozcukleri
+        if ad not in pars_anahtar_sozcukleri
+    )
     yerlesik_fonksiyonlar = sorted(
         ad for ad, nesne in vars(builtins).items() if inspect.isbuiltin(nesne)
     )
@@ -127,6 +141,11 @@ def rapor_olustur() -> dict:
         "pars_surumu": pars_surum,
         "yerlesik_adlar": yerlesikler,
         "yerlesik_ad_sayisi": len(yerlesikler),
+        "pars_builtin_ile_karsilanan_python_builtins": builtin_karsilananlar,
+        "pars_builtin_ile_karsilanmayan_python_builtins": builtin_karsilanmayanlar,
+        "pars_builtin_karsilanan_python_builtin_sayisi": len(builtin_karsilananlar),
+        "pars_builtin_karsilanmayan_python_builtin_sayisi": len(builtin_karsilanmayanlar),
+        "pars_eslemesi_olmayan_python_anahtar_sozcukleri": eksik_anahtar_sozcukler,
         "yerlesik_fonksiyonlar": yerlesik_fonksiyonlar,
         "yerlesik_tipler": yerlesik_tipler,
         "istisnalar": istisnalar,
