@@ -54,6 +54,7 @@ STANDART_MODULLER: Tuple[Tuple[str, str, str], ...] = (
     ('arguman',         'argüman',         'pars.standart.arguman'),
     ('deneme',          'deneme',          'pars.standart.deneme'),
     ('kopru',           'köprü',           'pars.standart.kopru'),
+    ('türkçe',          'turkce',          'pars.standart.turkce'),
 )
 
 

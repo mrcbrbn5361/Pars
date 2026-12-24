@@ -18,6 +18,8 @@ from typing import Tuple
 from .esleme import KELIME_ESLEME, METOT_ESLEME, PARS_ISTISNALAR
 from .tokenizer import tokenize
 
+_KOPRU_ILE_COZULEN_METOTLAR = frozenset(('ekle', 'sil', 'güncelle'))
+
 _ONEK_RE = re.compile(r'^([rRbBuUfF]{0,2})(.*)$', re.DOTALL)
 
 
@@ -53,11 +55,17 @@ def cevir(pars_kodu: str) -> str:
             # Örn: dosya.sil, vt.sil, kayit.geç
             # NOT: '...' (ellipsis) bir nitelik noktası değildir.
             if _nitelik_mi(tokenlar, i):
-                if (metin != 'ekle' and metin in METOT_ESLEME
+                if (metin not in _KOPRU_ILE_COZULEN_METOTLAR
+                        and metin in METOT_ESLEME
                         and _sonraki_parantez_mi(tokenlar, i)):
                     parcalar.append(METOT_ESLEME[metin])
                 else:
                     parcalar.append(metin)
+            elif (metin == 'sil'
+                  and _onceki_token_metni(tokenlar, i) in ('fonksiyon', 'def')):
+                # 'sil' surmeli anahtar kelime olarak 'del'e cevrilir;
+                # ancak fonksiyon/metot tanimide ad olarak korunur.
+                parcalar.append(metin)
             elif (metin in ('ş', 'Ş')
                   and i + 1 < len(tokenlar)
                   and tokenlar[i + 1][0] == 'STR'):
@@ -74,6 +82,14 @@ def cevir(pars_kodu: str) -> str:
             parcalar.append(metin)
 
     return ''.join(parcalar)
+
+
+def _onceki_token_metni(tokenlar, indeks: int) -> str:
+    """Verilen token'dan önceki anlamlı token'ın metnini döndürür."""
+    j = indeks - 1
+    while j >= 0 and not tokenlar[j][1].strip():
+        j -= 1
+    return tokenlar[j][1] if j >= 0 else ''
 
 
 def _sonraki_isim_mi(tokenlar, indeks: int, adlar) -> bool:

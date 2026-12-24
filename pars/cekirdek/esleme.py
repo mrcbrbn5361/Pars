@@ -8,6 +8,8 @@ Hem Türkçe karakterli hem ASCII versiyonlar desteklenir.
 from typing import Any, Dict, Optional
 import asyncio
 
+from . import turkce
+
 # ── ANAHTAR KELİME EŞLEMESİ ─────────────────────────────────────────────
 
 KELIME_ESLEME: Dict[str, str] = {
@@ -279,6 +281,18 @@ PARS_BUILTINS: Dict[str, Any] = {
     'yazdır':               repr,
     'yazdir':               repr,
 
+    # ── TÜRKÇE / UNICODE ─────────────────────────────────────────────────
+    'küçük_harf':           turkce.kucuk_harf,
+    'kucuk_harf':           turkce.kucuk_harf,
+    'büyük_harf':           turkce.buyuk_harf,
+    'buyuk_harf':           turkce.buyuk_harf,
+    'başlık_harf':          turkce.baslik_harf,
+    'baslik_harf':          turkce.baslik_harf,
+    'kimlik_doğrula':       turkce.kimlik_dogrula,
+    'kimlik_dogrula':       turkce.kimlik_dogrula,
+    'python_kimlik_doğrula': turkce.python_kimlik_dogrula,
+    'python_kimlik_dogrula': turkce.python_kimlik_dogrula,
+
     # ── İNCELEYİCİLER ─────────────────────────────────────────────────────
     'tip':                  type,
     'kimlik':               id,
@@ -425,4 +439,6 @@ METOT_ESLEME = {
     'başlıyor_mu': 'startswith', 'bitiyor_mu': 'endswith',
     'anahtarlar': 'keys', 'değerler': 'values', 'öğeler': 'items',
     'al': 'get', 'satır_oku': 'readline', 'satırları_oku': 'readlines',
+    'büyük_harf': 'upper', 'küçük_harf': 'lower',
+    'sil': 'remove', 'güncelle': 'update',
 }
