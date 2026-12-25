@@ -2,20 +2,20 @@
   "aktif_asama": "ASAMA-3",
   "aktif_gorev": null,
   "durum": "devam",
-  "guncelleme_zamani": "2026-12-25T09:41:29Z",
-  "hedef_surum": "1.0.7",
-  "mevcut_surum": "1.0.6",
+  "guncelleme_zamani": "2026-12-25T17:20:17Z",
+  "hedef_surum": "1.0.8",
+  "mevcut_surum": "1.0.7",
   "proje": "PARS",
   "sema_surumu": 1,
   "siradaki_gorev": "3.1",
   "son_calistirma": {
     "basarili": 2115,
     "basarisiz": 0,
-    "calistirma_id": "2026-12-24-02",
+    "calistirma_id": "2026-12-25-01",
     "lint": "temiz",
     "mypy": "temiz",
-    "notlar": "1.0.6 tam test koşusu ve state regresyon testleri",
+    "notlar": "v1.0.6 yayini: PyPI, GitHub Release, GitHub Pages ve CI matrisi basarili",
     "toplam": 2118,
-    "zaman": "2026-12-25T09:40:28Z"
+    "zaman": "2026-12-25T09:46:56Z"
   }
 }

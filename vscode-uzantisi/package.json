@@ -2,7 +2,7 @@
   "name": "pars-dil",
   "displayName": "PARS — Türkçe Programlama Dili",
   "description": "PARS dili sözdizimi renklendirme ve dil desteği",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "publisher": "pars-lang",
   "icon": "./icons/pars.png",
   "engines": {

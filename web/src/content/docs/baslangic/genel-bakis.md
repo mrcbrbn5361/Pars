@@ -14,7 +14,7 @@ kullanılabilir.
 - Python 3.10+ uyumluluğu ve tüm Python kütüphaneleri
 - Türkçe hata mesajları ve ipuçları
 - Etkileşimli REPL
-- 34 modüllü Türkçe standart kütüphane
+- 35 modüllü Türkçe standart kütüphane
 - `parskur` (pip yerine) ve `parspy` (python yerine)
 - 33 örnek program
 
@@ -44,4 +44,4 @@ kavramları kendi dilinde okunur. PARS bunu yaparken Python'un gücünü korur.
 
 - [İlk Program](/Pars/baslangic/ilk-program/) - ilk dosyanı çalıştır
 - [Hızlı Başlangıç](/Pars/hizli-baslangic/) - sözdizimi özeti
-- [Standart Kütüphane](/Pars/basvuru/standart-kutuphane/) - 34 Türkçe modül
+- [Standart Kütüphane](/Pars/basvuru/standart-kutuphane/) - 35 Türkçe modül

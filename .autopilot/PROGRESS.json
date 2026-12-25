@@ -1,5 +1,5 @@
 {
-  "guncelleme_zamani": "2026-12-25T09:41:58Z",
+  "guncelleme_zamani": "2026-12-25T09:46:56Z",
   "kayitlar": [
     {
       "basarili": 2109,
@@ -20,6 +20,16 @@
       "notlar": "1.0.6 tam test koşusu ve state regresyon testleri",
       "toplam": 2118,
       "zaman": "2026-12-25T09:40:28Z"
+    },
+    {
+      "basarili": 2115,
+      "basarisiz": 0,
+      "calistirma_id": "2026-12-25-01",
+      "lint": "temiz",
+      "mypy": "temiz",
+      "notlar": "v1.0.6 yayini: PyPI, GitHub Release, GitHub Pages ve CI matrisi basarili",
+      "toplam": 2118,
+      "zaman": "2026-12-25T09:46:56Z"
     }
   ],
   "ozet": {
@@ -38,8 +48,8 @@
       "ASAMA-19": "pending",
       "ASAMA-2": "passed",
       "ASAMA-20": "pending",
-      "ASAMA-21": "in_progress",
-      "ASAMA-22": "pending",
+      "ASAMA-21": "passed",
+      "ASAMA-22": "passed",
       "ASAMA-3": "pending",
       "ASAMA-4": "pending",
       "ASAMA-5": "pending",
@@ -50,29 +60,29 @@
     },
     "basarisiz_gorev": 0,
     "engelli_gorev": 0,
-    "gecen_gorev": 18,
+    "gecen_gorev": 21,
     "gorev_durum_sayilari": {
       "blocked": 0,
       "failed": 0,
       "implemented": 0,
       "in_progress": 0,
-      "passed": 18,
-      "pending": 36,
+      "passed": 21,
+      "pending": 33,
       "testing": 0
     },
-    "kayit_sayisi": 2,
+    "kayit_sayisi": 3,
     "son_calistirma": {
       "basarili": 2115,
       "basarisiz": 0,
-      "calistirma_id": "2026-12-24-02",
+      "calistirma_id": "2026-12-25-01",
       "lint": "temiz",
       "mypy": "temiz",
-      "notlar": "1.0.6 tam test koşusu ve state regresyon testleri",
+      "notlar": "v1.0.6 yayini: PyPI, GitHub Release, GitHub Pages ve CI matrisi basarili",
       "toplam": 2118,
-      "zaman": "2026-12-25T09:40:28Z"
+      "zaman": "2026-12-25T09:46:56Z"
     },
-    "son_guncelleme": "2026-12-25T09:41:58Z",
-    "tamamlanan_gorev": 18,
+    "son_guncelleme": "2026-12-25T09:46:56Z",
+    "tamamlanan_gorev": 21,
     "toplam_gorev": 54
   },
   "sema_surumu": 1

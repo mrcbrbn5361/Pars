@@ -25,8 +25,8 @@ PARS dokümantasyonunun giriş noktası. Yeni başlıyorsan önce
 ## Başvuru
 
 - [Dil Referansı](/Pars/basvuru/) - anahtar kelimeler, operatörler, yerleşikler
-- [Standart Kütüphane](/Pars/basvuru/standart-kutuphane/) - 34 modül
-- [Özellikler](/Pars/ozellikler/) - 1.0.5 yetenekleri
+- [Standart Kütüphane](/Pars/basvuru/standart-kutuphane/) - 35 modül
+- [Özellikler](/Pars/ozellikler/) - 1.0.7 yetenekleri
 
 ## Açıklamalar
 

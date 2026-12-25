@@ -1,25 +1,34 @@
 ---
 title: Standart Kütüphane
-description: PARS'ın 34 Türkçe standart modülü ve dinamik köprü.
+description: PARS'ın 35 Türkçe standart modülü ve dinamik köprü.
 ---
 
-PARS, Türkçe adlarla 34 standart modül sunar:
+PARS, Türkçe adlarla 35 standart modül sunar:
 
 `matematik`, `istatistik`, `metin`, `liste`, `koleksiyonlar`,
 `yinelenebilirler`, `fonksiyonel`, `dosya`, `yol`, `zaman`, `takvim`,
 `sistem`, `isletim`, `surec`, `iplik`, `gunluk`, `rastgele`, `sifreleme`,
 `sikistirma`, `sayi`, `kopya`, `veri`, `veri_siniflari`, `ag`, `veritabani`,
 `arguman`, `deneme`, `kopru`, `ikili_arama`, `islemci`, `karmasik`, `kesir`,
-`oncelikli_kuyruk`, `ondalik`.
+`oncelikli_kuyruk`, `ondalik`, `türkçe` (`turkce`).
+
+`türkçe` (`turkce`) modülü Türkçe/Unicode yardımcılarını sunar:
+`küçük_harf`/`kucuk_harf`, `büyük_harf`/`buyuk_harf`,
+`başlık_harf`/`baslik_harf`, `kimlik_doğrula`/`kimlik_dogrula`,
+`python_kimlik_doğrula`/`python_kimlik_dogrula`, `nfc_olmayanlar`,
+`normalizasyon_cekismeleri`, `harfler()`, `kucuk_harfler()` ve
+`buyuk_harfler()`; `lower`/`upper` köprü takma adları da bulunur.
 
 ## Örnek
 
 ```pars
 içe_aktar matematik
 içe_aktar koleksiyonlar
+içe_aktar türkçe
 
 yaz(matematik.asal_mi(97))
 yaz(koleksiyonlar.en_sik("pars gibi pars"))
+yaz(türkçe.küçük_harf("İSTANBUL"))
 ```
 
 ## Otomatik dinamik çeviri köprüsü

@@ -647,7 +647,7 @@
     },
     {
       "ad": "Aşama 21 — 1.0.6 aday sürüm",
-      "durum": "in_progress",
+      "durum": "passed",
       "gorevler": [
         {
           "ad": "Sürüm 1.0.5 → 1.0.6 geçişi ve VERSION/STATE eşlemesi",
@@ -666,9 +666,9 @@
             "dokuman/",
             "README.md"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "21.2",
-          "notlar": ""
+          "notlar": "Aday surum notlari ve dokumantasyon guncellemesi tamamlandi; CHANGELOG 1.0.6 yayinlandi."
         }
       ],
       "hedef_surum": "1.0.6",
@@ -676,7 +676,7 @@
     },
     {
       "ad": "Aşama 22 — 1.0.6 kararlı sürüm",
-      "durum": "pending",
+      "durum": "passed",
       "gorevler": [
         {
           "ad": "Son kalite kapısı ve teslim onayı",
@@ -684,27 +684,27 @@
             ".autopilot/",
             "testler/"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "22.1",
-          "notlar": ""
+          "notlar": "Son kalite kapisi: 2115 passed, 3 skipped; CI matrisi 3.10-3.15 Ubuntu/Windows basarili."
         },
         {
           "ad": "Kararlı sürüm etiketi ve yayımlama kontrolü",
           "dosyalar": [
             ".github/"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "22.2",
-          "notlar": ""
+          "notlar": "v1.0.6 etiketi itildi; PyPI pars-turkce-dil 1.0.6, GitHub Release ve GitHub Pages yayini dogrulandi."
         }
       ],
       "hedef_surum": "1.0.6",
       "id": "ASAMA-22"
     }
   ],
-  "guncelleme_zamani": "2026-12-25T09:41:28Z",
-  "hedef_surum": "1.0.7",
-  "mevcut_surum": "1.0.6",
+  "guncelleme_zamani": "2026-12-25T09:46:55Z",
+  "hedef_surum": "1.0.8",
+  "mevcut_surum": "1.0.7",
   "proje": "PARS",
   "sema_surumu": 1,
   "surum_dagitimi": [

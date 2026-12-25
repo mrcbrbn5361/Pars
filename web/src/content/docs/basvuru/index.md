@@ -11,7 +11,7 @@ yan yana verir; ASCII alternatifler (`eger`, `icin`, `degilse` …) de geçerlid
 - [Anahtar Kelimeler](anahtar-kelimeler/) - PARS ↔ Python karşılıkları
 - [Operatörler ve Değerler](operatorler/) - mantıksal, üyelik ve kimlik operatörleri, sabitler
 - [Yerleşik Fonksiyonlar](yerlesik-fonksiyonlar/) - hazır gelen fonksiyonlar
-- [Standart Kütüphane](standart-kutuphane/) - 34 Türkçe modül ve dinamik köprü
+- [Standart Kütüphane](standart-kutuphane/) - 35 Türkçe modül ve dinamik köprü
 
 ## Nasıl kullanılır
 

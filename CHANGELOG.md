@@ -4,6 +4,55 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini ve
 [Semantic Versioning](https://semver.org/lang/tr/) ilkelerini izler.
 Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md)
 
+## [1.0.7] - 2026-12-25
+
+> **Sürüm türü:** Uyumluluk doğrulama ve test sürümü; yeni dil özelliği
+> eklenmedi. `pars/__init__.py` sürümü **1.0.7**'dir. Ayrıntılı sürüm notu:
+> [`dokuman/CHANGELOG_1.0.7.md`](dokuman/CHANGELOG_1.0.7.md).
+
+### Eklenen
+
+- `testler/test_python_uyumluluk.py`: Python 3.10–3.15 uyumluluk test seti —
+  sürüm aralığı ve `requires-python` denetimi; PEP 654 (`hariç*` → `except*`,
+  çalışma zamanı 3.11+), PEP 695 (`fonksiyon f[T]`, `tip Sayi = int` AST ve
+  çalışma zamanı 3.12+), PEP 750 (`ş"..."` → `t"..."`, çalışma zamanı 3.14+,
+  öncesi derleme `SyntaxError`), PEP 758 (`hariç A, B:` → `except A, B:`;
+  parantezli biçim her sürümde, parantezsiz çalışma zamanı 3.14+) ve PEP 810
+  (`tembel içe_aktar` → `lazy import`, çalışma zamanı 3.15+) testleri; Türkçe
+  harf dönüşümleri, 58 harflik alfabe, NFC/NFD normalizasyonu, kimlik
+  doğrulama, anahtar kelime çevirisi, Türkçe dosya adı/yorum denetimi, Türkçe
+  hata mesajı ve satır sonu determinizmi testleri. Çeviri/AST testleri her
+  Python sürümünde, çalışma zamanı testleri yalnızca ilgili sürümde koşar;
+  önceki sürümlerde `pytest.skip` ile atlanır.
+- `dokuman/PARS_1.0.7_UYARLAMA_PLANI.md`: Python 3.10–3.15 çalışma zamanı
+  hedefi, doğru PEP 654/695/750/758/810 tanımları, sürüm tablosu, test ve
+  doğrulama stratejisi ile risk planı.
+- Ayrı sürüm notu dosyaları: `dokuman/CHANGELOG_1.0.0.md` …
+  `dokuman/CHANGELOG_1.0.7.md`.
+
+### Değişen
+
+- `pars/__init__.py` `__version__` **1.0.7**'ye yükseltildi.
+- `vscode-uzantisi/package.json` sürümü **1.0.7**'ye eşitlendi;
+  `.autopilot/VERSION.json`, `STATE.json` ve `ROADMAP.json` sürüm alanları
+  mevcut **1.0.7**, hedef/sonraki **1.0.8** (9-devri) olarak güncellendi.
+- Sürüm notları tek kaynağı kök `CHANGELOG.md` olarak korundu; hatalı
+  birleşik `dokuman/CHANGELOG_RELEASE.md` ve ikinci kopya
+  `dokuman/CHANGELOG.md` kaldırıldı.
+- Web sitesi sürüm etiketleri **1.0.7**'ye, standart kütüphane sayısı **35**
+  modüle güncellendi; `hakkinda.md` sürüm geçmişine 1.0.0, 1.0.6 ve 1.0.7
+  eklendi.
+
+### Bilinen sınırlar
+
+- 1.0.7'de yeni dil özelliği veya çalışma zamanı değişikliği yoktur; 1.0.6'da
+  eklenen sürüme bağlı sözdiziminin (`hariç*`, `fonksiyon f[T]`, `ş"..."`,
+  `hariç A, B:`, `tembel içe_aktar`) çalışma zamanı ilgili Python sürümüne
+  bağlıdır; `tip Sayi = int` yalnız AST/`pars --denetle` katmanındadır.
+- Uyumluluk testleri PARS çeviricisinin her PEP biçimini tüm Python
+  sürümlerinde çalıştırdığını garanti etmez; CI matrisi sistem Python
+  3.10–3.15 üzerinde koşar, Python 3.0–3.9 ortamları ayrıca doğrulanmalıdır.
+
 ## [1.0.6] - 2026-12-25
 
 > **Sürüm durumu:** 1.0.6 kararlı sürüm hazırlığı tamamlandı;

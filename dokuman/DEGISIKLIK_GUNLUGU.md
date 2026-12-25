@@ -4,6 +4,30 @@ Sürüm notlarının **tek kaynağı** depo kökündeki
 [CHANGELOG.md](../CHANGELOG.md) dosyasıdır. Bu sayfa yalnızca yönlendirme ve
 kısa özet tutar; ayrıntılı kayıtlar için kök dosyaya bakın.
 
+## 1.0.7 — 2026-12-25
+
+> Uyumluluk doğrulama ve test sürümü; yeni dil özelliği eklenmedi.
+
+- **Sürüm:** `pars/__init__.py` `__version__` **1.0.7**'ye yükseltildi;
+  `vscode-uzantisi/package.json` sürümü ve otopilot `VERSION`/`STATE`/`ROADMAP`
+  alanları mevcut **1.0.7**, hedef/sonraki **1.0.8** (9-devri) olacak şekilde
+  eşitlendi.
+- **Uyumluluk test seti:** `testler/test_python_uyumluluk.py` — Python
+  3.10–3.15 aralık denetimi, PEP 654/695/750/758/810 çeviri/AST testleri ve
+  sürüm koşullu çalışma zamanı testleri; Türkçe harf dönüşümleri, alfabe,
+  Unicode normalizasyonu, kimlik doğrulama, anahtar kelime çevirisi, dosya
+  adı/yorum, hata mesajı ve satır sonu testleri.
+- **Plan belgesi:** `dokuman/PARS_1.0.7_UYARLAMA_PLANI.md` — Python 3.10–3.15
+  çalışma zamanı hedefi, doğru PEP tanımları, sürüm tablosu, test/doğrulama
+  stratejisi ve risk planı.
+- **Sürüm notları:** ayrı dosya [CHANGELOG_1.0.7.md](CHANGELOG_1.0.7.md).
+- **Bilinen sınırlar:** yeni dil özelliği yoktur; 1.0.6'da eklenen sürüme
+  bağlı sözdiziminin çalışma zamanı ilgili Python sürümüne bağlıdır; Python
+  3.0–3.9 çalışma zamanı desteklenmez; CI matrisi Python 3.10–3.15'tir.
+
+Tam giriş: [CHANGELOG.md — [1.0.7]](../CHANGELOG.md).
+Sürüm notu: [CHANGELOG_1.0.7.md](CHANGELOG_1.0.7.md).
+
 ## 1.0.6 — 2026-12-25
 
 > Kararlı sürüm hazırlığı tamamlandı; `pars/__init__.py`, VS Code
