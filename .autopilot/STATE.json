@@ -1,12 +1,21 @@
 {
-  "aktif_asama": "ASAMA-1",
+  "aktif_asama": "ASAMA-3",
   "aktif_gorev": null,
   "durum": "devam",
-  "guncelleme_zamani": "2026-12-24T17:33:25Z",
-  "hedef_surum": "1.0.6",
-  "mevcut_surum": "1.0.5",
+  "guncelleme_zamani": "2026-12-25T09:41:29Z",
+  "hedef_surum": "1.0.7",
+  "mevcut_surum": "1.0.6",
   "proje": "PARS",
   "sema_surumu": 1,
-  "siradaki_gorev": "0.1",
-  "son_calistirma": null
+  "siradaki_gorev": "3.1",
+  "son_calistirma": {
+    "basarili": 2115,
+    "basarisiz": 0,
+    "calistirma_id": "2026-12-24-02",
+    "lint": "temiz",
+    "mypy": "temiz",
+    "notlar": "1.0.6 tam test koşusu ve state regresyon testleri",
+    "toplam": 2118,
+    "zaman": "2026-12-25T09:40:28Z"
+  }
 }

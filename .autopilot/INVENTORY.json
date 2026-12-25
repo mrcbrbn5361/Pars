@@ -1690,7 +1690,8 @@
           "aciklama": "Aynı anda oluşan birden fazla istisnayı ExceptionGroup ile işleme.",
           "ad": "PEP 654 istisna grupları ve except*",
           "kategori": "sozdizimi",
-          "pars_durumu": "planlandi"
+          "not": "Python 3.11+ çalışma zamanı; hariç* → except* çevirisi, AST’de yildizli alanı ve sürüme duyarlı test var.",
+          "pars_durumu": "destekleniyor"
         },
         {
           "aciklama": "add_note() ile istisnaya ek bağlam bilgisi ekleme.",
@@ -1723,10 +1724,11 @@
     {
       "ozellikler": [
         {
-          "aciklama": "def fonk[T](x: T) -> T ve type Tip = ... ile yerel genel tür tanımı.",
+          "aciklama": "def fonk[T](x: T) -> T biçiminde fonksiyon/sınıf tip parametresi sözdizimi.",
           "ad": "PEP 695 tür parametre sözdizimi",
           "kategori": "tip",
-          "pars_durumu": "planlandi"
+          "not": "fonksiyon f[T](...) → def f[T](...) çevirisi, AST tip parametreleri ve sürüme duyarlı test (Python 3.12+) var.",
+          "pars_durumu": "destekleniyor"
         },
         {
           "aciklama": "f-string içinde iç içe tırnaklar, yorumlar ve çok satırlı ifadeler.",
@@ -1751,6 +1753,13 @@
           "ad": "PEP 698 @override dekoratörü",
           "kategori": "tip",
           "pars_durumu": "planlandi"
+        },
+        {
+          "aciklama": "tip X = ... ile tür takma adı tanımlama.",
+          "ad": "PEP 695 type deyimi (tip X = int)",
+          "kategori": "tip",
+          "not": "Yalnız AST/denetim (TypeAlias) katmanında desteklenir; çalışma zamanı çevirisi yoktur (tip → type eşlemesi bilinçli olarak yapılmaz).",
+          "pars_durumu": "kismi"
         }
       ],
       "surum": "3.12",
@@ -1822,12 +1831,14 @@
           "aciklama": "t\"...\" ile güvenli biçimlendirme ve özel şablon işleme.",
           "ad": "PEP 750 şablon dize değişmezleri (t-string)",
           "kategori": "sozdizimi",
-          "pars_durumu": "planlandi"
+          "not": "ş\"...\" / Ş\"...\" → t\"...\" çevirisi, AST TemplateString ve sürüme duyarlı test var; çalışma zamanı 3.14+ koşullu (3.12’de skip). AST ayrıştırıcı ş önekini destekler; Python t\"...\" biçimini henüz ayrıştırmaz.",
+          "pars_durumu": "destekleniyor"
         },
         {
           "aciklama": "except ValueError as e: biçiminde parantez gerekmeden birden fazla istisna.",
           "ad": "PEP 758 parantezsiz except ve except* ifadeleri",
           "kategori": "sozdizimi",
+          "not": "hariç A, B: → except A, B: çevirisi var; çalışma zamanı 3.14+ koşullu ve sürüme duyarlı test mevcut. parse_ast parantezsiz çoklu hariç biçimini henüz ayrıştırmıyor; parantezli biçim her sürümde geçerli.",
           "pars_durumu": "kismi"
         },
         {
@@ -1858,7 +1869,8 @@
           "aciklama": "lazy import ile modüller yalnızca ilk kullanıldıklarında yüklenir.",
           "ad": "PEP 810 açık tembel içe aktarma",
           "kategori": "sozdizimi",
-          "pars_durumu": "planlandi"
+          "not": "tembel içe_aktar → lazy import çevirisi testli ve tembel değişkeni korunur; çalışma zamanı 3.15+ koşullu. parse_ast bu biçimi henüz ayrıştırmıyor.",
+          "pars_durumu": "kismi"
         },
         {
           "aciklama": "Değiştirilemez sözlük için yerleşik frozendict türü.",
@@ -2508,16 +2520,16 @@
     "metot_esleme_sayisi": 25,
     "ortalama_metot_kapsam_orani": 0.2291,
     "pars_durum_sayilari": {
-      "destekleniyor": 10,
-      "kismi": 18,
-      "planlandi": 21,
+      "destekleniyor": 13,
+      "kismi": 20,
+      "planlandi": 17,
       "uyumluluk": 41
     },
     "pars_standart_all_sayisi": 35,
     "pars_yerlesik_sayisi": 125,
     "pypi_kategori_sayisi": 15,
     "pypi_paket_sayisi": 75,
-    "python_ozellik_sayisi": 90,
+    "python_ozellik_sayisi": 91,
     "python_surum_sayisi": 16,
     "python_surumu": "3.12.10",
     "python_yerlesik_sayisi": 150,

@@ -1,10 +1,31 @@
 {
-  "guncelleme_zamani": "2026-12-24T17:33:25Z",
-  "kayitlar": [],
+  "guncelleme_zamani": "2026-12-25T09:41:58Z",
+  "kayitlar": [
+    {
+      "basarili": 2109,
+      "basarisiz": 0,
+      "calistirma_id": "2026-12-24-01",
+      "lint": "temiz",
+      "mypy": "temiz",
+      "notlar": "Tam koşu: 2109 passed, 3 skipped (sürüme duyarlı PEP 750/810/758 çalışma zamanı testleri), 0 başarısız; flake8, mypy ve --denetle temiz.",
+      "toplam": 2112,
+      "zaman": "2026-12-24T18:35:03Z"
+    },
+    {
+      "basarili": 2115,
+      "basarisiz": 0,
+      "calistirma_id": "2026-12-24-02",
+      "lint": "temiz",
+      "mypy": "temiz",
+      "notlar": "1.0.6 tam test koşusu ve state regresyon testleri",
+      "toplam": 2118,
+      "zaman": "2026-12-25T09:40:28Z"
+    }
+  ],
   "ozet": {
     "asama_durumlari": {
-      "ASAMA-0": "pending",
-      "ASAMA-1": "in_progress",
+      "ASAMA-0": "passed",
+      "ASAMA-1": "passed",
       "ASAMA-10": "pending",
       "ASAMA-11": "pending",
       "ASAMA-12": "pending",
@@ -15,9 +36,9 @@
       "ASAMA-17": "pending",
       "ASAMA-18": "pending",
       "ASAMA-19": "pending",
-      "ASAMA-2": "in_progress",
+      "ASAMA-2": "passed",
       "ASAMA-20": "pending",
-      "ASAMA-21": "pending",
+      "ASAMA-21": "in_progress",
       "ASAMA-22": "pending",
       "ASAMA-3": "pending",
       "ASAMA-4": "pending",
@@ -29,20 +50,29 @@
     },
     "basarisiz_gorev": 0,
     "engelli_gorev": 0,
-    "gecen_gorev": 0,
+    "gecen_gorev": 18,
     "gorev_durum_sayilari": {
       "blocked": 0,
       "failed": 0,
-      "implemented": 13,
+      "implemented": 0,
       "in_progress": 0,
-      "passed": 0,
-      "pending": 41,
+      "passed": 18,
+      "pending": 36,
       "testing": 0
     },
-    "kayit_sayisi": 0,
-    "son_calistirma": null,
-    "son_guncelleme": "2026-12-24T17:33:25Z",
-    "tamamlanan_gorev": 13,
+    "kayit_sayisi": 2,
+    "son_calistirma": {
+      "basarili": 2115,
+      "basarisiz": 0,
+      "calistirma_id": "2026-12-24-02",
+      "lint": "temiz",
+      "mypy": "temiz",
+      "notlar": "1.0.6 tam test koşusu ve state regresyon testleri",
+      "toplam": 2118,
+      "zaman": "2026-12-25T09:40:28Z"
+    },
+    "son_guncelleme": "2026-12-25T09:41:58Z",
+    "tamamlanan_gorev": 18,
     "toplam_gorev": 54
   },
   "sema_surumu": 1

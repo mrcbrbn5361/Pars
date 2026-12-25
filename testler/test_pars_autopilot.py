@@ -333,6 +333,43 @@ def test_kilit_bayat_devralma(tmp_path):
     assert state.kilit_al(tmp_path)['pid'] == os.getpid()
 
 
+@pytest.mark.parametrize('zaman', ['gecersiz', '', None])
+def test_kilit_bozuk_veya_bos_zaman_devralinir(tmp_path, zaman):
+    # Eski davranışta bozuk metin KilitHatasi veriyordu; düzeltme sonrası
+    # geçersiz/boş/None zaman bayat kilit sayılıp devralınmalıdır.
+    state.json_yaz('LOCK', {
+        'kilitli': True, 'pid': 999999, 'zaman': zaman,
+    }, tmp_path)
+    yeni = state.kilit_al(tmp_path)
+    assert yeni['kilitli'] is True
+    assert yeni['pid'] == os.getpid()
+    assert isinstance(yeni['zaman'], str) and yeni['zaman'].endswith('Z')
+    assert yeni['zaman'] != 'gecersiz'
+    assert state.kilit_durumu(tmp_path) == yeni
+
+
+def test_kilit_zaman_alani_eksik_devralinir(tmp_path):
+    state.json_yaz('LOCK', {'kilitli': True, 'pid': 999999}, tmp_path)
+    yeni = state.kilit_al(tmp_path)
+    assert yeni['kilitli'] is True
+    assert yeni['pid'] == os.getpid()
+    assert isinstance(yeni['zaman'], str) and yeni['zaman'].endswith('Z')
+    assert state.kilit_durumu(tmp_path) == yeni
+
+
+def test_kilit_gecerli_taze_cakisma_reddedilir(tmp_path):
+    state.kilit_al(tmp_path)
+    onceki = state.kilit_durumu(tmp_path)
+    with pytest.raises(state.KilitHatasi):
+        state.kilit_al(tmp_path)
+    assert state.kilit_durumu(tmp_path) == onceki
+    state.json_yaz('LOCK', {
+        'kilitli': True, 'pid': 999999, 'zaman': state._simdi_iso(),
+    }, tmp_path)
+    with pytest.raises(state.KilitHatasi):
+        state.kilit_al(tmp_path)
+
+
 def test_kilit_baglam_yoneticisi_birakir(tmp_path):
     with state.kilit(tmp_path) as kayit:
         assert kayit['kilitli'] is True
@@ -407,6 +444,33 @@ def test_gorev_durumu_guncelle_asama_ve_state_turetir(tmp_path):
     assert state_verisi['aktif_asama'] == 'ASAMA-B'
     assert state_verisi['aktif_gorev'] is None
     assert state_verisi['siradaki_gorev'] == '1.1'
+
+
+def test_state_guncelle_asama_0_in_progress_korunur(tmp_path):
+    roadmap = _ornek_roadmap()
+    roadmap['asamalar'][0]['id'] = 'ASAMA-0'
+    roadmap['asamalar'][1]['id'] = 'ASAMA-1'
+    state.json_yaz('ROADMAP', roadmap, tmp_path)
+    state_verisi = _ornek_state()
+    state_verisi['aktif_asama'] = 'ASAMA-0'
+    state.json_yaz('STATE', state_verisi, tmp_path)
+    # ASAMA-0 in_progress olurken ASAMA-1 pending kalır; eski sentinel hatası
+    # aktif_asama'yı yanlışlıkla ASAMA-1'e eziyordu.
+    state.gorev_durumu_guncelle('0.1', 'in_progress', dizin=tmp_path)
+    yeni_roadmap = state.json_oku('ROADMAP', tmp_path)
+    asamalar = {a['id']: a for a in yeni_roadmap['asamalar']}
+    assert asamalar['ASAMA-0']['durum'] == 'in_progress'
+    assert asamalar['ASAMA-1']['durum'] == 'pending'
+    state_verisi = state.json_oku('STATE', tmp_path)
+    assert state_verisi['aktif_asama'] == 'ASAMA-0'
+    assert state_verisi['aktif_gorev'] == '0.1'
+    assert state_verisi['siradaki_gorev'] == '0.2'
+
+    # Doğrudan _state_guncelle çağrısında da ASAMA-0 korunur.
+    roadmap['asamalar'][0]['durum'] = 'in_progress'
+    roadmap['asamalar'][1]['durum'] = 'pending'
+    state._state_guncelle(roadmap, tmp_path)
+    assert state.json_oku('STATE', tmp_path)['aktif_asama'] == 'ASAMA-0'
 
 
 def test_gorev_durumu_guncelle_idempotent_ve_not(tmp_path):

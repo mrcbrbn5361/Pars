@@ -41,7 +41,13 @@ class SahteDagitim:
         return self.direct_url
 
 
-def _durum(mevcut: str = "1.0.5", son: str | None = "1.0.6") -> guncelleme.GuncellemeDurumu:
+GUNCEL_SURUM = pars.__version__
+# Mevcut sürümden her zaman büyük, 9-devri kuralına uygun bir sonraki major.
+YENI_SURUM = f"{int(GUNCEL_SURUM.split('.')[0]) + 1}.0.0"
+
+
+def _durum(mevcut: str = GUNCEL_SURUM,
+           son: str | None = YENI_SURUM) -> guncelleme.GuncellemeDurumu:
     return guncelleme.GuncellemeDurumu(
         mevcut=mevcut,
         son=son,
@@ -219,7 +225,7 @@ class TestGuncelle:
         )
         assert kod == 0
         assert cagrilar == []
-        assert "Yeni sürüm mevcut: 1.0.6" in capsys.readouterr().out
+        assert f"Yeni sürüm mevcut: {YENI_SURUM}" in capsys.readouterr().out
 
     def test_uygulama_modu_pip_cagrisi(
         self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
@@ -303,7 +309,7 @@ class TestSurumBildirimi:
         assert komutlar.main(["--sürüm"]) is None
         cikti = capsys.readouterr().out
         assert f"PARS v{pars.__version__}" in cikti
-        assert "Yeni sürüm mevcut: 1.0.6 (güncellemek için: pars güncelle)" in cikti
+        assert f"Yeni sürüm mevcut: {YENI_SURUM} (güncellemek için: pars güncelle)" in cikti
 
     def test_env_acik_cevrimdisi_sessiz(
         self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]

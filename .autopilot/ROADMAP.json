@@ -2,7 +2,7 @@
   "asamalar": [
     {
       "ad": "Aşama 0 — Otopilot temeli ve sürüm hazırlığı",
-      "durum": "pending",
+      "durum": "passed",
       "gorevler": [
         {
           "ad": "9-devri sürüm motoru ve tek kaynak sürüm denetimi",
@@ -10,9 +10,9 @@
             "pars/__init__.py",
             "tools/pars_autopilot/versioning.py"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "0.1",
-          "notlar": "Mevcut 1.0.5, hedef 1.0.6; kural: 9-devri."
+          "notlar": "Kalite kapısı: 9-devri sürüm motoru sınır testleri eklendi (test_pars_autopilot.py)."
         },
         {
           "ad": "Atomik durum, kilit ve canlı çalışma zamanı envanteri",
@@ -22,61 +22,62 @@
             "tools/pars_autopilot/cli.py",
             ".autopilot/STATE.json"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "0.2",
-          "notlar": "Otopilot teslimi sonrası Kalite departmanı onayı beklenir. Gerçek kaynak tabanlı sayılar PYTHON_KATALOGU.json'dan alınacak."
+          "notlar": "Kalite kapısı: durum, kilit, envanter ve CLI testleri eklendi; tüm testler geçti."
         }
       ],
+      "hedef_surum": "1.0.6",
       "id": "ASAMA-0"
     },
     {
       "ad": "Aşama 1 — Türkçe alfabe ve Unicode kimlik desteği",
-      "durum": "in_progress",
+      "durum": "passed",
       "gorevler": [
         {
           "ad": "Türkçe karakter normalize yardımcıları",
           "dosyalar": [
             "pars/cekirdek/turkce.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.1",
-          "notlar": ""
+          "notlar": "Kalite kapısı: Türkçe harf dönüşümü testleri eklendi (test_turkce_dil.py)."
         },
         {
           "ad": "Unicode ve Türkçe kimlik doğrulama",
           "dosyalar": [
             "pars/cekirdek/turkce.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.2",
-          "notlar": ""
+          "notlar": "Kalite kapısı: kimlik doğrulama sınır durumları test edildi."
         },
         {
           "ad": "NFC/NFD kimlik karşılaştırması",
           "dosyalar": [
             "pars/cekirdek/turkce.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.3",
-          "notlar": ""
+          "notlar": "Kalite kapısı: NFC/NFD ve normalizasyon çakışması testleri eklendi."
         },
         {
           "ad": "Türkçe büyük/küçük ve başlık harfi dönüşümleri",
           "dosyalar": [
             "pars/cekirdek/turkce.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.4",
-          "notlar": ""
+          "notlar": "Kalite kapısı: küçük, büyük ve başlık harfi dönüşüm testleri eklendi."
         },
         {
           "ad": "Türkçe harf yardımcılarının PARS yerleşiklerine bağlanması",
           "dosyalar": [
             "pars/cekirdek/esleme.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.5",
-          "notlar": ""
+          "notlar": "Kalite kapısı: PARS yerleşik bağlaması ve çalışma zamanı testleri eklendi."
         },
         {
           "ad": "Standart türkçe modülünün kayıt ve dışa aktarımı",
@@ -84,18 +85,18 @@
             "pars/standart/__init__.py",
             "pars/cekirdek/yurutucu.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.6",
-          "notlar": ""
+          "notlar": "Kalite kapısı: standart türkçe modülü arayüz ve kayıt testleri eklendi."
         },
         {
           "ad": "Alfabe ve kimlik regresyon testleri",
           "dosyalar": [
             "testler/"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "1.7",
-          "notlar": "Kalite departmanı görevidir."
+          "notlar": "Kalite kapısı: alfabe, tokenizer ve kimlik regresyon testleri eklendi."
         },
         {
           "ad": "CPython 3.0–3.15 kaynak tabanlı API kataloğu (kimlik + sürüm matrisi + kaldırılanlar)",
@@ -103,70 +104,71 @@
             "tools/pars_autopilot/cpython_tarayici.py",
             ".autopilot/PYTHON_KATALOGU.json"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.8",
-          "notlar": "CPython resmi 16 final kaynak arşivi (3.0.1–3.15.3) indirilip güvenli çıkarıldı; RST, Grammar/Grammar|python.gram, Parser/Python.asdl ve Lib/*.py AST (regex yedeğiyle) taranarak 13.384 benzersiz API kimliği üretildi. Katalog: python -m tools.pars_autopilot katalog --tara --yaz"
+          "notlar": "Kalite kapısı: katalog doğrulama ve tarayıcı birim testleri eklendi."
         },
         {
           "ad": "PyPI canlı depo sayıları anlık görüntüsü (uyumluluk değil, envanter notu)",
           "dosyalar": [
             ".autopilot/PYTHON_KATALOGU.json"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "1.9",
-          "notlar": "https://pypi.org/ ana sayfasından canlı proje/release/dosya sayıları zaman damgasıyla katalogdaki pypi_durumu alanına kaydedildi; uyumluluk veya Python özellik toplamı değildir."
+          "notlar": "Kalite kapısı: PyPI anlık görüntüsü çevrimdışı testlerle doğrulandı."
         }
       ],
+      "hedef_surum": "1.0.6",
       "id": "ASAMA-1"
     },
     {
       "ad": "Aşama 2 — Türkçe standart modüller ve dinamik köprü",
-      "durum": "in_progress",
+      "durum": "passed",
       "gorevler": [
         {
           "ad": "35 Türkçe standart modülün çalışma zamanı kaydı",
           "dosyalar": [
             "pars/cekirdek/yurutucu.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "2.1",
-          "notlar": ""
+          "notlar": "Kalite kapısı: 35 standart modül kaydı ve tutarlılık test edildi."
         },
         {
           "ad": "pars.standart.__all__ dışa aktarma listesi",
           "dosyalar": [
             "pars/standart/__init__.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "2.2",
-          "notlar": ""
+          "notlar": "Kalite kapısı: __all__ 35 modül duman testleri güncellendi."
         },
         {
           "ad": "Otomatik dinamik Türkçe vekil köprüsü",
           "dosyalar": [
             "pars/cekirdek/dinamik_kopru.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "2.3",
-          "notlar": ""
+          "notlar": "Kalite kapısı: dinamik köprü envanter tutarlılığı test edildi."
         },
         {
           "ad": "Türkçe/İngilizce üye adı çözümleme",
           "dosyalar": [
             "pars/cekirdek/dinamik_kopru.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "2.4",
-          "notlar": ""
+          "notlar": "Kalite kapısı: Türkçe/İngilizce üye adı çözümleme testleri eklendi."
         },
         {
           "ad": "Standart modül yükleme ve çözümleme entegrasyonu",
           "dosyalar": [
             "pars/cekirdek/yurutucu.py"
           ],
-          "durum": "implemented",
+          "durum": "passed",
           "id": "2.5",
-          "notlar": ""
+          "notlar": "Kalite kapısı: standart modül yükleme ve noktalı çağrı testleri eklendi."
         },
         {
           "ad": "Standart modül ve köprü dokümantasyonu ile testleri",
@@ -174,11 +176,12 @@
             "dokuman/",
             "testler/"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "2.6",
-          "notlar": "İçerik ve Kalite departmanları görevidir."
+          "notlar": "Kalite kapısı: belge+test tamam; 35 modül ve H4–H8 sürüme duyarlı testler eklendi."
         }
       ],
+      "hedef_surum": "1.0.6",
       "id": "ASAMA-2"
     },
     {
@@ -205,6 +208,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.7",
       "id": "ASAMA-3"
     },
     {
@@ -230,6 +234,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.7",
       "id": "ASAMA-4"
     },
     {
@@ -256,6 +261,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.8",
       "id": "ASAMA-5"
     },
     {
@@ -282,6 +288,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.8",
       "id": "ASAMA-6"
     },
     {
@@ -307,6 +314,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.9",
       "id": "ASAMA-7"
     },
     {
@@ -333,6 +341,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.9",
       "id": "ASAMA-8"
     },
     {
@@ -359,6 +368,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.9",
       "id": "ASAMA-9"
     },
     {
@@ -376,6 +386,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.9",
       "id": "ASAMA-10"
     },
     {
@@ -403,6 +414,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.0",
       "id": "ASAMA-11"
     },
     {
@@ -420,6 +432,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.0",
       "id": "ASAMA-12"
     },
     {
@@ -447,6 +460,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.0",
       "id": "ASAMA-13"
     },
     {
@@ -473,6 +487,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.1",
       "id": "ASAMA-14"
     },
     {
@@ -500,6 +515,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.1",
       "id": "ASAMA-15"
     },
     {
@@ -517,6 +533,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.1",
       "id": "ASAMA-16"
     },
     {
@@ -543,6 +560,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.2",
       "id": "ASAMA-17"
     },
     {
@@ -569,6 +587,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.2",
       "id": "ASAMA-18"
     },
     {
@@ -595,6 +614,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.3",
       "id": "ASAMA-19"
     },
     {
@@ -622,11 +642,12 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.1.3",
       "id": "ASAMA-20"
     },
     {
       "ad": "Aşama 21 — 1.0.6 aday sürüm",
-      "durum": "pending",
+      "durum": "in_progress",
       "gorevler": [
         {
           "ad": "Sürüm 1.0.5 → 1.0.6 geçişi ve VERSION/STATE eşlemesi",
@@ -635,9 +656,9 @@
             ".autopilot/VERSION.json",
             ".autopilot/STATE.json"
           ],
-          "durum": "pending",
+          "durum": "passed",
           "id": "21.1",
-          "notlar": "9-devri kuralına göre son bileşen 1 artar."
+          "notlar": "Sürüm 1.0.6 geçişi ve VERSION/STATE eşlemesi tamamlandı."
         },
         {
           "ad": "Aday sürüm notları ve dokümantasyon güncellemesi",
@@ -650,6 +671,7 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.6",
       "id": "ASAMA-21"
     },
     {
@@ -676,13 +698,87 @@
           "notlar": ""
         }
       ],
+      "hedef_surum": "1.0.6",
       "id": "ASAMA-22"
     }
   ],
-  "guncelleme_zamani": "2026-12-24T17:33:25Z",
-  "hedef_surum": "1.0.6",
-  "mevcut_surum": "1.0.5",
+  "guncelleme_zamani": "2026-12-25T09:41:28Z",
+  "hedef_surum": "1.0.7",
+  "mevcut_surum": "1.0.6",
   "proje": "PARS",
   "sema_surumu": 1,
+  "surum_dagitimi": [
+    {
+      "asamalar": [
+        "ASAMA-0",
+        "ASAMA-1",
+        "ASAMA-2",
+        "ASAMA-21",
+        "ASAMA-22"
+      ],
+      "hedef": "Türkçe çekirdek, otopilot, CPython 3.0–3.15 API kataloğu, belge ve aday/kararlı 1.0.6 sürümü",
+      "surum": "1.0.6"
+    },
+    {
+      "asamalar": [
+        "ASAMA-3",
+        "ASAMA-4"
+      ],
+      "hedef": "Tokenizer/parser sağlamlaştırma ve anahtar kelime kapsamı",
+      "surum": "1.0.7"
+    },
+    {
+      "asamalar": [
+        "ASAMA-5",
+        "ASAMA-6"
+      ],
+      "hedef": "Yerleşik fonksiyonlar, veri tipleri ve metot eşlemeleri",
+      "surum": "1.0.8"
+    },
+    {
+      "asamalar": [
+        "ASAMA-7",
+        "ASAMA-8",
+        "ASAMA-9",
+        "ASAMA-10"
+      ],
+      "hedef": "İstisna hiyerarşisi, sınıf/nesne modeli, fonksiyon/dekoratör ve üreteçler",
+      "surum": "1.0.9"
+    },
+    {
+      "asamalar": [
+        "ASAMA-11",
+        "ASAMA-12",
+        "ASAMA-13"
+      ],
+      "hedef": "Eşzamansızlık, yapısal kalıp eşleştirme, tip açıklamaları ve typing",
+      "surum": "1.1.0"
+    },
+    {
+      "asamalar": [
+        "ASAMA-14",
+        "ASAMA-15",
+        "ASAMA-16"
+      ],
+      "hedef": "Standart kütüphane derinliği, harici Python paketleri ve yerel PARS paketleri",
+      "surum": "1.1.1"
+    },
+    {
+      "asamalar": [
+        "ASAMA-17",
+        "ASAMA-18"
+      ],
+      "hedef": "AST/derleyici katmanı, performans ve bellek",
+      "surum": "1.1.2"
+    },
+    {
+      "asamalar": [
+        "ASAMA-19",
+        "ASAMA-20"
+      ],
+      "hedef": "Geliştirici araçları, regresyon ve uyumluluk taraması",
+      "surum": "1.1.3"
+    }
+  ],
   "surum_kurali": "9-devri"
 }

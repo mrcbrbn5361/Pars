@@ -1,8 +1,8 @@
 {
-  "guncelleme_zamani": "2026-12-24T16:42:08Z",
-  "hedef": "1.0.6",
+  "guncelleme_zamani": "2026-12-25T09:41:21Z",
+  "hedef": "1.0.7",
   "kural": "9-devri",
-  "mevcut": "1.0.5",
+  "mevcut": "1.0.6",
   "not": "Tek kaynak pars/__init__.py; 9-devri kuralına göre son bileşen 1 artar.",
-  "sonraki": "1.0.6"
+  "sonraki": "1.0.7"
 }
