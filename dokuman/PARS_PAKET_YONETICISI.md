@@ -73,6 +73,8 @@ yaz(istek.al("https://api.ornek.com").durum_kodu)
   ([`PARS_STANDART_KUTUPHANE.md`](PARS_STANDART_KUTUPHANE.md)).
 - `parspip` / `parspy` uyumluluk takma adları çalışır
   ([`KURULUM.md`](KURULUM.md)).
-- 1.0.6 geliştirme aşamasındadır ve yayımlanmamıştır; sürüm/yayın koşulları
-  için [`PARS_SURUM_POLITIKASI.md`](PARS_SURUM_POLITIKASI.md) ve
+- Güncel sürüm **1.0.6**'dır (kararlı sürüm hazırlığı 25 Aralık 2026'da
+  tamamlandı; `21.1` sürüm geçişi `passed`; `21.2`/`22.1`/`22.2` yayın adımı
+  bekliyor); sonraki hedef **1.0.7**'dir. Yayın koşulları için
+  [`PARS_SURUM_POLITIKASI.md`](PARS_SURUM_POLITIKASI.md) ve
   [`PARS_OTOPILOT.md`](PARS_OTOPILOT.md) bakın.

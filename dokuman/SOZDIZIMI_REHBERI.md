@@ -36,9 +36,11 @@ Kurallar: [`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md); API:
 [`PARS_OTOPILOT.md`](PARS_OTOPILOT.md),
 [`PARS_YOL_HARITASI.md`](PARS_YOL_HARITASI.md),
 [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
-`değişken`, `işlev`, `döngü` anahtar kelimeleri **henüz yoktur** (1.0.6'da
-hedeflenmiyor); `ş"..."` şablon dizesi (Python 3.14+) ve `tembel içe_aktar`
-(Python 3.15+) çeviri desteği vardır.
+`değişken`, `işlev`, `döngü` anahtar kelimeleri **henüz yoktur** (1.0.6
+kapsamına alınmadı, ileride planlandı); `ş"..."` şablon dizesi (Python 3.14+),
+`hariç*` (3.11+), `fonksiyon f[T]` (3.12+), `hariç A, B:` (3.14+) ve
+`tembel içe_aktar` (3.15+) için çeviri + sürüme duyarlı test desteği vardır
+(`tip Sayi = int` yalnız AST/denetim katmanındadır).
 
 ## Koşullar
 

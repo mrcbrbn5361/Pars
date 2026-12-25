@@ -10,7 +10,7 @@ Tam politika ve yayın prosedürü:
 
 | Mevcut | Sonraki |
 | --- | --- |
-| 1.0.5 | 1.0.6 |
+| **1.0.6** | **1.0.7** |
 | 1.0.9 | **1.1.0** |
 | 1.1.9 | **1.2.0** |
 | 1.9.9 | **2.0.0** |
@@ -26,29 +26,34 @@ Tam politika ve yayın prosedürü:
 
 ## Örnek
 
-1.0.2 → 1.0.3 → … → 1.0.9 → **1.1.0** → 1.1.1 → … → 1.9.0 → 1.9.1 → … →
-1.9.9 → **2.0.0** → … → 9.9.9 → **10.0.0** → … → 99.9.9 → **100.0.0**
+1.0.2 → 1.0.3 → … → 1.0.6 → **1.0.7** → … → 1.0.9 → **1.1.0** →
+1.1.1 → … → 1.9.0 → 1.9.1 → … → 1.9.9 → **2.0.0** → … → 9.9.9 →
+**10.0.0** → … → 99.9.9 → **100.0.0**
 
 ## Uygulama
 
-- Sürümün tek kaynağı `pars/__init__.py` içindeki `__version__` değeridir.
-  Otopilot sürüm motoru: `python -m tools.pars_autopilot surum`.
-- Etiket adı: `v<surum>` (ör. `v1.0.6`). Yayımlanmış etiket taşınmaz; hata
-  varsa yeni sürüm çıkarılır.
+- Sürümün tek kaynağı `pars/__init__.py` içindeki `__version__` değeridir
+  (güncel: `1.0.6`). Otopilot sürüm motoru:
+  `python -m tools.pars_autopilot surum` → mevcut `1.0.6`, sonraki `1.0.7`.
+- Etiket adı: `v<surum>` (ör. `v1.0.6`, sonraki `v1.0.7`). Yayımlanmış etiket
+  taşınmaz; hata varsa yeni sürüm çıkarılır.
 - Her tamamlanan sürüm için `CHANGELOG.md` girişi hazırlanır; sürüm tamamlanıp
   tüm testler/CI geçtiğinde `pars/__init__.py` sürümü yükseltilir ve `v<surum>`
   etiketi itilir; `.github/workflows/yayin.yml` ile PyPI (`pars-turkce-dil`)
   ve GitHub Release (`CHANGELOG.md` gövdesi + `dist/*`),
   `.github/workflows/web.yml` ile GitHub Pages yayımlanır.
-- Kullanıcıdan **1.0.6 tamamen bitip tüm testler ve CI geçince** yayın için
-  açık yetki alınmıştır; bu, sonraki her tamamlanan sürüm için varsayılan
-  prosedürdür. Yayını yürütecek yetkili kişide push yetkisi ve
-  `secrets.PYPI_API_TOKEN` erişimi gerekir.
+- Kullanıcı **1.0.6 tamamlandığında Release + PyPI + site yayınına açık yetki**
+  vermiştir; bu, sonraki her tamamlanan sürüm için **varsayılan** prosedürdür.
+  Yayını yürütecek yetkili kişide push yetkisi ve `secrets.PYPI_API_TOKEN`
+  erişimi gerekir.
 - Eksik/kırık sürüm veya başarısız CI durumunda **yayın yapılmaz**; otopilot
-  kendi başına Release, PyPI veya `main` push'ı gerçekleştirmez (en fazla
-  durum PR'ı açar).
-- Güncel sürüm: `1.0.5` yayımlandı; `1.0.6` geliştirme aşamasında,
-  **yayımlanmadı**. `pars/__init__.py` hâlâ `1.0.5`'tir.
+  kendi başına Release, PyPI veya `main` push'ı gerçekleştirmez
+  (`.github/workflows/otopilot.yml` en fazla durum PR'ı açar).
+- Güncel durum: **1.0.6** kararlı sürüm hazırlığı tamamlandı (bitirme tarihi
+  **25 Aralık 2026**); `pars/__init__.py`, `vscode-uzantisi/package.json`,
+  `.autopilot/VERSION.json` ve `STATE`/`ROADMAP` sürüm alanları **1.0.6**
+  (sonraki hedef **1.0.7**); `21.1` sürüm geçişi `passed`; `21.2`/`22.1`/
+  `22.2` yayın adımı bekliyor.
 
 İlgili belgeler: [`PARS_SURUM_POLITIKASI.md`](PARS_SURUM_POLITIKASI.md),
 [`PARS_OTOPILOT.md`](PARS_OTOPILOT.md), [`CHANGELOG.md`](../CHANGELOG.md).

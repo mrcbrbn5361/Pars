@@ -10,7 +10,7 @@
 PARS, Python'u yeniden uygulamaz; **Python çalışma zamanı üzerine kurulu bir
 transpiler** olduğu için iki ayrı envanter vardır:
 
-1. **Öne çıkan özellik özeti (`python_surumleri.json`):** 16 sürüm / 90
+1. **Öne çıkan özellik özeti (`python_surumleri.json`):** 16 sürüm / **91**
    seçilmiş What's New özelliği ve PARS durum etiketi.
 2. **Kaynak tabanlı otoriter API kataloğu (`PYTHON_KATALOGU.json`):**
    CPython 3.0–3.15 kaynaklarından çıkarılan **13.384 benzersiz API
@@ -129,9 +129,10 @@ gelir; `builtins:exception` ve `builtins:constant` ayrı kategorilerdir.
 **sayı 73'e zorlanmamıştır**, sonuç alanında hangi tanımın eşleştiği
 açıkça yazılıdır.
 
-## 2. Öne çıkan 90 özellik (What's New özeti)
+## 2. Öne çıkan 91 özellik (What's New özeti)
 
-`python_surumleri.json` **16 sürüm / 90 özellik** içerir; kaynak
+`python_surumleri.json` **16 sürüm / 91 özellik** içerir (PEP 695 `type`
+deyimi ayrı bir `kismi` girdi olarak eklenmiştir); kaynak
 [Python What's New](https://docs.python.org/3/whatsnew/index.html) ve
 [Python Developer's Guide — Versions](https://devguide.python.org/versions/)
 sayfalarıdır. Resmî kaynaklara göre **Python 3.15 yayımlanmış bir sürümdür**:
@@ -153,15 +154,26 @@ matrisi Python 3.10–3.15 üzerinde çalışır
 | 3.8 | 2019 | 5 | 0 | 3 | 1 | 1 |
 | 3.9 | 2020 | 5 | 0 | 2 | 2 | 1 |
 | 3.10 | 2021 | 5 | 1 | 2 | 1 | 1 |
-| 3.11 | 2022 | 6 | 0 | 0 | 4 | 2 |
-| 3.12 | 2023 | 5 | 0 | 1 | 1 | 3 |
+| 3.11 | 2022 | 6 | 1 | 0 | 4 | 1 |
+| 3.12 | 2023 | 6 | 1 | 2 | 1 | 2 |
 | 3.13 | 2024 | 7 | 0 | 0 | 5 | 2 |
-| 3.14 | 2025 | 7 | 0 | 1 | 1 | 5 |
-| 3.15 | 2026 | 7 | 0 | 0 | 1 | 6 |
-| **Toplam** | | **90** | **10** | **18** | **41** | **21** |
+| 3.14 | 2025 | 7 | 1 | 1 | 1 | 4 |
+| 3.15 | 2026 | 7 | 0 | 1 | 1 | 5 |
+| **Toplam** | | **91** | **13** | **20** | **41** | **17** |
 
 Kategori dağılımı: `standart_kutuphane` 28, `sozdizimi` 22, `diger` 17,
-`yerlesik` 13, `tip` 10.
+`yerlesik` 13, `tip` 11.
+
+Güncellenen özellik durumları (`python_surumleri.json`):
+PEP 654 istisna grupları/`except*` **`destekleniyor`** (3.11+),
+PEP 695 tür parametresi sözdizimi **`destekleniyor`** (3.12+),
+PEP 695 `type` deyimi (`tip X = int`) **`kismi`** (yalnız AST/denetim;
+çalışma zamanı çevirisi yok), PEP 750 şablon dizeleri **`destekleniyor`**
+(çeviri + AST + sürüme duyarlı test; çalışma zamanı 3.14+),
+PEP 758 parantezsiz `except`/`except*` **`kismi`** (`hariç A, B:` çevirisi
+ve testi var; 3.14+; `parse_ast` henüz ayrıştırmıyor), PEP 810 açık tembel
+içe aktarma **`kismi`** (`tembel içe_aktar` çevirisi testli; 3.15+;
+`parse_ast` henüz ayrıştırmıyor).
 
 ### Durum etiketlerinin anlamı
 
@@ -170,15 +182,17 @@ Kategori dağılımı: `standart_kutuphane` 28, `sozdizimi` 22, `diger` 17,
 | `uyumluluk` | Özellik Python çalışma zamanında mevcuttur ve PARS'tan erişilebilir; PARS'ta özel Türkçe sözdizimi veya yardımcı eklenmemiştir (ör. `argparse`, `zoneinfo`, `tomllib` dinamik köprüyle). |
 | `destekleniyor` | PARS çevirici, yerleşikler veya standart modüller katmanında doğrudan karşılığı vardır (ör. `eşleş`/`kalıp`, `eşzamansız`/`bekle`, `verden`, `_` sayı ayıracı). |
 | `kismi` | Belirli biçimler veya kapsam desteklenir, bazı kenar durumlar sınırlıdır (ör. f-dizeleri, tip ipuçları, walrus `:=`, `except` biçimleri). |
-| `planlandi` | Henüz **hayata geçirilmedi**; yalnızca yol haritası/katalog kaydıdır (ör. `except*` istisna grupları, PEP 695 tür parametresi sözdizimi, PEP 810 açık tembel içe aktarma, PEP 814 `frozendict`). |
+| `planlandi` | Henüz **hayata geçirilmedi**; yalnızca yol haritası/katalog kaydıdır (ör. PEP 814 `frozendict`, PEP 661 `sentinel`, PEP 649/749 ertelenmiş açıklamalar, PEP 684 yorumlayıcı başına GIL). |
 
 > "Python 3.15 uyumluluğu" ifadesi, PARS'ın o sürümdeki tüm PEP'leri yerel
 > sözdizimle karşıladığı anlamına **gelmez**. 3.15 kataloğundaki 7 özelliğin
-> 6'sı `planlandi`, 1'i `uyumluluk` durumundadır. Ayrıca kodda çeviri/AST
-> desteği bulunan bazı biçimler (`hariç*`, `ş"..."`, `tembel içe_aktar`)
-> katalogda hâlâ `planlandi` görünebilir; bu farklar ve 1.0.6 hedefleri
-> [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md) içinde
-> belgelenmiştir.
+> 5'i `planlandi`, 1'i `kismi` (PEP 810 `tembel içe_aktar`), 1'i `uyumluluk`
+> (`math.integer`) durumundadır. Sürüme bağlı çalışma zamanı biçimleri
+> (PEP 654 3.11+, PEP 695 tür parametreleri 3.12+, PEP 750 3.14+,
+> PEP 758 3.14+, PEP 810 3.15+) çeviri/AST ve sürüme duyarlı testlerle
+> desteklenir; Python 3.12'de bu testlerden 3'ü atlanır. Ayrıntılar:
+> [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md) ve
+> [`PYTHON_SOZDIZIMI_KAPSAMI.md`](PYTHON_SOZDIZIMI_KAPSAMI.md).
 
 ## 3. PyPI canlı depo sayıları ve anlam sınırı
 
@@ -194,7 +208,7 @@ Katalogdaki `pypi_durumu` kaydı:
 
 **Anlam sınırı:** Bu sayılar PyPI **depo genelinin** canlı anlık
 görüntüsüdür. 3.0–3.15 uyumlu paket sayısı **değildir**; Python özellik
-toplamına (90'a) veya API kataloğuna (13.384'e) eklenemez ve "%X PyPI
+toplamına (91'e) veya API kataloğuna (13.384'e) eklenemez ve "%X PyPI
 uyumlu" gibi bir oran üretmek için kullanılamaz. Kullanıcının verdiği
 **978.450 / 10.641.056 / 24.120.697** değerleri daha eski bir anlık
 görüntüdür; bu belgede güncel kayıt esas alınır. PARS'ın paket yöneticisi
@@ -253,9 +267,12 @@ işlev + 21 tip). Farklı evrenlerdir; oranlar birebir karşılaştırılmaz.
   `update`'e çevrilmez; her zaman çalışma zamanı köprüsüne bırakılır
   (`liste.sil(x)` → `remove`, `sözlük.güncelle(...)` → `update`).
   `küçük_harf`/`büyük_harf` ise çevirici tarafından `lower`/`upper`'a
-  çevrilir; bu nedenle `türkçe.küçük_harf(...)` modül üyesi çağrısı
-  çalışma zamanında hata verir (bilinen sınır; `küçük_harf(...)` yerleşiği
-  veya ASCII `türkçe.kucuk_harf(...)` kullanılmalıdır).
+  çevrilir. Bu nedenle `pars.standart.turkce` modülüne `lower = kucuk_harf`
+  ve `upper = buyuk_harf` köprü takma adları eklendi (commit `ed7f87c`):
+  `türkçe.küçük_harf("İSTANBUL")` → `istanbul`,
+  `türkçe.büyük_harf("ışık")` → `IŞIK`, `türkçe.lower("İ")` → `i`,
+  `türkçe.upper("i")` → `İ`. Metin metotlarında `"I".küçük_harf()` →
+  `i` (Python `lower()` davranışı) korunur.
 - **İstisnalar:** `PARS_ISTISNALAR` 66 Türkçe adı 32 benzersiz Python
   istisna sınıfına bağlar (ör. `SıfıraBölmeHatası` → `ZeroDivisionError`,
   `DosyaBulunamadı` → `FileNotFoundError`). Katalogdaki 3.15 istisna
@@ -346,11 +363,12 @@ Bilinen sınırlar:
   68'i eşlenir; kalanlara örnek: `aiter`, `anext`, `divmod`, `hash`,
   `breakpoint`, istisna sınıflarının çoğu) Türkçe adla sunulmaz; Python
   adıyla veya dinamik köprüyle erişilebilir olabilir.
-- `planlandi` durumundaki 21 katalog özelliği ve CPython API kataloğundaki
-  13.384 kimliğin Türkçeleştirilmesi
+- 91 özellikten `planlandi` durumundaki 17 özellik ve CPython API
+  kataloğundaki 13.384 kimliğin Türkçeleştirilmesi
   [`.autopilot/ROADMAP.json`](../.autopilot/ROADMAP.json) aşamalarına göre
   yürütülür; bkz. [`PARS_YOL_HARITASI.md`](PARS_YOL_HARITASI.md) (23 aşama /
-  54 görev; 13 `implemented`, 41 `pending`) ve çok sürümlü dağıtım önerisi
+  54 görev; 17 `passed`, 37 `pending`; güncel sürüm 1.0.6, sonraki hedef
+  1.0.7) ve çok sürümlü dağıtım
   [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
 - Genel durum özeti ve kalan riskler:
   [`PARS_MEVCUT_DURUM.md`](PARS_MEVCUT_DURUM.md).

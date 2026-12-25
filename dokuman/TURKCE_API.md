@@ -1,8 +1,8 @@
 # Türkçe API Referansı
 
-> 1.0.6 yolunda **çalışma ağacında** eklenen Türkçe alfabe, harf dönüşümü ve
-> Unicode kimlik API'sinin tam referansı (sürüm hâlâ `1.0.5`; 1.0.6
-> yayımlanmadı). Kaynaklar:
+> **1.0.6**'da eklenen Türkçe alfabe, harf dönüşümü ve Unicode kimlik
+> API'sinin tam referansı (güncel sürüm `1.0.6`, sonraki hedef `1.0.7`).
+> Kaynaklar:
 > [`pars/cekirdek/turkce.py`](../pars/cekirdek/turkce.py),
 > [`pars/standart/turkce.py`](../pars/standart/turkce.py),
 > [`pars/cekirdek/esleme.py`](../pars/cekirdek/esleme.py).
@@ -54,14 +54,17 @@ turkce.normalizasyon_cekismeleri(['s\u0327', 'ş'])  # {'ş': ['ş', 'ş']}
 `pars.cekirdek.turkce` yardımcılarını standart kütüphane arayüzüyle sunar;
 `baslik` adıyla da erişilir. `__all__` dışa aktarım listesi şunları içerir:
 `kucuk_harf`, `küçük_harf`, `buyuk_harf`, `büyük_harf`, `baslik`, `başlık`,
-`harfler`, `kucuk_harfler`, `buyuk_harfler`, `kimlik_dogrula`,
-`python_kimlik_dogrula`, `nfc_olmayanlar`, `normalizasyon_cekismeleri`.
+`lower`, `upper`, `harfler`, `kucuk_harfler`, `buyuk_harfler`,
+`kimlik_dogrula`, `python_kimlik_dogrula`, `nfc_olmayanlar`,
+`normalizasyon_cekismeleri`.
 
 | Standart modül işlevi | Çekirdek karşılığı |
 | --- | --- |
 | `kucuk_harf` / `küçük_harf` | `pars.cekirdek.turkce.kucuk_harf` |
 | `buyuk_harf` / `büyük_harf` | `pars.cekirdek.turkce.buyuk_harf` |
 | `baslik` / `başlık` | `pars.cekirdek.turkce.baslik_harf` |
+| `lower` | `pars.cekirdek.turkce.kucuk_harf` (köprü takma adı) |
+| `upper` | `pars.cekirdek.turkce.buyuk_harf` (köprü takma adı) |
 | `harfler()` | `HARFLER` (58 karakter) |
 | `kucuk_harfler()` | `KUCUK_HARFLER` (29 harf) |
 | `buyuk_harfler()` | `BUYUK_HARFLER` (29 harf) |
@@ -78,18 +81,22 @@ içe_aktar türkçe
 
 yaz(türkçe.harfler())
 yaz(türkçe.başlık("istanbul ışık"))       # İstanbul Işık
+yaz(türkçe.küçük_harf("İSTANBUL"))        # istanbul
+yaz(türkçe.büyük_harf("ışık"))            # IŞIK
+yaz(türkçe.lower("İ"))                    # i
+yaz(türkçe.upper("i"))                    # İ
 yaz(türkçe.kucuk_harf("IŞIK"))            # ışık (ASCII üye adı)
 yaz(türkçe.nfc_olmayanlar(["s\u0327", "ş"]))  # [ş]
 ```
 
-> **Bilinen sınır (1.0.6 hedefi):** Noktalı Türkçe üye adları
-> `türkçe.küçük_harf(...)` ve `türkçe.büyük_harf(...)` çevirici tarafından
-> `METOT_ESLEME` üzerinden `lower`/`upper`'a çevrilir; çalışma zamanında
-> `module 'pars.standart.turkce' has no attribute 'lower'` hatası alınır.
-> Bu çağrılar için bağımsız `küçük_harf(...)` / `büyük_harf(...)`
-> yerleşiklerini, ASCII `türkçe.kucuk_harf(...)` / `türkçe.buyuk_harf(...)`
-> üyelerini veya `den_aktar türkçe içe_aktar küçük_harf` kullanımını tercih
-> edin. Düzeltme `pars/cekirdek/ceviri.py` içinde 1.0.6 hedefidir.
+> **Köprü takma adları (1.0.6 çözümü):** `METOT_ESLEME` noktalı
+> `küçük_harf`/`büyük_harf` çağrılarını `lower`/`upper`'a çevirir; bu nedenle
+> `pars/standart/turkce.py` içine `lower = kucuk_harf` ve
+> `upper = buyuk_harf` takma adları eklendi (`__all__` içinde). Böylece
+> `türkçe.küçük_harf(...)` → `türkçe.lower(...)` ve
+> `türkçe.büyük_harf(...)` → `türkçe.upper(...)` çevrilse de doğru Türkçe
+> sonucu döner. Metin metotlarında `"I".küçük_harf()` → `i` (Python
+> `lower()` davranışı) korunur.
 
 ## 3. PARS yerleşik adları (`PARS_BUILTINS`)
 
@@ -180,10 +187,10 @@ yaz(sozluk.anahtarlar())
 > duyarlılığı için **bağımsız yerleşik** `küçük_harf(...)` /
 > `büyük_harf(...)` (veya `pars.cekirdek.turkce`) kullanılmalıdır.
 > Aynı uyarı `m.büyük_harf()` → `upper()` için de geçerlidir (`i → I`
-> yerine Türkçe `i → İ`). Aynı nedenle modül üyesi
-> `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)` çağrıları da
-> `lower`/`upper`'a çevrilir; ayrıntı ve çalışan yollar için bölüm 2'deki
-> "Bilinen sınır" notuna bakın.
+> yerine Türkçe `i → İ`). Modül üyesi `türkçe.küçük_harf(...)` ve
+> `türkçe.büyük_harf(...)` çağrıları ise `lower`/`upper` köprü takma adları
+> sayesinde doğru Türkçe sonucu döner (`türkçe.küçük_harf("İSTANBUL")` →
+> `istanbul`); ayrıntı için bölüm 2'ye bakın.
 
 ```pars
 m = "IŞIK"

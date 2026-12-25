@@ -52,23 +52,29 @@ güvenlidir); `sil` ayrıca `fonksiyon`/`def` sonrası ad olarak korunur.
 ASCII yazımlar da geçerlidir. Ayrıntı:
 [`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md).
 
-**Bağlamsal ve sürüme bağlı biçimler (kodda çeviri desteği):**
+**Bağlamsal ve sürüme bağlı biçimler (1.0.6'da çeviri + AST/analiz + sürüme duyarlı test):**
 
 - `tembel içe_aktar modül` / `den_aktar modül tembel içe_aktar öge` →
   `lazy import` (Python 3.15+; `tembel` yalnız `içe_aktar` önünde yumuşak
-  anahtar kelimedir, `tembel = 10` değişkeni korunur).
-- `hariç* Hata:` → `except*` (Python 3.11+); `hariç A, B:` → `except A, B:`
-  (Python 3.14+; parantezli biçim tüm sürümlerde geçerlidir).
-- `ş"Merhaba {isim}"` / `Ş"..."` → `t"..."` (Python 3.14+ şablon dizesi);
-  AST/anlambilim destekli, uçtan uca çalışma zamanı testi 1.0.6 hedefidir.
+  anahtar kelimedir, `tembel = 10` değişkeni korunur). `test_turkce_dil.py`
+  çeviri/çalışma zamanı testleri; `parse_ast` bu biçimi henüz ayrıştırmaz.
+- `hariç* Hata:` → `except*` (Python 3.11+; PEP 654); `hariç A, B:` →
+  `except A, B:` (Python 3.14+; PEP 758; parantezli biçim tüm sürümlerde
+  geçerlidir). `parse_ast` parantezsiz çoklu `hariç` biçimini henüz
+  ayrıştırmaz.
+- `ş"Merhaba {isim}"` / `Ş"..."` → `t"..."` (Python 3.14+ şablon dizesi;
+  PEP 750); AST `ş"..."` önekini destekler, Python `t"..."` biçimini henüz
+  ayrıştırmaz; çalışma zamanı 3.14+ koşulludur.
 - `verden ifade` → `yield from ifade`.
 - `fonksiyon f[T](x: T) -> T:` → `def f[T](x: T) -> T:` (Python 3.12+ tür
-  parametreleri; çeviri geçirir, sürüme duyarlı test 1.0.6 hedefidir).
+  parametreleri; PEP 695; çeviri + AST + sürüme duyarlı test).
   `tip X = ...` tür takma adı yalnızca AST/`pars --denetle` katmanında
-  desteklenir; çalışma zamanı çeviricisinde `tip` → `type` eşlemesi yoktur.
+  desteklenir (kısmi); çalışma zamanı çeviricisinde `tip` → `type` eşlemesi
+  bilinçli olarak yoktur.
 
-Bu biçimlerin hedef sürümleri ve kabul kriterleri:
-[`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
+Bu biçimlerin ayrıntıları, sürüm koşulları ve kabul kriterleri:
+[`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md) ve
+[`PYTHON_SOZDIZIMI_KAPSAMI.md`](PYTHON_SOZDIZIMI_KAPSAMI.md).
 
 ## 3. Değişkenler, koşullar ve döngüler
 
@@ -159,11 +165,11 @@ sözlük.güncelle({"yaş": 20})  # update
 ```
 
 > **Uyarı:** `m.küçük_harf()` → Python `lower()` ve `m.büyük_harf()` →
-> Python `upper()` davranır; Türkçe `I/İ` kurallı dönüşüm için bağımsız
-> `küçük_harf(m)` / `büyük_harf(m)` yerleşiklerini kullanın. Aynı nedenle
-> `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)` modül çağrıları da
-> `lower`/`upper`'a çevrilir ve hata verir; `türkçe.kucuk_harf(...)` veya
-> bağımsız yerleşikleri kullanın (bilinen sınır, 1.0.6 hedefi).
+> Python `upper()` davranır (`"I".küçük_harf()` → `i`); Türkçe `I/İ` kurallı
+> dönüşüm için bağımsız `küçük_harf(m)` / `büyük_harf(m)` yerleşiklerini
+> kullanın. `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)` modül
+> çağrıları ise modüldeki `lower`/`upper` köprü takma adları sayesinde doğru
+> Türkçe sonucu döner (`türkçe.küçük_harf("İSTANBUL")` → `istanbul`).
 
 ## 7. Yerleşikler ve statik denetim
 
@@ -180,10 +186,11 @@ sözlük.güncelle({"yaş": 20})  # update
 - `değişken`, `işlev`, `döngü` anahtar kelimeleri **Planlandı, henüz yok**.
 - Yerel C11 derleyicisi `parsc`, bu sözdizimin yalnızca sınırlı bir alt
   kümesini destekler; bkz. [`PARSC_C11_DERLEYICI.md`](PARSC_C11_DERLEYICI.md).
-- 90 öne çıkan özellikten 21'i `planlandi`, 18'i `kismi` durumundadır;
+- 91 öne çıkan özellikten 17'si `planlandi`, 20'si `kismi` durumundadır;
   CPython 3.0–3.15 kataloğu 13.384 benzersiz kimlik içerir. Bkz.
   [`PYTHON_UYUMLULUK.md`](PYTHON_UYUMLULUK.md),
-  [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md) ve
+  [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md),
+  [`PYTHON_SOZDIZIMI_KAPSAMI.md`](PYTHON_SOZDIZIMI_KAPSAMI.md) ve
   [`PARS_YOL_HARITASI.md`](PARS_YOL_HARITASI.md).
 - Otopilot komutları ve durum dosyaları:
   [`PARS_OTOPILOT.md`](PARS_OTOPILOT.md); yayın prosedürü:

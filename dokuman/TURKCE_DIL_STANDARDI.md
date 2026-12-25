@@ -1,8 +1,8 @@
 # Türkçe Dil Standardı (Alfabe, Kimlik ve Unicode)
 
-> Bu belge PARS 1.0.6 yolunda **çalışma ağacında** hayata geçirilen Türkçe
-> alfabe ve Unicode kimlik standardını tanımlar (sürüm hâlâ `1.0.5`; 1.0.6
-> yayımlanmadı, test/CI kapısı bekleniyor). Uygulama kaynağı:
+> Bu belge **1.0.6**'da hayata geçirilen Türkçe alfabe ve Unicode kimlik
+> standardını tanımlar (güncel sürüm `1.0.6`; sonraki hedef `1.0.7`).
+> Uygulama kaynağı:
 > [`pars/cekirdek/turkce.py`](../pars/cekirdek/turkce.py) ve
 > [`pars/standart/turkce.py`](../pars/standart/turkce.py).
 > API ayrıntıları: [`TURKCE_API.md`](TURKCE_API.md); çok sürümlü uyarlama
@@ -104,11 +104,13 @@ yaz(türkçe.normalizasyon_cekismeleri(["s\u0327", "ş"]))  # {ş: [ş, ş]}
 > `başlık_harf`/`baslik_harf`, `kimlik_doğrula`/`kimlik_dogrula` ve
 > `python_kimlik_doğrula`/`python_kimlik_dogrula` adlarıdır.
 >
-> **Kullanım sınırı (1.0.6 hedefi):** `türkçe.küçük_harf(...)` ve
-> `türkçe.büyük_harf(...)` noktalı Türkçe modül çağrıları çevirici
-> tarafından `lower`/`upper`'a çevrilir (çalışma zamanı hatası). Bağımsız
-> `küçük_harf(...)`/`büyük_harf(...)` yerleşiklerini veya ASCII
-> `türkçe.kucuk_harf(...)`/`türkçe.buyuk_harf(...)` üyelerini kullanın.
+> **Köprü takma adları:** `türkçe.küçük_harf(...)` ve `türkçe.büyük_harf(...)`
+> noktalı çağrıları çevirici tarafından `lower`/`upper`'a çevrilir; modülde
+> `lower = kucuk_harf` ve `upper = buyuk_harf` takma adları tanımlıdır.
+> Bu nedenle çağrılar doğru çalışır: `türkçe.küçük_harf("İSTANBUL")` →
+> `istanbul`, `türkçe.büyük_harf("ışık")` → `IŞIK`, `türkçe.lower("İ")` → `i`,
+> `türkçe.upper("i")` → `İ`. Bağımsız `küçük_harf(...)`/`büyük_harf(...)`
+> yerleşikleri de aynı çekirdek işlevleri çağırır.
 
 ## 6. Türkçe büyük / küçük / başlık harfi kuralları
 
@@ -131,10 +133,12 @@ yaz(metin.lower())                # i̇stanbul (Python yerel kuralı: birleşik 
 yaz(küçük_harf(metin))            # istanbul (Türkçe kuralı)
 ```
 
-> **Uyarı:** `metin.küçük_harf()` metot çağrısı
-> [`METOT_ESLEME`](TURKCE_API.md) tarafından Python `lower()`'a çevrilir;
-> Türkçe `I/İ` duyarlılığı için bağımsız `küçük_harf(...)` /
-> `büyük_harf(...)` yerleşiklerini kullanın.
+> **Uyarı:** `metin.küçük_harf()` metin metodu
+> [`METOT_ESLEME`](TURKCE_API.md) tarafından Python `lower()`'a çevrilir
+> (`"I".küçük_harf()` → `i`); Türkçe `I/İ` duyarlılığı için bağımsız
+> `küçük_harf(...)` / `büyük_harf(...)` yerleşiklerini veya
+> `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)` modül çağrılarını
+> kullanın (modülde `lower`/`upper` köprü takma adları vardır).
 
 ## 7. Anahtar kelime standardı
 
@@ -161,7 +165,8 @@ güvenlidir); ASCII yazımlar da kabul edilir. Ayrıntılar:
 ### 7.2 Planlanan `değişken` / `işlev` / `döngü` çatışkısı
 
 > **Planlandı — HENÜZ YOK.** `değişken`, `işlev` ve `döngü` anahtar
-> kelimeleri 1.0.6'da **bulunmaz**. Mevcut sözdizimi `isim = ...`,
+> kelimeleri 1.0.6 itibarıyla **bulunmaz** ve 1.0.6 kapsamına alınmamıştır.
+> Mevcut sözdizimi `isim = ...`,
 > `fonksiyon ...:`, `için ... içinde ...:` biçimindedir.
 
 Bu üç kelimenin ileride anahtar kelime yapılması, mevcut PARS kodunda

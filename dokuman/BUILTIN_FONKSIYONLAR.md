@@ -86,7 +86,7 @@ envanter `.autopilot/INVENTORY.json` → `yerlesik_eslesmesi`).
 | `biçimle(...)` | `format(...)` |
 | `yazdır(x)` | `repr(x)` |
 
-## Türkçe / Unicode (1.0.6 çalışma ağacı)
+## Türkçe / Unicode (1.0.6)
 
 Türkçe harf dönüşümleri ve kimlik doğrulama için **10 yeni ad** (5 Türkçe /
 ASCII çift) `PARS_BUILTINS` içine bağlanmıştır:
@@ -115,11 +115,10 @@ yazdır(küçük_harf("I"))            # 'ı'  (yazdır = repr)
 >
 > `nfc`, `nfd`, `nfc_olmayanlar` ve `normalizasyon_cekismeleri` yerleşik
 > **değildir**; `içe_aktar türkçe` sonrası `türkçe.nfc_olmayanlar(...)` veya
-> `pars.cekirdek.turkce` üzerinden erişilir. `türkçe.modül` çağrılarında
-> bilinen bir sınır vardır: `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)`
-> çevirici tarafından `lower`/`upper`'a çevrilir; ASCII `türkçe.kucuk_harf(...)`
-> veya bağımsız yerleşikleri kullanın. Ayrıntı:
-> [`TURKCE_API.md`](TURKCE_API.md),
+> `pars.cekirdek.turkce` üzerinden erişilir. `türkçe.küçük_harf(...)` ve
+> `türkçe.büyük_harf(...)` noktalı çağrıları, modüldeki `lower`/`upper` köprü
+> takma adları sayesinde doğru çalışır (`türkçe.küçük_harf("İSTANBUL")` →
+> `istanbul`); ayrıntı: [`TURKCE_API.md`](TURKCE_API.md),
 > [`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md).
 
 ## İnceleyiciler

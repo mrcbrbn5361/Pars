@@ -1,8 +1,8 @@
 # Standart Kütüphane
 
 PARS standart kütüphanesi, Python modüllerini Türkçe sarmalayıcılarla sunar.
-1.0.6 çalışma ağacında `pars/standart/` altında **35** Türkçe modül dosyası
-bulunur (`__init__.py` dışında 35 modül; `1.0.5`'e kadar 34 idi; 35. modül
+1.0.6 ile `pars/standart/` altında **35** Türkçe modül dosyası bulunur
+(`__init__.py` dışında 35 modül; önceki sürümlerde 34 idi; 35. modül
 `türkçe`/`turkce`). `pars.standart.__all__` 35 ad dışa aktarır. Ayrıca tüm
 genel Python standart modülleri dinamik çeviri köprüsüyle erişilebilir
 (Windows'ta 169 modül); envanterde dinamik köprü için 50 Türkçe/İngilizce üye
@@ -371,6 +371,10 @@ içe_aktar türkçe
 
 yaz(türkçe.harfler())                # 58 karakter (29 küçük + 29 büyük)
 yaz(türkçe.başlık("istanbul ışık"))  # İstanbul Işık
+yaz(türkçe.küçük_harf("İSTANBUL"))   # istanbul
+yaz(türkçe.büyük_harf("ışık"))       # IŞIK
+yaz(türkçe.lower("İ"))               # i (köprü takma adı)
+yaz(türkçe.upper("i"))               # İ (köprü takma adı)
 yaz(türkçe.kucuk_harf("IŞIK"))       # ışık
 yaz(türkçe.nfc_olmayanlar(["s\u0327", "ş"]))  # [ş]
 
@@ -382,16 +386,18 @@ yaz(büyük_harf("ışık"))               # IŞIK
 ```
 
 `kucuk_harf` / `küçük_harf`, `buyuk_harf` / `büyük_harf`, `baslik` / `başlık`
-(çekirdekte `baslik_harf`), `harfler`, `kucuk_harfler`, `buyuk_harfler`,
-`kimlik_dogrula`, `python_kimlik_dogrula`, `nfc_olmayanlar`,
-`normalizasyon_cekismeleri`. `nfc` ve `nfd` yalnızca
-`pars.cekirdek.turkce` içindedir.
+(çekirdekte `baslik_harf`), `lower` / `upper` (köprü takma adları),
+`harfler`, `kucuk_harfler`, `buyuk_harfler`, `kimlik_dogrula`,
+`python_kimlik_dogrula`, `nfc_olmayanlar`, `normalizasyon_cekismeleri`.
+`nfc` ve `nfd` yalnızca `pars.cekirdek.turkce` içindedir.
 
-> **Bilinen sınır:** `türkçe.küçük_harf(...)` ve `türkçe.büyük_harf(...)`
-> noktalı çağrıları çevirici tarafından `lower`/`upper`'a çevrilir; yukarıdaki
-> gibi bağımsız `küçük_harf(...)` / `büyük_harf(...)`, ASCII
-> `türkçe.kucuk_harf(...)` / `türkçe.buyuk_harf(...)` veya `den_aktar`
-> biçimini kullanın. Ayrıntı: [`TURKCE_API.md`](TURKCE_API.md).
+> **Köprü takma adları:** Çevirici `türkçe.küçük_harf(...)` çağrısını
+> `türkçe.lower(...)`, `türkçe.büyük_harf(...)` çağrısını `türkçe.upper(...)`
+> olarak çevirir; modülde `lower = kucuk_harf` ve `upper = buyuk_harf`
+> tanımlıdır. Bu nedenle noktalı Türkçe çağrılar doğru çalışır
+> (`türkçe.küçük_harf("İSTANBUL")` → `istanbul`). Metin metotlarında
+> `"I".küçük_harf()` → `i` (Python `lower()` davranışı) korunur.
+> Ayrıntı: [`TURKCE_API.md`](TURKCE_API.md).
 
 ## kopru / köprü
 

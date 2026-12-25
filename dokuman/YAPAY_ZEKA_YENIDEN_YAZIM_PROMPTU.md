@@ -1,6 +1,6 @@
 # PARS ile Proje Geliştirme Kılavuzu ve Yapay Zekâ Promptu
 
-> **Sürüm bağlamı:** PARS 1.0.5 · Python >= 3.10 · UTF-8 · LF satır sonu
+> **Sürüm bağlamı:** PARS 1.0.6 · Python >= 3.10 · UTF-8 · LF satır sonu
 >
 > Bu belge, PARS Türkçe programlama dilini **kullanarak** yeni bir proje geliştirecek yapay zekâ araçları ve geliştiriciler için hazırlanmıştır. Hem kopyala-yapıştır bir prompt hem de adım adım kılavuz olarak kullanılabilir.
 
@@ -47,7 +47,7 @@ Aşağıdaki bloğu bir YZ kodlama aracına verin. `<...>` yer tutucularını do
 Sen PARS Türkçe programlama diliyle proje geliştiren kıdemli bir mühendissin.
 
 Ortam:
-- PARS 1.0.5 kurulu. Komutlar: pars, parskur, parspy, parskopru (Python >= 3.10).
+- PARS 1.0.6 kurulu. Komutlar: pars, parskur, parspy, parskopru (Python >= 3.10).
 - Çalışma dizini: <PROJE_DIZINI>
 - Kaynaklar: D:\Pars deposu (dokuman/SOZDIZIMI_REHBERI.md, dokuman/STANDART_KUTUPHANE.md).
 
@@ -102,7 +102,7 @@ Bu bölüm yalnızca **proje geliştirmek için gereken kadarını** anlatır. D
 | Alan | Değer | Doğrulama kaynağı |
 | --- | --- | --- |
 | Dil | PARS (Türkçe programlama dili) | README |
-| Sürüm | **1.0.5** | `pars/__init__.py` `__version__` (tek kaynak) |
+| Sürüm | **1.0.6** | `pars/__init__.py` `__version__` (tek kaynak) |
 | PyPI adı | `pars-turkce-dil` | `pyproject.toml` |
 | Python | **>= 3.10** (CI matrisi: 3.10-3.15) | `pyproject.toml`, `.github/workflows/test.yml` |
 | Kaynak uzantıları | `.pars` (birincil), `.prs` (uyumluluk), `.kolay` (eğitim) | `pars/cli/komutlar.py` |
@@ -113,7 +113,7 @@ Bu bölüm yalnızca **proje geliştirmek için gereken kadarını** anlatır. D
 `python -m pars --sürüm` gerçek çıktısı:
 
 ```text
-PARS v1.0.5
+PARS v1.0.6
 ```
 
 ### 3.2 Dil kuralları çekirdeği
@@ -185,9 +185,9 @@ den_aktar kutuphane içe_aktar bilgi
 - Alt modül aramasında kanca yalnızca **üst paket bir PARS paketiyse** devreye girer; böylece gerçek Python paketlerinin alt modülleri (ör. `pars.standart.metin`) yerel `.pars` dosyalarıyla gölgelenmez.
 - `pars yeni ... --kutuphane` iskeletinde `__init__.py` kancayı kurar, asıl kütüphane kodu `__init__.pars` içindedir.
 
-### 3.5 Standart kütüphane (34 modül)
+### 3.5 Standart kütüphane (35 modül)
 
-Kaynak: `pars/standart/` (34 modül + `__init__.py`) ve `pars/cekirdek/yurutucu.py` `STANDART_MODULLER`. Modüller ad alanında hazır gelir; ASCII görünen adlarıyla da kayıtlıdır.
+Kaynak: `pars/standart/` (35 modül + `__init__.py`) ve `pars/cekirdek/yurutucu.py` `STANDART_MODULLER`. Modüller ad alanında hazır gelir; ASCII görünen adlarıyla da kayıtlıdır.
 
 | # | Modül | Diğer ad | Tek satır görev |
 | --- | --- | --- | --- |
@@ -225,6 +225,7 @@ Kaynak: `pars/standart/` (34 modül + `__init__.py`) ve `pars/cekirdek/yurutucu.
 | 32 | `arguman` | `argüman` | argparse: komut satırı argümanları |
 | 33 | `deneme` | - | unittest tabanlı deneme çerçevesi |
 | 34 | `kopru` | `köprü` | Python kütüphanelerini PARS'a uyarlar |
+| 35 | `turkce` | `türkçe` | Türk alfabesi, harf dönüşümleri, kimlik ve NFC/NFD yardımcıları |
 
 > **Bilinen boşluk:** [STANDART_KUTUPHANE.md](STANDART_KUTUPHANE.md) içinde `ikili_arama`, `oncelikli_kuyruk`, `islemci`, `kesir`, `ondalik` ve `karmasik` için ayrı bölüm yoktur; bu altı modülde kaynak `pars/standart/<modül>.py` esastır.
 
@@ -830,7 +831,7 @@ Ağırlıklı toplam: `(doğruluk×4 + geri bildirim×3 + kapsam×2 + Türkçe×
 - **Mock/sahte başarı yasak:** Testi geçirmek için davranışı taklit etmeyin, beklenen çıktıyı sabit yazmayın.
 - **Testleri gevşetmeyin:** Başarısız testi silmek, `skip` ile gizlemek veya beklentiyi düşürmek yasak; hatayı düzeltin.
 - **Commit/push/tag yalnızca açık talimatla.** Bu görevde bile commit yapılmadı.
-- **Sürüm kuralı:** Tek kaynak `pars/__init__.py` `__version__`. Son bileşen 0-9 arasında artar; 9'dan sonra MINOR'a geçilir: `1.0.5 → 1.0.6 → ... → 1.0.9 → 1.1.0`; `1.9.9 → 2.0.0`. **`1.0.10` veya `1.10.0` diye bir sürüm yoktur** ([SURUM_POLITIKASI.md](SURUM_POLITIKASI.md)).
+- **Sürüm kuralı:** Tek kaynak `pars/__init__.py` `__version__`. Son bileşen 0-9 arasında artar; 9'dan sonra MINOR'a geçilir: `1.0.6 → 1.0.7 → ... → 1.0.9 → 1.1.0`; `1.9.9 → 2.0.0`. **`1.0.10` veya `1.10.0` diye bir sürüm yoktur** ([SURUM_POLITIKASI.md](SURUM_POLITIKASI.md)).
 - **Kodlama:** UTF-8, LF, 4 boşluk. BOM ve CRLF yazmayın.
 - **Geriye dönük uyumluluk:** `.prs` uzantısı, ASCII anahtar kelimeler ve eski/İngilizce CLI takma adları (`--version`, `--help`, `--repl`, `parspip`, `parspy`) korunur.
 - **Gizlilik:** `.opencode/` ajan tanımları ve `AGENTS.md` yalnızca yereldir; `.gitignore` değiştirilmez, bu dosyalar repoya eklenmez.

@@ -1,18 +1,20 @@
 # Python 3.0 → 3.15 Sözdizimi Kapsamı
 
-> **Belge durumu:** 1.0.6 çalışma ağacı için kapsam envanteri (sürüm hâlâ
-> `1.0.5`; 1.0.6 yayımlanmadı). Amaç, 3.0'dan 3.15'e kadar Python
-> sözdizimsel yapılarının PARS karşılıklarını ve gerçek durumlarını tek
-> yerde göstermektir. **Taban 3.10, tavan 3.15** olarak sabit kalır; bu belge
-> bir sürüm taahhüdü değil, kapsam envanteridir. Kaynak: `pars/cekirdek/`
-> (`ceviri.py`, `esleme.py`, `tokenizer.py`, `sozdizimi/`) ve `testler/`.
-> Ayrıntılı plan: [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
+> **Belge durumu:** 1.0.6 kapsam envanteri (güncel sürüm `1.0.6`, sonraki
+> hedef `1.0.7`). Amaç, 3.0'dan 3.15'e kadar Python sözdizimsel yapılarının
+> PARS karşılıklarını ve gerçek durumlarını tek yerde göstermektir. **Taban
+> 3.10, tavan 3.15** olarak sabit kalır; bu belge bir sürüm taahhüdü değil,
+> kapsam envanteridir. Kaynak: `pars/cekirdek/` (`ceviri.py`, `esleme.py`,
+> `tokenizer.py`, `sozdizimi/`), `testler/test_turkce_dil.py` ve
+> `tools/pars_autopilot/veriler/python_surumleri.json`. Ayrıntılı plan:
+> [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
 
 Durum işaretleri:
 
-- ✅ çeviri/AST desteği var ve testli (çeviri veya AST testi mevcut)
-- 🔧 çeviri/AST desteği var; uçtan uca çalışma zamanı testi yok veya
-  yalnızca belirli Python sürümünde çalışır
+- ✅ çeviri/AST desteği var, testli ve çalışma zamanı davranışı doğrulandı
+  (sürüme bağlı testler ilgili Python sürümünde çalışır, altında skip eder)
+- 🔧 çeviri/AST desteği var; uçtan uca çalışma zamanı testi yok veya yalnızca
+  belirli Python sürümünde çalışır
 - ⏳ çalıştığın Python sürümüne bağlı (PARS ek sözdizimi gerektirmez;
   özellik CPython çalışma zamanından gelir)
 - ❓ araştırılacak / eksik / yalnız kısmi
@@ -43,16 +45,16 @@ Durum işaretleri:
 | 3.10 | Parantezli `with` | `ile (...)` | ✅ |
 | 3.10 | `X \| Y` tip birleşimi | aynı | 🔧 (kismi) |
 | 3.10 | `TypeAlias` / `TypeGuard` | AST `TypeAlias` var; çalışma zamanı `tip` eşlemesi yok | ❓ / 🔧 |
-| 3.11 | `except*` (istisna grupları) | `hariç*` → `except*` | 🔧 (çeviri + AST testi var; uçtan uca test yok; `python_surumleri`: planlandi) |
-| 3.12 | Tip parametresi `def f[T]()` | `fonksiyon f[T]()` | 🔧 (çeviri `def f[T]` üretir; Python 3.12+; uçtan uca test yok) |
-| 3.12 | `type` takma adı | `tip X = int` (yalnız AST/`pars --denetle`) | ❓ (çalışma zamanı çevirisi yok) |
+| 3.11 | `except*` (istisna grupları, PEP 654) | `hariç*` → `except*` | ✅ (çeviri + AST + sürüme duyarlı test; çalışma zamanı 3.11+; `python_surumleri`: destekleniyor) |
+| 3.12 | Tip parametresi `def f[T]()` (PEP 695) | `fonksiyon f[T]()` | ✅ (çeviri + AST + sürüme duyarlı test; çalışma zamanı 3.12+; `python_surumleri`: destekleniyor) |
+| 3.12 | `type` takma adı (PEP 695) | `tip X = int` (yalnız AST/`pars --denetle`) | ❓ / kismi (çalışma zamanı çevirisi yok; `python_surumleri`: kismi) |
 | 3.12 | f-string tırnak yeniden kullanımı (PEP 701) | aynı | 🔧 |
 | 3.13 | Tip parametresi varsayılanı `[T = int]` | aynı (Python 3.13+) | ⏳ |
-| 3.14 | Şablon dizesi `t"..."` (PEP 750) | `ş"..."` / `Ş"..."` → `t"..."` | 🔧 (çeviri + AST/tip testleri var; Python 3.14+; uçtan uca test yok; katalog: planlandi) |
+| 3.14 | Şablon dizesi `t"..."` (PEP 750) | `ş"..."` / `Ş"..."` → `t"..."` | ✅ (çeviri + AST + sürüme duyarlı test; çalışma zamanı 3.14+; 3.12'de skip; `python_surumleri`: destekleniyor) |
 | 3.14 | Ertelenmiş açıklamalar (PEP 649/749) | aynı (Python 3.14+) | ⏳ |
-| 3.14 | `except A, B:` (parantezsiz, PEP 758) | `hariç A, B:` → `except A, B:` | 🔧 (çeviri var; test yok; Python 3.14+) |
+| 3.14 | `except A, B:` (parantezsiz, PEP 758) | `hariç A, B:` → `except A, B:` | ✅ (çeviri + sürüme duyarlı test; çalışma zamanı 3.14+; 3.12'de skip; `python_surumleri`: kismi; `parse_ast` parantezsiz çoklu `hariç` biçimini henüz ayrıştırmıyor) |
 | 3.14 | `finally` içinde akış denetimi (PEP 765) | aynı (Python 3.14+ uyarısı) | ⏳ |
-| 3.15 | Tembel içe aktarma (PEP 810) | `tembel içe_aktar modül` / `den_aktar modül tembel içe_aktar öge` | ✅ (çeviri; `test_ceviri.py`; yürütme 3.15+) |
+| 3.15 | Tembel içe aktarma (PEP 810) | `tembel içe_aktar modül` / `den_aktar modül tembel içe_aktar öge` | ✅ (çeviri + sürüme duyarlı test; çalışma zamanı 3.15+; 3.12'de skip; `python_surumleri`: kismi; `parse_ast` bu biçimi henüz ayrıştırmıyor) |
 | 3.15 | Kavramalarda açma (PEP 798) | aynı (Python 3.15+) | ⏳ (test yok) |
 
 ## Notlar
@@ -63,13 +65,19 @@ Durum işaretleri:
   `yaz` = `print`, `yazdır` = `repr` ayrımı korunur. Ayrıntılı çatışma
   analizi: [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
 - `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)` modül çağrıları
-  çevirici tarafından `lower`/`upper`'a çevrilir (bilinen sınır; 1.0.6
-  hedefi). ASCII `türkçe.kucuk_harf(...)` veya bağımsız
-  `küçük_harf(...)` / `büyük_harf(...)` kullanılmalıdır.
-- Çeviri/AST katmanında destek bulunup uçtan uca test edilmemiş biçimler
-  "destekleniyor" olarak değil 🔧/kismi olarak işaretlenmiştir. Katalogdaki
+  `pars/standart/turkce.py` içindeki `lower`/`upper` köprü takma adlarıyla
+  doğru çalışır (`türkçe.küçük_harf("İSTANBUL")` → `istanbul`); metin
+  metotlarında `"I".küçük_harf()` → `i` (Python `lower()` davranışı) korunur.
+- **Sürüme duyarlı testler (Python 3.12'de 3 skip):** PEP 750 `ş"..."`,
+  PEP 758 `hariç A, B:` ve PEP 810 `tembel içe_aktar` çalışma zamanı
+  testleri Python 3.12'de atlanır; ilgili sürümlerde (3.14+/3.15+) çalışır.
+  `parse_ast` sınırları: PEP 758 parantezsiz çoklu `hariç` ve PEP 810
+  `tembel içe_aktar` ayrıştırılmıyor; `ş"..."` desteklenir, `t"..."` henüz
+  ayrıştırılmıyor.
+- `python_surumleri.json` 16 sürüm / **91** özellik içerir: 13
+  `destekleniyor`, 20 `kismi`, 41 `uyumluluk`, 17 `planlandi`. Katalogdaki
   `planlandi` kayıtları ile kod farkı için
   [`PYTHON_UYUMLULUK.md`](PYTHON_UYUMLULUK.md) ve
   [`PARS_MEVCUT_DURUM.md`](PARS_MEVCUT_DURUM.md) bakın.
-- 90 öne çıkan özellikten 21'i `planlandi`, 18'i `kismi` durumundadır;
-  CPython 3.0–3.15 API kataloğu 13.384 benzersiz kimlik içerir.
+- CPython 3.0–3.15 API kataloğu 13.384 benzersiz kimlik içerir
+  (3.15'te 10.975 mevcut, 2.409 kaldırılmış).

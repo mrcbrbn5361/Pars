@@ -5,8 +5,8 @@
 > `standart_kutuphane` ve [`pars/standart/__init__.py`](../pars/standart/__init__.py)
 > üzerinden okunmuştur: **35 Türkçe standart modül**, `pars.standart.__all__`
 > dışa aktarımında **35 ad**, dinamik köprü **açık**
-> (`pars.cekirdek.dinamik_kopru`). Eski sayılar (34 modül) 1.0.5 dönemine
-> aittir; ayrıntılı üye listeleri için
+> (`pars.cekirdek.dinamik_kopru`). 35. modül 1.0.6 ile eklenmiştir; önceki
+> sürümlerde modül sayısı 34 idi. Ayrıntılı üye listeleri için
 > [`STANDART_KUTUPHANE.md`](STANDART_KUTUPHANE.md) bakın.
 
 ## 1. 35 modül (alfabetik)
@@ -26,7 +26,7 @@
 | 31 | `veri_siniflari` | 32 | `veritabani` | 33 | `yinelenebilirler` |
 | 34 | `yol` | 35 | `zaman` | | |
 
-> 1.0.6 yolunda eklenen **35. modül `türkçe`** (dosya: `pars.standart.turkce`)
+> 1.0.6 ile eklenen **35. modül `türkçe`** (dosya: `pars.standart.turkce`)
 > 29 harfli Türk alfabesi, Türkçe harf dönüşümleri ve Unicode kimlik
 > yardımcılarını sunar. API referansı: [`TURKCE_API.md`](TURKCE_API.md),
 > kurallar: [`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md).
@@ -40,7 +40,11 @@ biçimindedir. PARS kaynağında her iki yazım kabul edilir:
 içe_aktar türkçe
 yaz(türkçe.harfler())                # abcçdefgğhıijklmnoöprsştuüvyzABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ
 yaz(türkçe.başlık("istanbul ışık"))  # İstanbul Işık
-yaz(türkçe.kucuk_harf("IŞIK"))       # ışık  (ASCII üye adı)
+yaz(türkçe.küçük_harf("İSTANBUL"))   # istanbul
+yaz(türkçe.büyük_harf("ışık"))       # IŞIK
+yaz(türkçe.lower("İ"))               # i  (köprü takma adı)
+yaz(türkçe.upper("i"))               # İ  (köprü takma adı)
+yaz(türkçe.kucuk_harf("IŞIK"))       # ışık (ASCII üye adı)
 
 # ASCII içe aktarma ve içe aktarılan adla kullanım
 içe_aktar turkce olarak t2
@@ -50,16 +54,14 @@ den_aktar türkçe içe_aktar büyük_harf
 yaz(büyük_harf("ışık"))               # IŞIK
 ```
 
-> **Bilinen sınır (1.0.6 hedefi):** `türkçe.küçük_harf("IŞIK")` ve
-> `türkçe.büyük_harf("ışık")` biçimindeki **noktalı Türkçe üye çağrıları**
-> çevirici tarafından `METOT_ESLEME` üzerinden `lower`/`upper`'a çevrilir ve
-> çalışma zamanında `module 'pars.standart.turkce' has no attribute 'lower'`
-> hatası verir. Bu durumda bağımsız yerleşik `küçük_harf(...)` /
-> `büyük_harf(...)`, ASCII modül üyesi `türkçe.kucuk_harf(...)` /
-> `türkçe.buyuk_harf(...)` veya `den_aktar türkçe içe_aktar ...` kullanın.
-> Düzeltme `pars/cekirdek/ceviri.py` tarafında 1.0.6 hedefidir; ayrıntılar:
-> [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md) (H3) ve
-> [`TURKCE_API.md`](TURKCE_API.md).
+> **Köprü takma adları:** `METOT_ESLEME` noktalı `küçük_harf`/`büyük_harf`
+> çağrılarını `lower`/`upper`'a çevirir; bu nedenle modülde
+> `lower = kucuk_harf` ve `upper = buyuk_harf` takma adları tanımlıdır
+> (`pars/standart/turkce.py`, `__all__` içinde). Noktalı Türkçe çağrılar
+> `türkçe.küçük_harf("İSTANBUL")` → `istanbul` ve
+> `türkçe.büyük_harf("ışık")` → `IŞIK` doğru sonuç verir. Metin
+> metotlarında `"I".küçük_harf()` → `i` (Python `lower()` davranışı)
+> korunur. Ayrıntılar: [`TURKCE_API.md`](TURKCE_API.md).
 
 ## 2. Yükleme ve çalışma zamanı kaydı
 

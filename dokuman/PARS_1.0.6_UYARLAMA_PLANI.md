@@ -1,16 +1,19 @@
 # PARS 1.0.6 Uyarlama Planı — Python 3.0'dan 3.15'e Kademeli Türkçeleştirme
 
-> **Belge durumu:** Araştırma ve planlama belgesi. Bu belgedeki "1.0.6
-> hedefi" ve "planlandı" maddeleri **hayata geçirilmiş sayılmaz**;
-> yalnızca "tamamlandı" etiketli maddeler çalışma ağacında mevcuttur.
-> Sürüm hâlâ `1.0.5`'tir; 1.0.6 yayımlanmamıştır.
+> **Belge durumu:** Araştırma ve planlama belgesi; **1.0.6 kararlı sürüm
+> hazırlığı tamamlandı** (bitirme tarihi **25 Aralık 2026**; `pars/__init__.py`,
+> `vscode-uzantisi/package.json`, `.autopilot/VERSION.json` ve `STATE`/`ROADMAP`
+> sürüm alanları **1.0.6**). `21.1` sürüm geçişi tamamlandı; `21.2`/`22.1`/
+> `22.2` yayın adımı bekliyor. Bir sonraki hedef **1.0.7**'dir (9-devri). Bu
+> belgede "planlandı" etiketli maddeler **hayata geçirilmemiş**, "kısmi"
+> etiketli maddeler ise yalnızca belirtilen katmanda/sürümde geçerlidir.
 >
 > **Kaynaklar:** [`.autopilot/PYTHON_KATALOGU.json`](../.autopilot/PYTHON_KATALOGU.json)
 > (16 CPython arşivi, 3.0.1–3.15.3; oluşturma 2026-12-24T17:39:33Z),
 > [`.autopilot/INVENTORY.json`](../.autopilot/INVENTORY.json) (canlı tarama,
 > Python 3.12.10 / Windows), [`.autopilot/ROADMAP.json`](../.autopilot/ROADMAP.json),
 > [`tools/pars_autopilot/veriler/python_surumleri.json`](../tools/pars_autopilot/veriler/python_surumleri.json)
-> (16 sürüm / 90 öne çıkan özellik), resmî CPython What's New sayfaları ve
+> (16 sürüm / **91** öne çıkan özellik), resmî CPython What's New sayfaları ve
 > `pars/` kaynak kodu. Kaynak URL'leri [bölüm 4.3](#43-kaynaklar-ve-url-listesi)
 > içindedir.
 >
@@ -24,40 +27,40 @@
 
 ## 1. 1.0.6'da tamamen Türkçe karakterli ve tamamen Türkçe anlaşılır özellikler
 
-Bu bölüm, 1.0.6'da **çalışma ağacında hâlihazırda tamamlanmış** olan Türkçe
-çekirdek özellikler ile 1.0.6 kapsamında **hedeflenen** (henüz tamamlanmamış)
-maddeleri ayırır. Her maddede Python karşılığı, resmî kaynak, PARS adı,
-durum ve geriye uyumluluk notu verilir.
+Bu bölüm, 1.0.6'da **tamamlanmış** Türkçe çekirdek özellikler ile 1.0.6
+kapsamında hedeflenip **tamamlanma durumu** (tamamlandı / kısmi / yayın
+adımı bekliyor) belirtilen maddeleri ayırır. Her maddede Python karşılığı,
+resmî kaynak, PARS adı, durum ve geriye uyumluluk notu verilir.
 
 ### 1.1 Tamamlanan Türkçe çekirdek (çalışma ağacında mevcut)
 
 | # | Python sürümü / özellik ve resmî kaynak | PARS karşılığı (Türkçe ad / anahtar kelime) | Durum | Geriye uyumluluk notu |
 | --- | --- | --- | --- | --- |
 | 1 | Python 3.0 — Unicode tanımlayıcılar, [PEP 3131](https://peps.python.org/pep-3131/), [What's New 3.0](https://docs.python.org/3/whatsnew/3.0.html) | 29 küçük + 29 büyük Türk harfi (`KUCUK_HARFLER`, `BUYUK_HARFLER`, `HARFLER` = 58 karakter); çekirdek kimlik kümesi: ASCII harf + 29 Türkçe harf + `_`, devamında ASCII rakamlar | **tamamlandı** (`pars/cekirdek/turkce.py`) | Yeni sabitler; mevcut ASCII tanımlayıcılar aynen geçerli. `q`, `w`, `x` Türk alfabesinde yoktur ama ASCII uyumluluk için tanımlayıcı kümesindedir. |
-| 2 | Python 3.0 — `str.lower()`, `str.upper()`, `str.title()` davranışı; Türkçe `I/İ` kuralı | `küçük_harf` / `kucuk_harf` (`I→ı`, `İ→i`), `büyük_harf` / `buyuk_harf` (`i→İ`, `ı→I`), `başlık_harf` / `baslik_harf` (sözcük başı Türkçe büyük, kalanı Türkçe küçük); `türkçe` modülünde `kucuk_harf`, `buyuk_harf`, `baslik` / `başlık` | **tamamlandı** | Yeni adlar eklemelidir; mevcut `küçült`/`büyüt` metot eşlemeleri Python `lower()`/`upper()` olarak kalır. `.küçük_harf()` metodu Türkçe değil Python `lower()` davranışı verir; Türkçe kural için bağımsız `küçük_harf(...)` kullanılır. |
+| 2 | Python 3.0 — `str.lower()`, `str.upper()`, `str.title()` davranışı; Türkçe `I/İ` kuralı | `küçük_harf` / `kucuk_harf` (`I→ı`, `İ→i`), `büyük_harf` / `buyuk_harf` (`i→İ`, `ı→I`), `başlık_harf` / `baslik_harf` (sözcük başı Türkçe büyük, kalanı Türkçe küçük); `türkçe` modülünde `kucuk_harf`, `buyuk_harf`, `baslik` / `başlık`, `lower`, `upper` | **tamamlandı** | Yeni adlar eklemelidir; mevcut `küçült`/`büyüt` metot eşlemeleri Python `lower()`/`upper()` olarak kalır. `"I".küçük_harf()` metin metodu Python `lower()` davranışı (`i`) verir; Türkçe kural için bağımsız `küçük_harf(...)` veya `türkçe.küçük_harf(...)` kullanılır. Modüldeki `lower = kucuk_harf` ve `upper = buyuk_harf` köprü takma adları sayesinde `türkçe.küçük_harf("İSTANBUL")` → `istanbul`, `türkçe.lower("İ")` → `i`, `türkçe.upper("i")` → `İ` çalışır. |
 | 3 | Python 3.0 — PEP 3131 kimlik kuralı ve `str.isidentifier()` | `kimlik_dogrula` / `kimlik_doğrula` (PARS çekirdek standardı; anahtar kelime denetimi yapmaz), `python_kimlik_dogrula` / `python_kimlik_doğrula` (`str.isidentifier()`) | **tamamlandı** | PARS çekirdek kümesi Python XID kümesinden daha dardır; birleşik işaretli NFD yazım çekirdek doğrulamada reddedilir. |
 | 4 | Unicode UAX #15 / PEP 3131 — NFC/NFD normalizasyonu | `nfc`, `nfd`, `nfc_olmayanlar`, `normalizasyon_cekismeleri` (`pars.cekirdek.turkce` ve `türkçe` modülünde; PARS yerleşiği **değildir**); tokenizer birleşik işaretleri tanımlayıcı devamında kabul eder (`U+0300–U+036F` ve ilgili bloklar) | **tamamlandı** | Kullanıcı adı otomatik dönüştürülmez; çakışma **tespit edilip raporlanır** (`nfc_olmayanlar`, `normalizasyon_cekismeleri`). Kaynakta NFC yazımı esastır. |
-| 5 | PARS'a özgü (Python stdlib karşılığı yok) — 35. standart modül | `türkçe` / `turkce` modülü (`pars.standart.turkce`, `pars.standart.__all__` içinde `turkce`); `içe_aktar türkçe`, `içe_aktar turkce`, `den_aktar türkçe içe_aktar büyük_harf` | **tamamlandı** (kayıt ve dışa aktarım); **1.0.6 hedefi**: aşağıdaki modül üyesi çağrı çakışmasının giderilmesi | 35. modül olarak eklenir; mevcut 34 modül etkilenmez. `pars.standart.turkce.__all__` içinde `nfc`/`nfd` yoktur (yalnız çekirdekte). |
+| 5 | PARS'a özgü (Python stdlib karşılığı yok) — 35. standart modül | `türkçe` / `turkce` modülü (`pars.standart.turkce`, `pars.standart.__all__` içinde `turkce`); `içe_aktar türkçe`, `içe_aktar turkce`, `den_aktar türkçe içe_aktar büyük_harf`; `lower`/`upper` köprü takma adları | **tamamlandı** (kayıt, dışa aktarım ve H3 köprü düzeltmesi) | 35. modül olarak eklenir; mevcut modüller etkilenmez. `pars.standart.turkce.__all__` içinde `nfc`/`nfd` yoktur (yalnız çekirdekte); `lower`/`upper` vardır. |
 | 6 | PARS'a özgü — yeni Türkçe yerleşik ad çiftleri | `PARS_BUILTINS` içine 10 ad (5 çift): `küçük_harf`/`kucuk_harf`, `büyük_harf`/`buyuk_harf`, `başlık_harf`/`baslik_harf`, `kimlik_doğrula`/`kimlik_dogrula`, `python_kimlik_doğrula`/`python_kimlik_dogrula`; toplam **125** PARS yerleşiği | **tamamlandı** | Eklemelidir; mevcut 115 PARS yerleşiği korunur. `yaz` = `print`, `yazdır` = `repr` ayrımı değişmez. |
 | 7 | PARS'a özgü — metot eşlemesi ve çeviri istisnaları | `METOT_ESLEME` 21 → **25** kayıt: `büyük_harf`→`upper`, `küçük_harf`→`lower`, `sil`→`remove`, `güncelle`→`update`; `ekle`, `sil`, `güncelle` için çevirici yerine çalışma zamanı köprüsü (`_KOPRU_ILE_COZULEN_METOTLAR`); `fonksiyon sil(...)` / `def sil(...)` tanımında `sil` adı korunur | **tamamlandı** (`pars/cekirdek/ceviri.py`, `esleme.py`, `metot_koprusu.py`) | `sil` deyimi hâlâ `del`'dir; noktadan sonra `liste.sil(x)` çalışma zamanı köprüsüyle `remove`'a gider. `güncelle` metodu `parskur güncelle` komutundan bağımsızdır. |
-| 8 | PARS'a özgü — otopilot temeli ve 9-devri sürüm motoru | `tools/pars_autopilot/` (`versioning.py`, `state.py`, `inventory.py`, `cli.py`, `cpython_tarayici.py`, `veriler/`); `.autopilot/` 7 durum dosyası + `PYTHON_KATALOGU.json`; 23 aşama / 54 görev; günlük CLI | **tamamlandı (kod)**; ROADMAP'te `0.1` ve `0.2` hâlâ `pending` | Yeni araçlar mevcut PARS çalışma zamanını değiştirmez; otopilot yayın yapmaz. Ayrıntı: [`PARS_OTOPILOT.md`](PARS_OTOPILOT.md). |
+| 8 | PARS'a özgü — otopilot temeli ve 9-devri sürüm motoru | `tools/pars_autopilot/` (`versioning.py`, `state.py`, `inventory.py`, `cli.py`, `cpython_tarayici.py`, `veriler/`); `.autopilot/` 7 durum dosyası + `PYTHON_KATALOGU.json`; 23 aşama / 54 görev; `hedef_surum` + `surum_dagitimi`; günlük CLI; `.github/workflows/otopilot.yml` | **tamamlandı** (`18` görev `passed`: `0.1`, `0.2`, `1.1`–`1.9`, `2.1`–`2.6`, `21.1`) | Yeni araçlar mevcut PARS çalışma zamanını değiştirmez; otopilot yayın yapmaz, en fazla durum PR'ı açar. Ayrıntı: [`PARS_OTOPILOT.md`](PARS_OTOPILOT.md). |
 | 9 | CPython 3.0–3.15 kaynak kataloğu ve PyPI anlık görüntüsü | 16 arşiv (3.0.1–3.15.3; 367.950.866 bayt), **13.384** benzersiz kimlik, 3.15'te **10.975** mevcut, **2.409** kaldırılmış; 3.15 `builtins` **73** doğrulaması; PyPI 979.172 / 10.650.254 / 24.146.212 (depo geneli) | **tamamlandı** | Katalog bir envanterdir; PyPI sayıları 3.0–3.15 uyumlu paket sayısı değildir, Python özellik toplamına eklenemez. |
 | 10 | Belgeler | Bu belge seti: Türkçe dil standardı, Türkçe API, standart kütüphane (35 modül), Python uyumluluk, sürüm politikası, otopilot, yol haritası, uyarlama planı ve değişiklik günlüğü | **tamamlandı** (bu güncelleme) | Eski modül/görev/özellik sayıları güncellendi; güncel sayılar envanter ve katalogdan doğrulandı. |
 
-### 1.2 1.0.6 hedefi (henüz tamamlanmadı)
+### 1.2 1.0.6 hedefleri — tamamlanma durumu
 
-| # | Hedef | Neden / mevcut durum | Durum | Geriye uyumluluk notu |
-| --- | --- | --- | --- | --- |
-| H1 | `1.7` alfabe ve kimlik regresyon testleri | ROADMAP görevi `pending`; Kalite departmanı görevi. 29+29 harf, `küçük_harf`/`büyük_harf`/`başlık_harf`, `kimlik_dogrula`, NFC/NFD, tokenizer birleşik işaret ve `türkçe` modülü için testler gerekli | **1.0.6 hedefi** | Test eklemelidir; çalışma zamanı davranışını değiştirmez. |
-| H2 | `2.6` standart modül ve köprü dokümantasyonu + testleri | Dokümantasyon bu güncellemeyle büyük ölçüde tamamlandı; testler `pending` | **1.0.6 hedefi** | — |
-| H3 | `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)` modül üyesi çağrısındaki çakışmayı gidermek | Çevirici, noktadan sonra gelen `küçük_harf`/`büyük_harf` çağrılarını `METOT_ESLEME` üzerinden `lower`/`upper`'a çevirir; `türkçe.küçük_harf("IŞIK")` çalışma zamanında `module 'pars.standart.turkce' has no attribute 'lower'` hatası verir (bu belge hazırlanırken doğrulandı). ASCII `türkçe.kucuk_harf` ve `den_aktar` çalışır | **1.0.6 hedefi** (kritik) | Düzeltme ya modül niteliklerinde çeviri istisnası ya da `METOT_ESLEME`/köprü kapsamının ayrıştırılmasıyla yapılmalı; çalışan `küçük_harf(...)` yerleşiği ve metot eşlemeleri bozulmamalı. |
-| H4 | `hariç*` (PEP 654, Python 3.11) uçtan uca doğrulama | `ceviri.py` `hariç*` → `except*` çevirisi ve `test_ceviri.py` testi var; AST'de `yildizli` alanı ve anlambilim kuralları var; uçtan uca çalışma zamanı testi yok. Katalogda ilgili özellik hâlâ `planlandi` | **1.0.6 hedefi** | Yalnız Python 3.11+ çalışma zamanında geçerli; eski sürümlerde Python `SyntaxError` verir. Katalog durumu sahibi tarafından güncellenmeli. |
-| H5 | PEP 695 tür parametreleri (Python 3.12): `fonksiyon f[T](x: T) -> T:` | `ceviri.py` çıktısı `def f[T](x: T) -> T:` olur (doğrulandı); AST'de `TipParametresi`/`TypeAlias` var. Çalışma zamanı 3.12+ gerektirir; CI 3.10–3.15 matrisli olduğundan sürüme duyarlı test gerekir. `tip Sayi = int` tür takma adı yalnız AST/denetim katmanında çalışır; çalışma zamanı çeviricisinde `tip` → `type` eşlemesi yoktur | **1.0.6 hedefi** | `tip` bir yerleşik ad (`type`) olarak da kullanıldığı için çalışma zamanı eşlemesi bağlam duyarlı olmalı; kırıcı olmamalı. |
-| H6 | PEP 750 şablon dizeleri (Python 3.14): `ş"..."` / `Ş"..."` → `t"..."` | `ceviri.py` öneki `t`'ye çevirir; parser/anlambilim/tip testlerinde `ş"Merhaba {isim}"` geçer; çalışma zamanı 3.14+; uçtan uca test yok. Katalogda `planlandi` | **1.0.6 hedefi** | 3.14 öncesi çalışma zamanında `SyntaxError`; mevcut `f"..."` davranışı değişmez. |
-| H7 | PEP 810 açık tembel içe aktarma (Python 3.15): `tembel içe_aktar modül`, `den_aktar modül tembel içe_aktar öge` | `ceviri.py` `tembel` kelimesini yalnız `içe_aktar` önünde `lazy`'ye çevirir; `test_ceviri.py` testleri var (`tembel = 10` değişkeni korunur). Çalışma zamanı 3.15+; uçtan uca test yok. Katalogda `planlandi` | **1.0.6 hedefi** | Yumuşak anahtar kelimedir; `tembel` adlı değişken kullanımı korunur. 3.15 öncesi çalışma zamanında `SyntaxError`. |
-| H8 | PEP 758 parantezsiz `except` (Python 3.14): `hariç A, B:` | `ceviri.py` `hariç A, B:` → `except A, B:` üretir (doğrulandı); çalışma zamanı 3.14+; test bulunamadı | **1.0.6 hedefi** | 3.14 öncesi çalışma zamanında `SyntaxError`; parantezli `hariç (A, B):` her sürümde geçerli kalır. |
-| H9 | Otopilot kayıt doğrulaması: `0.1` ve `0.2` | Kod mevcut; ROADMAP'te `pending`. Kalite onayı sonrası `gorev 0.1 implemented` / `gorev 0.2 implemented` ve `kontrol` temizliği | **1.0.6 hedefi** | Yalnız durum kaydı; çalışma zamanı davranışı değişmez. |
-| H10 | Test, CI ve sürüm kapısı | Tam test koşusu, CI (Ubuntu/Windows, Python 3.10–3.15, `flake8`, `mypy`, `pars --denetle`, `%84` kapsam), `pars/__init__.py` → `1.0.6`, `VERSION.json` eşlemesi, `v1.0.6` etiketi ve onaylı yayın | **1.0.6 hedefi** | Sürüm yükseltmesi bu belge güncellemesinin kapsamı dışındadır; tüm kapılar geçmeden yayın yapılmaz. |
+| # | Hedef | Durum / yapılan | Geriye uyumluluk notu |
+| --- | --- | --- | --- |
+| H1 | `1.7` alfabe ve kimlik regresyon testleri | **tamamlandı** (`passed`): `test_turkce_dil.py` 29+29 harf, harf dönüşümleri, `kimlik_dogrula`, NFC/NFD, tokenizer birleşik işaret ve `türkçe` modülü testleri | Test eklemelidir; çalışma zamanı davranışını değiştirmez. |
+| H2 | `2.6` standart modül ve köprü dokümantasyonu + testleri | **tamamlandı** (`passed`): dokümanlar + `test_standart_duman.py` (35 modül) | — |
+| H3 | `türkçe.küçük_harf(...)` / `türkçe.büyük_harf(...)` modül çağrısı çakışması | **tamamlandı** (commit `ed7f87c`): `pars/standart/turkce.py` içine `lower = kucuk_harf`, `upper = buyuk_harf` köprü takma adları eklendi; `türkçe.küçük_harf("İSTANBUL")` → `istanbul`, `türkçe.büyük_harf("ışık")` → `IŞIK`, `türkçe.lower("İ")` → `i`, `türkçe.upper("i")` → `İ`; `"I".küçük_harf()` → `i` korunur | Çalışan `küçük_harf(...)` yerleşiği ve metin metodu eşlemeleri bozulmadı; regresyon testleri `test_turkce_dil.py` içinde. |
+| H4 | `hariç*` (PEP 654, Python 3.11+) | **tamamlandı**: çeviri + AST + `test_turkce_dil.py` sürüme duyarlı çalışma zamanı testi; `python_surumleri` durumu `destekleniyor` | Python 3.11+ çalışma zamanı; altında Python `SyntaxError` verir. |
+| H5 | PEP 695 (Python 3.12+): `fonksiyon f[T](x: T) -> T:` ve `tip Sayi = int` | **kısmi**: `fonksiyon f[T]` çeviri + AST + sürüme duyarlı test ile `destekleniyor`; `tip Sayi = int` yalnız AST/denetim katmanında (`TypeAlias`), çalışma zamanı çevirisi yok → `kismi` | `tip` bir yerleşik ad (`type`) olarak kullanılabildiği için çalışma zamanı eşlemesi bilinçli olarak yapılmaz; `fonksiyon f[T]` 3.12+ gerektirir. |
+| H6 | PEP 750 şablon dizeleri (Python 3.14+): `ş"..."` / `Ş"..."` → `t"..."` | **tamamlandı (çeviri/AST/test)**: `test_turkce_dil.py` sürüme duyarlı test; `python_surumleri`: `destekleniyor`; Python 3.12'de çalışma zamanı testi skip | 3.14 öncesi çalışma zamanında `SyntaxError`; mevcut `f"..."` davranışı değişmez. `parse_ast` `ş"..."` önekini ayrıştırır, Python `t"..."` biçimini henüz ayrıştırmaz. |
+| H7 | PEP 810 açık tembel içe aktarma (Python 3.15+): `tembel içe_aktar ...` | **kısmi**: çeviri (`tembel` yumuşak anahtar kelimesi, `tembel = 10` korunur) + sürüme duyarlı test var; `python_surumleri`: `kismi`; Python 3.12'de çalışma zamanı testi skip; `parse_ast` bu biçimi henüz ayrıştırmıyor | 3.15 öncesi çalışma zamanında `SyntaxError`. |
+| H8 | PEP 758 parantezsiz `except` (Python 3.14+): `hariç A, B:` | **kısmi**: `hariç A, B:` → `except A, B:` çevirisi + sürüme duyarlı test var; `python_surumleri`: `kismi`; Python 3.12'de çalışma zamanı testi skip; `parse_ast` parantezsiz çoklu `hariç` biçimini henüz ayrıştırmıyor | 3.14 öncesi çalışma zamanında `SyntaxError`; parantezli `hariç (A, B):` her sürümde geçerli kalır. |
+| H9 | Otopilot kayıt doğrulaması: `0.1`, `0.2` | **tamamlandı**: `0.1` ve `0.2` `passed`; `state.py` ASAMA-0 sentinel ve bozuk kilit zamanı devralma düzeltmeleri; `test_pars_autopilot.py` **91 → 97 test** (bozuk/eksik/`None` kilit zamanı devralma, taze kilit reddi, ASAMA-0 `in_progress` `aktif_asama` korunması) | Yalnız durum/araç kaydı; çalışma zamanı davranışı değişmez. |
+| H10 | Test, CI, sürüm ve yayın kapısı | **tamamlandı (hazırlık)**: `pars/__init__.py`, `vscode-uzantisi/package.json`, `.autopilot/VERSION.json` ve `STATE`/`ROADMAP` **1.0.6** (sonraki hedef 1.0.7); `test_surum.py` ve `test_guncelleme.py` geçti; nihai tam koşu **2115 passed, 3 skipped, 3 warnings (2118 toplam), 189.36 sn (3 dk 09 sn)**; `PROGRESS.json` **`2026-12-24-02`** kaydı (2 kayıt: `2026-12-24-01`, `2026-12-24-02`); `21.1` sürüm geçişi `passed`, `21.2`/`22.1`/`22.2` **yayın adımı bekliyor** | Yayın (`v1.0.6` etiketi, PyPI, GitHub Release, GitHub Pages) kullanıcının açık yayın yetkisiyle prosedüre göre yürütülür; otopilot kendi başına yayın yapmaz. |
 
 > **1.0.6'da YOK — planlandı:** `frozendict` ve `sentinel` için Türkçe
 > yerleşik adlar (öneri: `dondurulmuş_sözlük` / `nöbetçi`; henüz
@@ -65,8 +68,8 @@ durum ve geriye uyumluluk notu verilir.
 > kelimeleri (aşağıda [1.3](#13-değişken--işlev--döngü-çatışma-analizi-ve-öneri)),
 > 3.0–3.15 standart kütüphane API'lerinin toplu Türkçeleştirilmesi
 > ([bölüm 3](#3-katalog-sayılarının-pars-sürümlerine-kademeli-dağıtımı)),
-> `tip` tür takma adının çalışma zamanı desteği (H5 kapsamında hedeflenir,
-> garanti değildir) ve katalogdaki kaldırılmış 2.409 kimliğin Türkçe adı.
+> `tip` tür takma adının çalışma zamanı desteği (yalnız AST/denetim;
+> `kismi`) ve katalogdaki kaldırılmış 2.409 kimliğin Türkçe adı.
 
 ### 1.3 `değişken` / `işlev` / `döngü` çatışma analizi ve öneri
 
@@ -117,12 +120,12 @@ Türkçeleştirme hedefi; önerilen PARS sürümü.
 | **3.7** | [3.7.html](https://docs.python.org/3/whatsnew/3.7.html) | 391 | PEP 563 ertelenmiş açıklamalar, PEP 553 `breakpoint()`, PEP 540 zorunlu UTF-8 çalışma kipi, `dataclasses`, `contextvars` | `kismi`: ertelenmiş açıklamalar; `uyumluluk`: `breakpoint`, `contextvars`; PARS `veri_siniflari` sarmalayıcısı mevcut | `veri_siniflari` ve `bağlam_değişkenleri` adlandırması; `breakpoint` için Türkçe ad önerisi (`kesme_noktası`) | **1.1.0** (typing) ve **1.1.1** |
 | **3.8** | [3.8.html](https://docs.python.org/3/whatsnew/3.8.html) | 273 | PEP 572 walrus (`:=`), PEP 570 yalnızca konumsal parametre (`/`), f-string `=` kendini belgeleyen ifadeler, PEP 578 çalışma zamanı denetim kancaları, pickle protokol 5 | `kismi`: walrus (AST testleri var), `/`, f-string `=`; `planlandi`: PEP 578 denetim kancaları (katalog); `uyumluluk`: pickle 5 | `:=` ve `/` sözdizimi Türkçe kaynakta aynen kalır; hata iletileri Türkçe; walrus AST/çeviri tutarlılığı | **1.0.7** (tokenizer/parser, çeviri) |
 | **3.9** | [3.9.html](https://docs.python.org/3/whatsnew/3.9.html) | 410 | PEP 584 sözlük birleştirme (`\|` ve `\|=`), `str.removeprefix`/`removesuffix`, PEP 585 yerleşik genel türler, PEG ayrıştırıcı, `zoneinfo` ve `graphlib` | `kismi`: sözlük birleştirme, PEP 585 tür yazımı; `uyumluluk`: `removeprefix`/`removesuffix`, `zoneinfo`, `graphlib`; `planlandi`: PEG ayrıştırıcı (CPython içyapısı; PARS kendi ayrıştırıcısını kullanır) | Türkçe metot adı önerileri `ön_eki_kaldır`/`son_eki_kaldır` (henüz yok; `METOT_ESLEME` genişletmesi); sözlük birleştirme operatörü sembol kalır | **1.0.7** / **1.0.8** (metotlar) |
-| **3.10** | [3.10.html](https://docs.python.org/3/whatsnew/3.10.html) | 236 | PEP 634 yapısal kalıp eşleştirme (`match`/`case`), PEP 604 birleşim tipi (`X \| Y`), parantezli bağlam yöneticileri, PEP 626 kesin satır numaraları, PEP 613 `TypeAlias` ve PEP 647 `TypeGuard` | `destekleniyor`: `eşleş`/`kalıp` (çok sayıda test); `kismi`: PEP 604, parantezli `ile`; `uyumluluk`: satır numaraları; `planlandi`: `TypeAlias`/`TypeGuard` (AST'de `TypeAlias` var; çalışma zamanı `tip` eşlemesi yok) | `eşleş`/`kalıp` korunur; `tip` takma adı ve `tür_koruyucu` (TypeGuard) adayları; `eşleş` hata iletileri | **1.1.0** (typing); `tip` çalışma zamanı **1.0.6 hedefi (H5)** |
-| **3.11** | [3.11.html](https://docs.python.org/3/whatsnew/3.11.html) | 297 | PEP 657 ince ayrıntılı hata konumu, PEP 654 istisna grupları ve `except*`, PEP 678 `add_note()`, PEP 673 `Self` ve PEP 646 `TypeVarTuple`, `tomllib`, `asyncio.TaskGroup` | `kismi`/`planlandi`: `hariç*` çevirisi ve AST desteği var, uçtan uca test yok, katalog `planlandi`; `uyumluluk`: hata konumu, `add_note`, `tomllib`, `TaskGroup`; statik tip katmanı `Self`/`TypeVarTuple`/`ParamSpec` destekli (1.0.5 changelog) | `hariç*` doğrulaması ve `istisna_grubu` ad önerisi; `tomllib` için Türkçe sarmalayıcı adı (`toml_oku` önerisi) | **1.0.6 hedefi (H4)**; typing **1.1.0** |
-| **3.12** | [3.12.html](https://docs.python.org/3/whatsnew/3.12.html) | 249 | PEP 695 tür parametresi sözdizimi ve `type` takma adı, PEP 701 f-string biçimselleştirmesi, PEP 684 yorumlayıcı başına GIL, PEP 709 kavrama iç satırına alma, PEP 698 `@override` | `kismi`: PEP 695 (`fonksiyon f[T]` çevirisi var; `tip` takma adı yalnız AST/denetim), PEP 701 (AST f-string desteği kısmi); `uyumluluk`: PEP 709; `planlandi`: PEP 684, PEP 698 (katalog) | `fonksiyon f[T]` korunur; `tip X = ...` çalışma zamanı hedefi; `@override` için `@geçersiz_kılar` benzeri ad önerisi (uygulanmadı) | **1.0.6 hedefi (H5)**; kalanı **1.1.0** |
+| **3.10** | [3.10.html](https://docs.python.org/3/whatsnew/3.10.html) | 236 | PEP 634 yapısal kalıp eşleştirme (`match`/`case`), PEP 604 birleşim tipi (`X \| Y`), parantezli bağlam yöneticileri, PEP 626 kesin satır numaraları, PEP 613 `TypeAlias` ve PEP 647 `TypeGuard` | `destekleniyor`: `eşleş`/`kalıp` (çok sayıda test); `kismi`: PEP 604, parantezli `ile`, `tip` takma adı (yalnız AST/denetim; çalışma zamanı yok); `uyumluluk`: satır numaraları; `planlandi`: `TypeGuard` (katalog) | `eşleş`/`kalıp` korunur; `tür_koruyucu` (TypeGuard) adayı; `eşleş` hata iletileri | **1.1.0** (typing); `tip` kısmi olarak 1.0.6'da belgelendi |
+| **3.11** | [3.11.html](https://docs.python.org/3/whatsnew/3.11.html) | 297 | PEP 657 ince ayrıntılı hata konumu, PEP 654 istisna grupları ve `except*`, PEP 678 `add_note()`, PEP 673 `Self` ve PEP 646 `TypeVarTuple`, `tomllib`, `asyncio.TaskGroup` | `destekleniyor`: `hariç*` (çeviri + AST + 3.11+ sürüme duyarlı test); `uyumluluk`: hata konumu, `add_note`, `tomllib`, `TaskGroup`; statik tip katmanı `Self`/`TypeVarTuple`/`ParamSpec` destekli (1.0.5 changelog) | `hariç*` doğrulandı; `istisna_grubu` ad önerisi; `tomllib` için Türkçe sarmalayıcı adı (`toml_oku` önerisi) | **1.0.6'da tamamlandı (H4)**; typing **1.1.0** |
+| **3.12** | [3.12.html](https://docs.python.org/3/whatsnew/3.12.html) | 249 | PEP 695 tür parametresi sözdizimi ve `type` takma adı, PEP 701 f-string biçimselleştirmesi, PEP 684 yorumlayıcı başına GIL, PEP 709 kavrama iç satırına alma, PEP 698 `@override` | `destekleniyor`: PEP 695 `fonksiyon f[T]` (çeviri + AST + 3.12+ test); `kismi`: PEP 695 `type` (`tip Sayi = int`, yalnız AST/denetim), PEP 701 (AST f-string desteği kısmi); `uyumluluk`: PEP 709; `planlandi`: PEP 684, PEP 698 (katalog) | `fonksiyon f[T]` korunur; `tip X = ...` çalışma zamanı yok (bilinçli sınır); `@override` için `@geçersiz_kılar` benzeri ad önerisi (uygulanmadı) | **1.0.6'da tamamlandı/kısmi (H5)**; kalanı **1.1.0** |
 | **3.13** | [3.13.html](https://docs.python.org/3/whatsnew/3.13.html) | 980 (belge düzenlemesi etkisi; gerçek dil yeniliği değil) | Geliştirilmiş etkileşimli yorumlayıcı (REPL), PEP 703 deneysel serbest iş parçacıklı CPython, PEP 744 deneysel JIT, PEP 667 `locals()` değişim semantiği, `copy.replace()`, PEP 594 kaldırılan modüller, `dbm.sqlite3`; tip tarafında PEP 696/702/705/742 | `uyumluluk`: REPL, `locals()` semantiği, `copy.replace`, `dbm.sqlite3`; `planlandi`: PEP 703, PEP 744 (runtime yapılandırması); PEP 594 kaldırmaları için uyumluluk uyarıları henüz yok (Aşama 14.2) | Kaldırılan modüller (PEP 594) için Türkçe uyumluluk uyarısı; tip adları (`@geçersiz`, `SaltOkunur` önerileri) 1.1.0 typing | **1.1.0** / **1.1.1**; uyarılar **1.1.1** (Aşama 14.2) |
-| **3.14** | [3.14.html](https://docs.python.org/3/whatsnew/3.14.html) | 317 | PEP 649 ve PEP 749 ertelenmiş açıklama değerlendirmesi, PEP 734 `concurrent.interpreters`, PEP 750 şablon dizeleri (`t"..."`), PEP 758 parantezsiz `except`/`except*`, PEP 765 `finally` içinde akış denetimi, PEP 784 `compression.zstd`, PEP 768 güvenli harici hata ayıklayıcı arayüzü, serbest iş parçacıklı mod resmen destekli | `kismi`: `ş"..."` → `t"..."` çevirisi ve AST testleri var, runtime 3.14+, uçtan uca test yok; `hariç A, B:` çevirisi var, test yok; `planlandi`: PEP 649/749, 734, 765, 768 (katalog); `uyumluluk`: PEP 784 | `ş"..."`/`Ş"..."` korunur; `hariç A, B:`; `sıkıştırma.zstd` sarmalayıcı adı; ertelenmiş açıklamalar | **1.0.6 hedefi (H6, H8)**; PEP 649/734 **1.1.0** |
-| **3.15** | [3.15.html](https://docs.python.org/3/whatsnew/3.15.html) | 237 | PEP 810 açık tembel içe aktarma, PEP 814 `frozendict`, PEP 661 `sentinel`, PEP 798 kavramalarda açma, PEP 799 profilleme paketi ve Tachyon, PEP 686 UTF-8 varsayılan kodlama, PEP 829 paket başlangıç yapılandırması, PEP 803 serbest iş parçacıklı derlemeler için kararlı ABI, PEP 831 çerçeve işaretçileri; tip tarafında PEP 728/747/800; yeni modül `math.integer` | `destekleniyor` (çeviri): `tembel içe_aktar` → `lazy import` (`test_ceviri.py`); `kismi`: UTF-8 varsayılanı (PARS zaten UTF-8), PEP 798 (çeviri runtime'a bağlı, test yok); `planlandi`: `frozendict`, `sentinel` (katalog); `uyumluluk`: `math.integer`, `profiling` dinamik köprüyle | `tembel içe_aktar` korunur; `frozendict` → `dondurulmuş_sözlük`, `sentinel` → `nöbetçi` önerileri (1.0.8 builtins dalgası); `math.integer` için `matematik.tamsayi` adayı | **1.0.6 hedefi (H7)**; `frozendict`/`sentinel` **1.0.8** |
+| **3.14** | [3.14.html](https://docs.python.org/3/whatsnew/3.14.html) | 317 | PEP 649 ve PEP 749 ertelenmiş açıklama değerlendirmesi, PEP 734 `concurrent.interpreters`, PEP 750 şablon dizeleri (`t"..."`), PEP 758 parantezsiz `except`/`except*`, PEP 765 `finally` içinde akış denetimi, PEP 784 `compression.zstd`, PEP 768 güvenli harici hata ayıklayıcı arayüzü, serbest iş parçacıklı mod resmen destekli | `destekleniyor`: PEP 750 `ş"..."`/`Ş"..."` → `t"..."` (çeviri + AST + 3.14+ sürüme duyarlı test; 3.12'de skip); `kismi`: PEP 758 `hariç A, B:` (çeviri + 3.14+ test; 3.12'de skip; `parse_ast` henüz ayrıştırmıyor); `planlandi`: PEP 649/749, 734, 765, 768 (katalog); `uyumluluk`: PEP 784 | `ş"..."`/`Ş"..."` korunur; `hariç A, B:`; `sıkıştırma.zstd` sarmalayıcı adı; ertelenmiş açıklamalar | **1.0.6'da tamamlandı/kısmi (H6, H8)**; PEP 649/734 **1.1.0** |
+| **3.15** | [3.15.html](https://docs.python.org/3/whatsnew/3.15.html) | 237 | PEP 810 açık tembel içe aktarma, PEP 814 `frozendict`, PEP 661 `sentinel`, PEP 798 kavramalarda açma, PEP 799 profilleme paketi ve Tachyon, PEP 686 UTF-8 varsayılan kodlama, PEP 829 paket başlangıç yapılandırması, PEP 803 serbest iş parçacıklı derlemeler için kararlı ABI, PEP 831 çerçeve işaretçileri; tip tarafında PEP 728/747/800; yeni modül `math.integer` | `kismi`: PEP 810 `tembel içe_aktar` → `lazy import` (çeviri + 3.15+ sürüme duyarlı test; 3.12'de skip; `parse_ast` henüz ayrıştırmıyor), UTF-8 varsayılanı (PARS zaten UTF-8), PEP 798 (çeviri runtime'a bağlı, test yok); `planlandi`: `frozendict`, `sentinel` (katalog); `uyumluluk`: `math.integer`, `profiling` dinamik köprüyle | `tembel içe_aktar` korunur; `frozendict` → `dondurulmuş_sözlük`, `sentinel` → `nöbetçi` önerileri (1.0.8 builtins dalgası); `math.integer` için `matematik.tamsayi` adayı | **1.0.6'da kısmi (H7)**; `frozendict`/`sentinel` **1.0.8** |
 
 ### 2.2 Tablo notları
 
@@ -132,16 +135,17 @@ Türkçeleştirme hedefi; önerilen PARS sürümü.
   7.329'dur. 3.13'teki 980 artış büyük ölçüde belge yönergesi adı
   değişikliklerinden kaynaklanır (ör. `curses.panel.Panel.above` →
   `curses.panel.panel.above`), dil özelliği sayısı değildir.
-- **PARS durumları** `python_surumleri.json` (90 öne çıkan özellik) ile
-  `pars/cekirdek/` kaynak kodu ve `testler/` üzerinden kontrol edilmiştir.
-  Çeviri/AST desteği bulunup uçtan uca çalışma zamanı testi bulunmayan
-  biçimler `kismi` sayılmıştır; katalogun "planlandi" kaydı ile kod
-  gerçeği arasında fark varsa bu tabloda ayrıca belirtilmiştir.
-- **Sürüm eşlemesi** bu belgede önerilen kademeli dağıtımdır
-  ([bölüm 3](#3-katalog-sayılarının-pars-sürümlerine-kademeli-dağıtımı)).
-  Mevcut `.autopilot/ROADMAP.json` aşamaları 1.0.6 hedefi altında
-  tutmaktadır; bu tablodaki 1.0.7+ sürümleri birer **öneridir** ve
-  ROADMAP güncellenmeden bağlayıcı değildir.
+- **PARS durumları** `python_surumleri.json` (16 sürüm / **91** özellik:
+  13 `destekleniyor`, 20 `kismi`, 41 `uyumluluk`, 17 `planlandi`) ile
+  `pars/cekirdek/` kaynak kodu ve `testler/test_turkce_dil.py` üzerinden
+  kontrol edilmiştir. Çeviri/AST ve sürüme duyarlı testi bulunan biçimler
+  `destekleniyor`; yalnız AST/denetim katmanında kalan (`tip Sayi = int`)
+  veya çalışma zamanı sürümüne bağlı olup `parse_ast` desteği henüz olmayan
+  biçimler `kismi` sayılmıştır.
+- **Sürüm eşlemesi** `.autopilot/ROADMAP.json` → `surum_dagitimi` ile
+  uyumludur: 1.0.6 → 0,1,2,21,22; 1.0.7 → 3,4; 1.0.8 → 5,6; 1.0.9 → 7–10;
+  1.1.0 → 11–13; 1.1.1 → 14–16; 1.1.2 → 17–18; 1.1.3 → 19–20. 1.2.0–2.0.0
+  satırları planda öneri olarak kalır; ROADMAP'te henüz karşılıkları yoktur.
 - **Doğrulanamayanlar:** 3.13–3.15'teki bazı run-time/C API ayrıntıları
   (ör. serbest iş parçacıklı derleme davranışı, Tachyon ölçümleri) PARS
   kaynak koduyla doğrulanamaz; yalnız resmî What's New sayfasına dayanır.
@@ -208,8 +212,7 @@ abartılı bir "tamamı Türkçeleştirildi" iddiası taşımaz:
   ayrı envanterdir (`INVENTORY.json` → `python_metotlari`). PARS'ın 35
   standart modülü de CPython katalog kategorileriyle birebir örtüşmez.
 
-**Mevcut kapsam (1.0.5/1.0.6 başlangıç tabanı, `INVENTORY.json`,
-Python 3.12.10 / Windows):**
+**Mevcut kapsam (1.0.6 tabanı, `INVENTORY.json`, Python 3.12.10 / Windows):**
 
 | Gösterge | Gerçek değer | Oran |
 | --- | ---: | ---: |
@@ -234,18 +237,20 @@ değildir ve bu tabloya eklenmez.
 Aşağıdaki tablo, 10.975 aktif katalog kimliği içinden **kullanıcıya dönük
 Türkçe ad/erişim hedefi** olan kümülatif sayıyı gösterir. Yüzdeler hem
 10.975'e hem 10.556'lık kullanıcıya dönük evrene göre verilmiştir.
-Hiçbir satır tamamlanmış değildir; 1.0.6 dışındaki sürümler öneridir.
+**1.0.6–1.1.3** arası satırlar `ROADMAP.json` → `surum_dagitimi` ile
+uyumludur; 1.2.0–2.0.0 dalgaları ek öneridir. Hiçbir satır "katalogun
+tamamı Türkçeleştirildi" anlamına gelmez.
 
-| Sürüm | ROADMAP aşamaları (öneri) | Odak | Kümülatif katalog içi Türkçe hedef | 10.975'e oran | 10.556'ya oran | 14 tip metot hedefi |
+| Sürüm | ROADMAP aşamaları | Odak | Kümülatif katalog içi Türkçe hedef | 10.975'e oran | 10.556'ya oran | 14 tip metot hedefi |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| **1.0.6** | 0–2 (+ belge) | Türkçe çekirdek (29 harf, harf dönüşümleri, kimlik/NFD), 35. modül `türkçe`, otopilot, 3.0–3.15 kataloğu, belge ve doğrulama | **0** yeni katalog kimliği (taban: 68/150 yerleşik, 23/227 metot, 35 modül, 50 köprü adı korunur) | %0,00 | %0,00 | 23/227 (mevcut, %22,91 ortalama) |
+| **1.0.6** | 0–2, 21–22 | Türkçe çekirdek (29 harf, harf dönüşümleri, kimlik/NFD, `türkçe` modülü), otopilot, 3.0–3.15 kataloğu, belge/doğrulama ve aday/kararlı sürüm | **0** yeni katalog kimliği (taban: 68/150 yerleşik, 23/227 metot, 35 modül, 50 köprü adı korunur) | %0,00 | %0,00 | 23/227 (mevcut, %22,91 ortalama) |
 | **1.0.7** | 3–4 | Tokenizer/parser sağlamlaştırma, anahtar kelime kapsamı ve bağlam testleri | 40 (`syntax:keyword` 40/40) | %0,36 | %0,38 | 23/227 |
 | **1.0.8** | 5–6 | Yerleşik fonksiyonlar + 14 temel tip metotları | 120 (+`builtins:constant` 10, `builtins:type` 21, `builtins:function` 49) | %1,09 | %1,14 | **114/227 (%50)** |
 | **1.0.9** | 7–10 | İstisna hiyerarşisi, sınıf/nesne modeli, fonksiyon/dekoratör, üreteçler | 192 (+`builtins:exception` 72 → tüm `builtins:*` 152/152) | %1,75 | %1,82 | **159/227 (%70)** |
 | **1.1.0** | 11–13 | Eşzamansızlık, kalıp eşleştirme, tip açıklamaları ve `typing` | 292 (+`typing` 100: `module:function` 50, `module:class` 30, `module:data` 20) | %2,66 | %2,77 | **204/227 (%90)** |
 | **1.1.1** | 14–16 | Standart kütüphane derinliği, harici Python paketleri, yerel PARS paketleri | 1.292 (+1.000: çekirdek stdlib modülleri — `os`, `sys`, `pathlib`, `json`, `re`, `math`, `datetime`, `collections`, `itertools`, `functools`, `asyncio` vb.) | %11,77 | %12,24 | **227/227 (%100)** |
-| **1.1.2** | 17–19 | AST/derleyici katmanı, performans/bellek, geliştirici araçları; iç/diagnostik 419 kimliğin triyajı | 1.692 (+400 geliştirici aracı/derleyici ile ilgili kamu API'si) | %15,42 | %16,03 | 227/227 |
-| **1.1.3** | 20 | Regresyon ve uyumluluk taraması; kararlılık dalgası | 1.992 (+300 uyumluluk/geriye dönük köprü) | %18,15 | %18,87 | 227/227 |
+| **1.1.2** | 17–18 | AST/derleyici katmanı, performans/bellek; iç/diagnostik 419 kimliğin triyajı | 1.692 (+400 AST/derleyici ve performans ile ilgili kamu API'si) | %15,42 | %16,03 | 227/227 |
+| **1.1.3** | 19–20 | Geliştirici araçları, regresyon ve uyumluluk taraması; kararlılık dalgası | 1.992 (+300 uyumluluk/geriye dönük köprü) | %18,15 | %18,87 | 227/227 |
 | **1.2.0** | (yeni standart kütüphane dalgası 2) | Çekirdek veri/dosya/metin modülleri | 2.692 (+700) | %24,53 | %25,50 | 227/227 |
 | **1.3.0** | (dalga 3) | Eşzamansızlık, ağ, HTTP, günlük, test, e-posta/soket/SSL | 3.492 (+800) | %31,82 | %33,08 | 227/227 |
 | **1.4.0** | (dalga 4) | XML/HTML, veritabanı, arşiv, yapılandırma, argüman ayrıştırma | 4.292 (+800) | %39,11 | %40,66 | 227/227 |
@@ -263,9 +268,9 @@ Hiçbir satır tamamlanmış değildir; 1.0.6 dışındaki sürümler öneridir.
   modülü) CPython kataloğunun kategorilerinde yer almayan PARS'a özgü
   katmanlardır. Bu bilinçli bir dürüstlüktür: 1.0.6 "tüm Python API'sini
   Türkçeleştirdi" iddiasında değildir.
-- 5. ve 6. aşamalar (yerleşikler ve metotlar) 1.0.8'de; 7–17. aşamalar
-  1.0.9–1.1.2 arasında ele alınır. 14 tip metodunun 227'si 1.1.1'de
-  tamamlanır.
+- Aşama dağılımı (`ROADMAP.json` → `surum_dagitimi`): 3–4 → 1.0.7;
+  5–6 → 1.0.8; 7–10 → 1.0.9; 11–13 → 1.1.0; 14–16 → 1.1.1; 17–18 → 1.1.2;
+  19–20 → 1.1.3. 14 tip metodunun 227'si 1.1.1'de tamamlanır.
 - `module:class.method` kategorisi tek başına 5.051 mevcut kimliktir (%46,02)
   ve ilk sırada `tkinter` (681), `xml` (407), `email` (203), `asyncio` (193),
   `multiprocessing` (158) gelir. Bu dağılım, 1.1.1 sonrası dalgaların neden
@@ -312,40 +317,51 @@ zamanı köprüsüyle çözülür.
 - [x] Otopilot kod tabanı, `.autopilot/` dosyaları, CPython 3.0–3.15
       kataloğu (13.384 / 10.975 / 2.409) ve PyPI anlık görüntüsü.
 
-**B. 1.0.6 kapanış kapıları (tamamlanmamış — yapılacaklar)**
+**B. 1.0.6 kapanış kapıları (tamamlanma durumu)**
 
-- [ ] **H3 düzeltmesi:** `türkçe.küçük_harf(...)` ve `türkçe.büyük_harf(...)`
-      çağrılarının çalışma zamanında `lower`/`upper`'a yanlış çevrilmesini
-      önle; `küçük_harf(...)` yerleşiği, `türkçe.kucuk_harf(...)` ve
-      metot eşlemeleri çalışmaya devam etsin. Regresyon testi ekle.
-- [ ] **H1 (`1.7`):** alfabe, harf dönüşümleri, kimlik doğrulama, NFC/NFD,
+- [x] **H3 düzeltmesi:** `pars/standart/turkce.py` içine
+      `lower = kucuk_harf`, `upper = buyuk_harf` köprü takma adları eklendi
+      (commit `ed7f87c`); `türkçe.küçük_harf("İSTANBUL")` → `istanbul`,
+      `türkçe.büyük_harf("ışık")` → `IŞIK`, `türkçe.lower("İ")` → `i`,
+      `türkçe.upper("i")` → `İ`; `"I".küçük_harf()` → `i` korunur.
+      Regresyon testleri `test_turkce_dil.py` içindedir.
+- [x] **H1 (`1.7`):** alfabe, harf dönüşümleri, kimlik doğrulama, NFC/NFD,
       tokenizer birleşik işaret, `türkçe` modülü ve 10 yeni yerleşik için
-      Kalite departmanı regresyon testleri; `gorev 1.7 implemented` →
-      doğrulama sonrası `passed`.
-- [ ] **H2 (`2.6`):** standart modül/köprü dokümantasyonu (bu belge seti
-      kapsamında büyük ölçüde tamam) + testler; `gorev 2.6 implemented` →
-      `passed`.
-- [ ] **H4–H8:** `hariç*`, PEP 695 (`fonksiyon f[T]`), şablon dizesi
-      (`ş"..."`), `tembel içe_aktar` ve `hariç A, B:` için Python sürümüne
-      duyarlı uçtan uca testler; `tip` takma adı ya çalışma zamanında
-      desteklenir ya da sınır açıkça belgelenir. Katalogdaki ilgili
-      `planlandi` kayıtlarının sahibi (Çekirdek/Kalite) tarafından
-      güncellenmesi için öneri ilet.
-- [ ] **H9:** `0.1` ve `0.2` görevlerinin Kalite onayıyla `implemented`/
-      `passed` yapılması; `python -m tools.pars_autopilot kontrol` → temiz.
-- [ ] **Test ve CI:** yerel tam `pytest` + CI matrisi (Ubuntu/Windows,
-      Python 3.10–3.15), `flake8`, `mypy`, `pars --denetle` temiz/hatalı
-      örnekleri ve `%84` kapsam eşiği geçmeli. **Başlangıç tabanı: 1826
-      passed (5 dk 25 sn); `parsc`/native hariç 1768 passed.** Bu sayılar
-      1.0.6 değişiklikleri sonrası final sayı değildir.
-- [ ] **Belge ve değişiklik günlüğü:** bu güncellemedeki belgeler; kök
-      `CHANGELOG.md` 1.0.6 girişi "yayımlanmadı" notundan çıkarılıp
-      tamamlanınca yayınlanabilir hâle getirilir.
-- [ ] **Sürüm kapısı:** `pars/__init__.py` `__version__` = `1.0.6`;
-      `python -m tools.pars_autopilot surum --yaz` ve `kontrol`; `v1.0.6`
-      etiketi; `yayin.yml` ile PyPI (`pars-turkce-dil`) + GitHub Release;
-      `web.yml` ile GitHub Pages. Bu adım yalnızca tüm önceki kapılar geçince
-      ve kullanıcıdan alınan açık yayın yetkisiyle yapılır.
+      regresyon testleri (`test_turkce_dil.py`); `1.7` `passed`.
+- [x] **H2 (`2.6`):** standart modül/köprü dokümantasyonu + `test_standart_duman.py`
+      (35 modül); `2.6` `passed`.
+- [x] **H4–H8:** `hariç*` (PEP 654, 3.11+), `fonksiyon f[T]` (PEP 695, 3.12+),
+      `ş"..."`/`Ş"..."` (PEP 750, 3.14+), `tembel içe_aktar` (PEP 810, 3.15+)
+      ve `hariç A, B:` (PEP 758, 3.14+) için çeviri + AST/analiz + sürüme
+      duyarlı testler eklendi (`test_turkce_dil.py`). `tip Sayi = int` yalnız
+      AST/denetim katmanında kaldı (`kismi`). `parse_ast` PEP 758 parantezsiz
+      çoklu `hariç` ve PEP 810 `tembel içe_aktar` biçimlerini henüz
+      ayrıştırmıyor; `ş"..."` destekli, `t"..."` henüz değil.
+- [x] **H9:** `0.1` ve `0.2` `passed`; `state.py` ASAMA-0 sentinel ve bozuk
+      kilit zamanı devralma düzeltmeleri yapıldı; `test_pars_autopilot.py`
+      **91 → 97 test** (bozuk/eksik/`None` kilit zamanı devralma, taze kilit
+      reddi, ASAMA-0 `in_progress` `aktif_asama` korunması); `kontrol`/testler
+      eklendi.
+- [x] **Test ve CI (nihai koşu):** nihai tam koşu (25 Aralık 2026) **2115
+      passed, 3 skipped, 3 warnings, 2118 toplam, 189.36 sn (3 dk 09 sn)**
+      (Python 3.12'de atlanan sürüme duyarlı PEP 750 `ş"..."`, PEP 758
+      `hariç A, B:`, PEP 810 `tembel içe_aktar` çalışma zamanı testleri; 0
+      başarısız; `flake8`, `mypy`, `pars --denetle` temiz). Nihai kayıt
+      `.autopilot/PROGRESS.json` `2026-12-24-02` (2 kayıt); CI matrisi sistem
+      Python 3.10–3.15 ve `%84` kapsam eşiğini çalıştırır.
+- [x] **Sürüm geçişi (21.1):** `pars/__init__.py` `__version__` = `1.0.6`;
+      `vscode-uzantisi/package.json` = `1.0.6`; `.autopilot/VERSION.json`
+      mevcut `1.0.6` / sonraki `1.0.7` / hedef `1.0.7`; `STATE`/`ROADMAP`
+      `mevcut_surum: 1.0.6`, `hedef_surum: 1.0.7`; `21.1` `passed`;
+      `test_surum.py` geçti; `python -m tools.pars_autopilot surum` → mevcut
+      `1.0.6`, sonraki `1.0.7`.
+- [x] **Belge ve değişiklik günlüğü:** bu belgeler; kök `CHANGELOG.md`
+      1.0.6 girişi `[1.0.6] - 2026-12-25` olarak yayın gövdesine hazır.
+- [ ] **Yayın adımı:** `v1.0.6` etiketi; `yayin.yml` ile PyPI
+      (`pars-turkce-dil`) + GitHub Release; `web.yml` ile GitHub Pages;
+      `21.2`, `22.1`, `22.2` **yayın adımı bekliyor**. Bu adım kullanıcının
+      açık yayın yetkisiyle prosedüre göre yürütülür; otopilot kendi başına
+      yayın yapmaz.
 
 ### 4.2 1.0.6'da yapılmayacaklar
 
@@ -358,14 +374,14 @@ zamanı köprüsüyle çözülür.
   yapılmayacak (1.1.x dalgaları; bkz. bölüm 3).
 - Kaldırılmış 2.409 kimlik için Türkçe ad üretilmeyecek; yalnızca
   uyumluluk/uyarı değerlendirmesi yapılacak.
-- `python_surumleri.json` içindeki 90 özellikten `planlandi` (21) veya
-  `kismi` (18) olanların tamamı 1.0.6'da tamamlanmış sayılmayacak; yalnızca
-  H4–H8'de belirtilen biçimler uçtan uca doğrulanacak.
+- `python_surumleri.json` içindeki 91 özellikten `planlandi` (17) veya
+  `kismi` (20) olanların tamamı 1.0.6'da tamamlanmış sayılmayacak; H4–H8
+  biçimleri sürüme duyarlı testlerle doğrulandı, `tip Sayi = int` bilinçli
+  olarak yalnız AST/denetim katmanında (`kismi`) bırakıldı.
 - Otopilot kendi başına `main` push, etiket, Release veya PyPI yayını
-  yapmayacak.
-- `.autopilot/ROADMAP.json` üzerinde bu belge güncellemesi kapsamında
-  değişiklik yapılmayacak; çok sürümlü dağıtım önerisinin uygulanması
-  ROADMAP güncellemesi gerektirir.
+  yapmayacak; `.github/workflows/otopilot.yml` en fazla durum PR'ı açar.
+- Bu belge güncellemesi `.autopilot/ROADMAP.json` dosyasını değiştirmez;
+  1.1.3 sonrası 1.2.0–2.0.0 dalgaları planda ek öneri olarak kalır.
 
 ### 4.3 Kaynaklar ve URL listesi
 
@@ -429,6 +445,10 @@ Aşağıdaki URL'ler 2026-12-24 tarihinde HTTP 200 ile doğrulanmıştır.
 - [`pars/cekirdek/ceviri.py`](../pars/cekirdek/ceviri.py),
   [`pars/cekirdek/esleme.py`](../pars/cekirdek/esleme.py),
   [`pars/cekirdek/metot_koprusu.py`](../pars/cekirdek/metot_koprusu.py)
+- [`testler/test_turkce_dil.py`](../testler/test_turkce_dil.py),
+  [`testler/test_pars_autopilot.py`](../testler/test_pars_autopilot.py),
+  [`testler/test_cpython_tarayici.py`](../testler/test_cpython_tarayici.py)
+- [`.github/workflows/otopilot.yml`](../.github/workflows/otopilot.yml)
 - [`dokuman/PYTHON_SOZDIZIMI_KAPSAMI.md`](PYTHON_SOZDIZIMI_KAPSAMI.md)
 
 **Doğrulanamayan / sınırlı kaynaklar:**
