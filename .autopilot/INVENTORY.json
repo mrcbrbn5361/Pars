@@ -1987,7 +1987,6 @@
     "UserWarning",
     "ValueError",
     "Warning",
-    "WindowsError",
     "ZeroDivisionError",
     "abs",
     "aiter",
@@ -2335,8 +2334,8 @@
       "veriler/python_surumleri.json",
       "veriler/pypi_kategorileri.json"
     ],
-    "platform": "Windows",
-    "python_surumu": "3.12.10"
+    "platform": "Linux",
+    "python_surumu": "3.12.16"
   },
   "turkce_eslemeler": {
     "anahtar_kelimeler": {
@@ -2531,10 +2530,10 @@
     "pypi_paket_sayisi": 75,
     "python_ozellik_sayisi": 91,
     "python_surum_sayisi": 16,
-    "python_surumu": "3.12.10",
-    "python_yerlesik_sayisi": 150,
+    "python_surumu": "3.12.16",
+    "python_yerlesik_sayisi": 149,
     "standart_modul_sayisi": 35,
-    "yerlesik_kapsam_orani": 0.4533
+    "yerlesik_kapsam_orani": 0.4564
   },
   "yerlesik_eslesmesi": {
     "acik": "open",
@@ -2739,7 +2738,6 @@
       "UserWarning",
       "ValueError",
       "Warning",
-      "WindowsError",
       "ZeroDivisionError",
       "aiter",
       "anext",
@@ -2756,8 +2754,8 @@
     ],
     "pars_kapsam_orani": 0.896,
     "pars_yerlesik_sayisi": 125,
-    "python_kapsam_orani": 0.4533,
-    "python_yerlesik_sayisi": 150,
+    "python_kapsam_orani": 0.4564,
+    "python_yerlesik_sayisi": 149,
     "sarmalayicilar": {
       "importlib.import_module": [
         "modul_al",
