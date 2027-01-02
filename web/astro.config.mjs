@@ -77,6 +77,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Belgeler', slug: 'belgeler' },
 						{ label: 'Özellikler', slug: 'ozellikler' },
+						{ label: 'Benchmark', slug: 'benchmark' },
 						{ label: 'Komutlar', slug: 'komutlar' },
 						{ label: 'Katkı Sağla', slug: 'katki-sagla' },
 					],

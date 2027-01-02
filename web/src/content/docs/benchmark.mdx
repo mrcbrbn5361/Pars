@@ -1,0 +1,17 @@
+---
+title: Benchmark
+description: PARS ve Python tabanlı Türkçe dillerin ortak performans ölçümü.
+---
+
+import grafik from '../../../../benchmark/sonuclar/1.0.8/benchmark.png?url';
+
+PARS 1.0.8 dahil 11 Türkçe dil ve CPython referansı, 0–9.999 arasındaki
+tam sayıların karelerini topladı. Tüm hedefler **333283335000** sonucunu verdi.
+
+<img src={grafik} alt="PARS 1.0.8 ve diğer hedeflerin medyan süreç sürelerini milisaniye cinsinden karşılaştıran grafik" width="1440" height="1134" />
+
+Grafik, aynı Linux ortamında bir ısınma ve yedi ölçümün ardından hesaplanan
+medyan süreyi gösterir. Süreye yorumlayıcının başlatılması da dahildir.
+
+- [Ham ölçümler](https://github.com/mrcbrbn5361/Pars/blob/main/benchmark/sonuclar/1.0.8/sonuclar.json)
+- [Ölçüm yöntemi ve test planı](https://github.com/mrcbrbn5361/Pars/blob/main/dokuman/TEST_VE_SURUM_PLANI.md)

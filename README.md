@@ -214,6 +214,15 @@ pars ornekler/30_arguman_test.pars
 
 Ek olarak `ornekler/cocuklar/` altında 10 adet `.kolay` örneği vardır.
 
+## Benchmark
+
+1.0.8 ölçümünde PARS dahil 11 Türkçe dil ve CPython, 0–9.999 arasındaki
+sayıların karelerini topladı. Grafik, süreç başlangıcı dahil medyan süreyi gösterir.
+
+![PARS 1.0.8 ortak Türkçe dil benchmark grafiği](https://raw.githubusercontent.com/mrcbrbn5361/Pars/main/benchmark/sonuclar/1.0.8/benchmark.png)
+
+[Ölçüm yöntemi ve sonuçlar](https://mrcbrbn5361.github.io/Pars/benchmark/)
+
 ## Geliştirme
 
 Sürüm doğrulama adımları, test kapsamı, sonraki sürüm öncelikleri ve ortak
