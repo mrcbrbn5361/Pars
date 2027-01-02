@@ -2,15 +2,12 @@
 
 > Tek kaynak: [`pars/__init__.py`](../pars/__init__.py) içindeki `__version__`.
 > Hesaplama motoru: [`tools/pars_autopilot/versioning.py`](../tools/pars_autopilot/versioning.py).
-> Güncel durum: **1.0.6** kararlı sürüm hazırlığı tamamlandı; `pars/__init__.py`
-> ve `vscode-uzantisi/package.json` **1.0.6**'dır. Bir sonraki hedef **1.0.7**.
 > Kısa özet: [`SURUM_POLITIKASI.md`](SURUM_POLITIKASI.md).
 
 ## 1. 9-devri kuralı
 
-PARS, [Semantic Versioning](https://semver.org/lang/tr/) biçimini
-(`MAJOR.MINOR.PATCH`) kullanır; ancak **MINOR ve PATCH basamakları yalnızca
-0–9 aralığındadır**. `MAJOR` sınırsızdır.
+PARS üç parçalı `MAJOR.MINOR.PATCH` biçimini kullanır. **MINOR ve PATCH
+basamakları yalnızca 0–9 aralığındadır**. `MAJOR` sınırsızdır.
 
 - PATCH `9` → MINOR bir artar, PATCH `0` olur: `1.0.9` → **`1.1.0`**.
 - MINOR da `9` → MAJOR bir artar, MINOR ve PATCH `0` olur:
@@ -26,11 +23,8 @@ PARS, [Semantic Versioning](https://semver.org/lang/tr/) biçimini
 | `9.9.9` | **`10.0.0`** |
 | `99.9.9` | **`100.0.0`** |
 
-Anlamı: **PATCH** geriye uyumlu düzeltme/doküman/CI/güvenlik; **MINOR** geriye
-uyumlu dil özelliği ve yeni komut; **MAJOR** kırıcı değişiklik (sözdizimi
-kaldırma veya davranış değişikliği; örneğin `değişken`/`işlev`/`döngü` anahtar
-kelimelerinin eklenmesi karar gerektirir, bkz.
-[`TURKCE_DIL_STANDARDI.md`](TURKCE_DIL_STANDARDI.md)).
+Her yayın bir adım ilerler. Düzeltmeler, yeni özellikler ve uyumluluk
+değişiklikleri ilgili sürüm notlarında belirtilir.
 
 Yol haritası sürüm dağılımı (`ROADMAP.json` → `surum_dagitimi`):
 1.0.6 → Aşama 0,1,2,21,22; 1.0.7 → 3,4; 1.0.8 → 5,6; 1.0.9 → 7,8,9,10;
@@ -43,7 +37,7 @@ değeri okur ve `.autopilot/VERSION.json`, `.autopilot/STATE.json` ile
 eşleşmesini doğrular:
 
 ```text
-python -m tools.pars_autopilot surum            # mevcut (1.0.6) ve sonraki (1.0.7)
+python -m tools.pars_autopilot surum            # mevcut ve sonraki sürüm
 python -m tools.pars_autopilot surum --sonraki  # yalnızca sonraki sürüm
 python -m tools.pars_autopilot surum --yaz      # VERSION.json güncelle
 python -m tools.pars_autopilot kontrol          # tutarlılık denetimi
@@ -59,18 +53,15 @@ taşınmaz; hata varsa yeni sürüm çıkarılır. Otopilot kendi başına
 
 Kullanıcı, **1.0.6 tamamlandığında Release + PyPI + site yayınına açık yetki**
 vermiştir; bu yetki sonraki her tamamlanan sürüm için **varsayılan**
-prosedürdür ve yalnızca tamamlanma/CI koşuluyla geçerlidir. 1.0.6 için kararlı
-sürüm hazırlığı tamamlanmıştır (bitirme tarihi **25 Aralık 2026**); `21.1`
-sürüm geçişi `passed`, `21.2`/`22.1`/`22.2` yayın adımı bekliyor. Prosedür:
+prosedürdür ve tamamlanma ve CI koşulları karşılandığında geçerlidir.
 
 1. Sürüm tamamlanır; tüm testler ve CI (Ubuntu + Windows, Python 3.10–3.15
    matrisi, `flake8`, `mypy`, `pars --denetle`, `%84` kapsam) geçer.
-2. `pars/__init__.py` sürümü yükseltilir (güncel `1.0.6`; sonraki adımda
-   `1.0.7`); `vscode-uzantisi/package.json` eşitlenir; tek kaynak değişir,
-   `CHANGELOG.md` ilgili sürüm girişi tamamlanır.
+2. `pars/__init__.py` sürümü bir adım yükseltilir.
+   `vscode-uzantisi/package.json` eşitlenir ve `CHANGELOG.md` sürüm girişi tamamlanır.
 3. `python -m tools.pars_autopilot surum --yaz` ile `VERSION.json` güncellenir
    ve `python -m tools.pars_autopilot kontrol` temiz çıkar.
-4. `v1.0.6` etiketi oluşturulup uzak depoya itilir (sonraki sürümde `v1.0.7`).
+4. `v<surum>` etiketi oluşturulup uzak depoya itilir.
 5. [`.github/workflows/yayin.yml`](../.github/workflows/yayin.yml) etiket
    tetiklemesiyle `pyproject.toml` paket adını (`pars-turkce-dil`) ve
    `__version__` ↔ etiket eşleşmesini doğrular; `python -m build` ve

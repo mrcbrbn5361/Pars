@@ -1,7 +1,7 @@
 # Türkçe API Referansı
 
 > **1.0.6**'da eklenen Türkçe alfabe, harf dönüşümü ve Unicode kimlik
-> API'sinin tam referansı (güncel sürüm `1.0.6`, sonraki hedef `1.0.7`).
+> API'si ile 1.0.8'e kadar eklenen Türkçe metotların referansı.
 > Kaynaklar:
 > [`pars/cekirdek/turkce.py`](../pars/cekirdek/turkce.py),
 > [`pars/standart/turkce.py`](../pars/standart/turkce.py),
@@ -134,10 +134,12 @@ yazdır(küçük_harf("I"))           # 'ı'  (yazdır = repr, yaz = print)
 
 ## 4. Metot eşlemeleri (`METOT_ESLEME`)
 
-1.0.6 ile **25 kayıt** (4 yeni ekleme):
+1.0.8 ile **27 kayıt**:
 
 | Türkçe metot | Python metodu | Durum |
 | --- | --- | --- |
+| `ön_eki_kaldır` | `removeprefix` | 1.0.8 |
+| `son_eki_kaldır` | `removesuffix` | 1.0.8 |
 | `büyük_harf` | `upper` | **Yeni** |
 | `küçük_harf` | `lower` | **Yeni** |
 | `sil` | `remove` | **Yeni** (çalışma zamanı köprüsüyle) |

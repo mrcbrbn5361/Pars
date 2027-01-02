@@ -15,6 +15,10 @@ derlenebilir (`pars derle dosya.pars --native`).
 
 ## Sürümler
 
+- **1.0.8** — `bölüm_kalan`, `ön_eki_kaldır` ve `son_eki_kaldır` eklendi.
+  Etkileşimli konsol Türkçe metot köprüsünü kullanır. Linux’ta Python 3.10–3.15
+  çalışma zamanları doğrulandı.
+
 - **1.0.7** (2026-12-25) — Python 3.10–3.15 uyumluluk doğrulama test seti
   (`testler/test_python_uyumluluk.py`, PEP 654/695/750/758/810 çeviri/AST ve
   sürüm koşullu çalışma zamanı testleri ile Türkçe harf/Unicode testleri) ve

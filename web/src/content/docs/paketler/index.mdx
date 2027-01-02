@@ -8,6 +8,7 @@ import HataKutusu from '../../../components/HataKutusu.astro';
 import KurulumKutusu from '../../../components/KurulumKutusu.astro';
 import PaketKarti from '../../../components/PaketKarti.astro';
 import paketler from '../../../data/paketler.json';
+import { parSürümü } from '../../../data/surum';
 
 PARS paketleri standart Python paketleme araçlarıyla (`whl` / `tar.gz`)
 dağıtılır; yükleme ve yayımlama için `parskur` kullanılır.
@@ -27,7 +28,7 @@ dağıtılır; yükleme ve yayımlama için `parskur` kullanılır.
 	))}
 	<PaketKarti
 		ad="pars-turkce-dil"
-		surum="1.0.7"
+		surum={parSürümü}
 		aciklama="PARS dilinin kendisi; PyPI üzerinden yayınlanır."
 		baglanti="pars-turkce-dil/"
 	/>

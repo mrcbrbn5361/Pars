@@ -20,6 +20,8 @@ METOTLAR = [
     ("m.küçült()", "m.lower()"),
     ('m.başlıyor_mu("a")', 'm.startswith("a")'),
     ('m.bitiyor_mu("a")', 'm.endswith("a")'),
+    ('m.ön_eki_kaldır("ön")', 'm.ön_eki_kaldır("ön")'),
+    ('m.son_eki_kaldır("son")', 'm.son_eki_kaldır("son")'),
     ("d.anahtarlar()", "d.keys()"),
     ("d.değerler()", "d.values()"),
     ("d.öğeler()", "d.items()"),
@@ -53,6 +55,28 @@ def test_noktasiz_ad_degismez():
 def test_calisma_zamani():
     from pars.cekirdek.yurutucu import calistir
     assert calistir('l = [2, 1]\nl.sırala()\nyaz(l)') is True
+
+
+def test_ek_kaldirma_metin_bayt_ve_ozel_sinif():
+    from pars.cekirdek.yurutucu import calistir
+    assert calistir(
+        'iddia "ön-ön-metin".ön_eki_kaldır("ön-") == "ön-metin"\n'
+        'iddia "metin-son-son".son_eki_kaldır("-son") == "metin-son"\n'
+        'iddia "metin".son_eki_kaldır("") == "metin"\n'
+        'iddia b"metin".ön_eki_kaldır(b"yok") == b"metin"\n'
+        'sınıf Metin:\n'
+        '    fonksiyon ön_eki_kaldır(öz, ek):\n'
+        '        döndür ek\n'
+        'iddia Metin().ön_eki_kaldır("özel") == "özel"\n'
+    )
+
+
+def test_bolum_kalan():
+    from pars.cekirdek.yurutucu import calistir
+    assert calistir(
+        'iddia bölüm_kalan(17, 5) == (3, 2)\n'
+        'iddia bölüm_kalan(-17, 5) == (-4, 3)\n'
+    )
 
 
 def test_matematik_asal():

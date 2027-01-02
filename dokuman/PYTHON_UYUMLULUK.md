@@ -360,7 +360,8 @@ Bilinen sınırlar:
 ## 8. Sınırlar ve yol haritası ilişkisi
 
 - Eşlenmemiş Python yerleşikleri (3.12.10 canlı taramasında 150 yerleşiğin
-  68'i eşlenir; kalanlara örnek: `aiter`, `anext`, `divmod`, `hash`,
+  68'i eşleniyordu. 1.0.8'de `divmod` için `bölüm_kalan` eklendi.
+  Kalanlara örnek: `aiter`, `anext`, `hash`,
   `breakpoint`, istisna sınıflarının çoğu) Türkçe adla sunulmaz; Python
   adıyla veya dinamik köprüyle erişilebilir olabilir.
 - 91 özellikten `planlandi` durumundaki 17 özellik ve CPython API
@@ -372,3 +373,18 @@ Bilinen sınırlar:
   [`PARS_1.0.6_UYARLAMA_PLANI.md`](PARS_1.0.6_UYARLAMA_PLANI.md).
 - Genel durum özeti ve kalan riskler:
   [`PARS_MEVCUT_DURUM.md`](PARS_MEVCUT_DURUM.md).
+
+### Derleyici yönü ve sonraki kapsam
+
+PARS'ın kendi ayrıştırıcıları var. `pars dosya.pars` çalışma zamanında CPython'dan
+yararlanıyor. `pars derle dosya.pars --native` ise bağımsız `parsc` derleyicisiyle
+C11 üretiyor ve bir C derleyicisiyle yerel ikili oluşturuyor. `parsc` şu anda
+fonksiyonlar, temel koleksiyonlar ve kontrol akışı gibi bir alt kümeyi kapsıyor.
+
+Önerilen sıra, Türkçe sözdizimi ve komutların davranışını önce dilin mevcut
+çalıştırma yolunda test etmek, ardından uygun özellikleri C11 hedefine taşımak.
+Sıradaki somut kapsam dildeki `lambda` gibi İngilizce kalan yapıları, eksik istisna
+adlarını ve komut argümanlarını belirlemek. Yerel hedefte daha sonra sınıflar,
+istisnalar ve eşzamansız yürütme için uyumluluk testleri gerekir. C11'i değiştirme
+kararı bu özelliklerin maliyeti ve ölçülen taşınabilirlik ile performans üzerinden
+verilebilir.

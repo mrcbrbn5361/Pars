@@ -1,391 +1,204 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { parSürümü } from '../data/surum';
 
 const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
-const y = (yol = '') => `${taban}/${yol}`;
-const yil = new Date().getFullYear();
+const yol = (parça = '') => `${taban}/${parça}`;
+const github = 'https://github.com/mrcbrbn5361/Pars';
 
-const menu = [
-  ['Başlangıç', y('hizli-baslangic/')],
-  ['Belgeler', y('belgeler/')],
-  ['Paketler', y('paketler/')],
-  ['Özellikler', y('ozellikler/')],
-  ['Komutlar', y('komutlar/')],
-  ['Katkı Sağla', y('katki-sagla/')],
-  ['GitHub', 'https://github.com/mrcbrbn5361/Pars'],
+const menü = [
+	['Hakkında', yol('aciklamalar/hakkinda/')],
+	['Kurulum', yol('nasil-yapilir/kurulum/')],
+	['Belgeler', yol('belgeler/')],
+	['Paketler', yol('paketler/')],
+	['Topluluk', yol('aciklamalar/topluluk/')],
+	['Katkı Sağla', yol('katki-sagla/')],
 ];
 
-const bilgiler = [
-  ['Hızlı Başlangıç', 'İlk programını yaz ve çalıştır.', 'Başla →', y('baslangic/ilk-program/')],
-  ['Kurulum (pip)', 'Tek komutla kur.', 'pip install pars-turkce-dil', y('nasil-yapilir/kurulum/')],
-  ['Belgeler', 'Dil referansı ve standart kütüphane.', 'İncele →', y('basvuru/')],
-  ['Paketler', 'Paketleri bul veya kendini yayımla.', 'Göz at →', y('paketler/')],
+const kaynaklar = [
+	{
+		başlık: 'İlk programın',
+		metin: 'Türkçe bir program yaz, çalıştır ve temel sözdizimini öğren.',
+		bağlantı: 'Hızlı başlangıç',
+		yol: yol('hizli-baslangic/'),
+	},
+	{
+		başlık: 'PARS’ı edin',
+		metin: 'Python 3.10 veya üzeriyle terminalden kur.',
+		komut: 'pip install pars-turkce-dil',
+		bağlantı: 'Kurulum seçenekleri',
+		yol: yol('nasil-yapilir/kurulum/'),
+	},
+	{
+		başlık: 'Dil referansı',
+		metin: 'Anahtar kelimeleri, yerleşik fonksiyonları ve standart kütüphaneyi incele.',
+		bağlantı: 'Dil belgeleri',
+		yol: yol('basvuru/'),
+	},
+	{
+		başlık: 'Paketleri keşfet',
+		metin: 'Python kütüphanelerini kullan ve PARS Paket İndeksi’ne göz at.',
+		bağlantı: 'Paket indeksi',
+		yol: yol('paketler/'),
+	},
 ];
 
-const kartlar = [
-  ['Türkçe sözdizimi', 'Anahtar kelimeler, hata mesajları ve dokümantasyon Türkçe.', 'eğer · için · fonksiyon'],
-  ['Python ekosistemi', 'Tüm Python kütüphaneleri PARS içinden kullanılabilir.', 'içe_aktar requests'],
-  ['Paket yöneticisi', 'Paket yükle; PARS Paket İndeksi ile kütüphaneni yayımla.', 'parskur'],
-  ['Standart kütüphane', '35 modüllü Türkçe standart kütüphane, 31 örnek program.', 'matematik · dosya'],
+const sürümler = [
+	[parSürümü, 'Bölüm ve kalan, metin ekleri ve etkileşimli konsolda Türkçe metotlar.'],
+	['1.0.7', 'Python 3.10–3.15 uyumluluk testleri.'],
+	['1.0.6', 'Türkçe alfabe, Unicode kimlikler ve harf dönüşümleri.'],
 ];
 
-const yapilir = [
-  ['Web', 'Flask ve benzeri çerçevelerle API ve web uygulamaları.'],
-  ['Veri', 'Veri işleme, istatistik, dosya ve veritabanı otomasyonu.'],
-  ['Eğitim', 'Türkçe sözdizimi ile programlamaya giriş.'],
-  ['Otomasyon', 'Sistem komutları, süreç yönetimi ve günlük işler.'],
-];
-
-const surumler = [
-  ['2026-12-25', 'v1.0.7', 'Python 3.0–3.15 uyumluluk doğrulama ve test seti; sürüm bazlı testler.'],
-  ['2026-12-25', 'v1.0.6', 'Türkçe/Unicode çekirdek, 35. standart modül türkçe, sürüme bağlı sözdizimi, otopilot ve CPython API kataloğu.'],
-  ['2026-12-15', 'v1.0.5', 'Gölge AST/tip altyapısı, UTF-8 temeli ve kendi kendini güncelleme sistemi.'],
-  ['2026-12-13', 'v1.0.4', 'parsc C11 derleyici çekirdeği ve genişleyen standart kütüphane.'],
-  ['2026-12-10', 'v1.0.3', 'Python 3.15 tembel içe aktarma, %81 kapsam ve Diátaxis site yapısı.'],
-		['2026-12-07', 'v1.0.2', 'Türkçe komut yüzeyi, UTF-8 düzeltmesi ve CI temizliği.'],
-  ['2026-12-07', 'v1.0.1', 'İlk kararlı sürüm.'],
-  ['2026-12-07', 'v1.0.0', 'Türkçe programlama dilinin ilk sürümü.'],
+const topluluk = [
+	['Öğren ve paylaş', 'Örnekler, geri bildirim ve topluluk bağlantıları.', yol('aciklamalar/topluluk/')],
+	['Geliştirmeye katıl', 'Kod, test ve belgelere katkıda bulun.', yol('katki-sagla/')],
+	['Sorun bildir', 'Hataları ve özellik önerilerini GitHub’da paylaş.', `${github}/issues`],
 ];
 ---
 
-<StarlightPage
-	frontmatter={{
-		title: 'PARS',
-		description: 'PARS — Türkçe Programlama Dili. Pars gibi hızlı, Türkçe gibi güzel.',
-		template: 'splash',
-	}}
->
+<StarlightPage frontmatter={{
+	title: 'PARS',
+	description: 'Python ekosistemiyle çalışan Türkçe programlama dili PARS’ı kur, öğren ve kullan.',
+	template: 'splash',
+}}>
 	<div class="pars-ana">
-		<nav class="pars-nav" aria-label="Ana menü">
-			<div class="pars-konteyner pars-nav__ic">
-				{menu.map(([ad, bag]) => (
-					<a href={bag}>{ad}</a>
-				))}
-			</div>
-		</nav>
-
-		<section class="pars-hero">
-			<div class="pars-konteyner pars-hero__ic">
-				<div>
-					<h1>Pars gibi hızlı. Türkçe gibi güzel.</h1>
-					<p>
-						PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir
-						programlama dilidir.
-					</p>
-					<div class="pars-hero__butonlar">
-						<a class="pars-btn pars-btn--amber" href={y('hizli-baslangic/')}>Başla</a>
-						<a class="pars-btn pars-btn--cizgi" href="https://github.com/mrcbrbn5361/Pars">
-							GitHub
-						</a>
-					</div>
-					<div class="pars-hero__meta">
-						<span>PyPI · v1.0.7</span>
-						<span class="pars-kurulum-serit">
-							<span class="k-yorum">$</span> pip install pars-turkce-dil
-						</span>
+		<div class="giris">
+			<nav class="kapsayici gezinme" aria-label="Ana menü">
+				{menü.map(([ad, hedef]) => <a href={hedef}>{ad}</a>)}
+			</nav>
+			<section class="kapsayici tanitim" aria-labelledby="ana-baslik">
+				<div class="tanitim-metin">
+					<a class="surum" href={`${github}/releases/tag/v${parSürümü}`}>PARS {parSürümü} <span aria-hidden="true">↗︎</span></a>
+					<h1 id="ana-baslik">Türkçe yaz.<br /> <span>PARS ile çalıştır.</span></h1>
+					<p>Türkçe komutlarla program yaz, Python kütüphanelerinden yararlan ve projeni kendi dilinde geliştir.</p>
+					<div class="eylemler">
+						<a class="dugme" href={yol('hizli-baslangic/')}>Hızlı Başlangıç <span aria-hidden="true">→</span></a>
+						<a class="ikincil" href={yol('nasil-yapilir/kurulum/')}>PARS’ı kur</a>
 					</div>
 				</div>
+				<figure class="kod">
+					<figcaption><span>merhaba.pars</span><span>Örnek program</span></figcaption>
+					<pre><code><span class="y-kelime">fonksiyon</span> selamla(isim):
+    <span class="y-kelime">döndür</span> <span class="y-metin">f"Merhaba, &#123;isim&#125;!"</span>
 
-				<div class="pars-kod-panel pars-kod-panel--hero" data-egik aria-label="PARS kod örneği">
-					<div class="pars-kod-panel__ust">
-						<span class="pars-noktalar"><span></span><span></span><span></span></span>
-						<span>merhaba.pars</span>
-					</div>
-					<pre><code class="pars-kod-yazim"><span class="kod-satir" style="--s: 0"><span class="k-fonksiyon">yaz</span>(<span class="k-metin">"Merhaba, Dünya!"</span>)</span>
-
-<span class="kod-satir" style="--s: 1"><span class="k-yorum"># Türkçe anahtar kelimeler</span></span>
-<span class="kod-satir" style="--s: 2"><span class="k-anahtar">için</span> i <span class="k-anahtar">içinde</span> aralık(<span class="k-sayi">3</span>):</span>
-<span class="kod-satir" style="--s: 3">    <span class="k-fonksiyon">yaz</span>(<span class="k-metin">f"Merhaba &#123;i&#125;"</span>)<span class="pars-imlec" aria-hidden="true"></span></span></code></pre>
-				</div>
-			</div>
-		</section>
-
-		<div class="pars-serit" aria-hidden="true">
-			<div class="pars-serit__iz">
-				<span class="pars-serit__grup">eğer · için · fonksiyon · döndür · iken · sınıf · dene · hariç · içinde · aralık · yaz · değilse ·</span>
-				<span class="pars-serit__grup">eğer · için · fonksiyon · döndür · iken · sınıf · dene · hariç · içinde · aralık · yaz · değilse ·</span>
-			</div>
+<span class="y-kelime">için</span> isim <span class="y-kelime">içinde</span> [<span class="y-metin">"Dünya"</span>, <span class="y-metin">"PARS"</span>]:
+    <span class="y-fonksiyon">yaz</span>(selamla(isim))</code></pre>
+					<div class="cikti"><span>Çıktı</span><samp>Merhaba, Dünya!<br />Merhaba, PARS!</samp></div>
+				</figure>
+			</section>
 		</div>
-		<section id="hızlı-başlangıç" class="pars-kesit" style="padding-block: 0">
-			<div class="pars-konteyner">
-				<div class="pars-bilgi-grid">
-					{bilgiler.map(([baslik, aciklama, baglanti, hedef]) => (
-						<div class="belir">
-							<h3>{baslik}</h3>
-							<p>{aciklama}</p>
-							<a href={hedef}>{baglanti}</a>
-						</div>
-					))}
-				</div>
-			</div>
+
+		<section class="kapsayici kaynaklar" aria-label="PARS kaynakları">
+			{kaynaklar.map((kaynak) => (
+				<article>
+					<h2>{kaynak.başlık}</h2>
+					<p>{kaynak.metin}</p>
+					{kaynak.komut && <code>{kaynak.komut}</code>}
+					<a href={kaynak.yol}>{kaynak.bağlantı} <span aria-hidden="true">→</span></a>
+				</article>
+			))}
 		</section>
 
-		<section id="neden-pars" class="pars-kesit">
-			<div class="pars-konteyner">
-				<div class="pars-baslik-satir belir">
-					<h2>Neden PARS?</h2>
-					<a href={y('baslangic/genel-bakis/')}>Tümünü gör →</a>
-				</div>
-
-				<div class="pars-ozellik-satiri belir">
-					<div class="pars-ozellik-metin">
-						<span class="pars-etiket">Dil</span>
-						<h3>Türkçe sözdizimi, Python gücü</h3>
-						<p>
-							Anahtar kelimeler ve hata mesajları Türkçe; arka planda Python
-							çalıştığı için tüm Python kütüphaneleri PARS içinden
-							kullanılabilir.
-						</p>
-						<a href={y('baslangic/genel-bakis/')}>Daha fazla →</a>
+		<div class="guncel">
+			<div class="kapsayici guncel-grid">
+				<section class="liste" aria-labelledby="surum-baslik">
+					<div class="liste-baslik">
+						<h2 id="surum-baslik">Son sürümler</h2>
+						<a href={`${github}/releases`}>Tüm sürümler <span aria-hidden="true">↗︎</span></a>
 					</div>
-					<div class="pars-kod-panel">
-						<div class="pars-kod-panel__ust">
-							<span class="pars-noktalar"><span></span><span></span><span></span></span>
-							<span>fonksiyon.pars</span>
-						</div>
-						<pre><code><span class="k-anahtar">fonksiyon</span> selamla(isim):
-    <span class="k-anahtar">döndür</span> <span class="k-metin">f"Merhaba, &#123;isim&#125;!"</span>
-
-<span class="k-fonksiyon">yaz</span>(selamla(<span class="k-metin">"PARS"</span>))</code></pre>
-					</div>
-				</div>
-
-				<div class="pars-ozellik-satiri pars-ozellik-satiri--ters belir">
-					<div class="pars-ozellik-metin">
-						<span class="pars-etiket">Paketler</span>
-						<h3>Kendi kütüphaneni yayımla</h3>
-						<p>
-							<code>parskur</code> paketleri yönetir; PARS Paket İndeksi ile
-							topluluk kendi kütüphanelerini yayımlayıp kurabilir.
-						</p>
-						<a href={y('paketler/')}>Paketlere göz at →</a>
-					</div>
-					<div class="pars-kod-panel">
-						<div class="pars-kod-panel__ust">
-							<span class="pars-noktalar"><span></span><span></span><span></span></span>
-							<span>Terminal window</span>
-						</div>
-						<pre><code><span class="k-yorum">$</span> parskur yükle requests
-<span class="k-yorum">$</span> python -m build
-<span class="k-yorum">$</span> parskur yayınla dist/<span class="k-sayi">*.whl</span></code></pre>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section id="ozellikler" class="pars-kesit pars-kesit--yuzey">
-			<div class="pars-konteyner">
-				<div class="pars-baslik-satir belir">
-					<h2>Özellikler</h2>
-					<a href={y('basvuru/')}>Tümünü gör →</a>
-				</div>
-				<div class="pars-kart-grid">
-					{kartlar.map(([baslik, aciklama, etiket]) => (
-						<article class="pars-kart belir">
-							<h3>{baslik}</h3>
-							<p>{aciklama}</p>
-							<code>{etiket}</code>
-						</article>
-					))}
-				</div>
-			</div>
-		</section>
-
-		<section class="pars-kesit">
-			<div class="pars-konteyner">
-				<div class="pars-baslik-satir belir">
-					<h2>PARS ile neler yapılır?</h2>
-				</div>
-				<div class="pars-liste-iki">
-					{yapilir.map(([baslik, aciklama]) => (
-						<div class="belir">
-							<strong>{baslik}</strong>
-							<span>{aciklama}</span>
-						</div>
-					))}
-				</div>
-			</div>
-		</section>
-
-		<section id="komutlar" class="pars-kesit pars-kesit--yuzey">
-			<div class="pars-konteyner">
-				<div class="pars-baslik-satir belir">
-					<h2>Komutlar</h2>
-					<a href={y('komutlar/')}>Komut satırı →</a>
-				</div>
-				<div class="pars-terminal belir">
-					<div><span class="c-komut">pars dosya.pars</span> <span class="c-yorum"># çalıştır</span></div>
-					<div><span class="c-komut">pars</span> <span class="c-bayrak">-g</span> <span class="c-yorum"># etkileşimli mod (REPL)</span></div>
-					<div><span class="c-komut">pars</span> <span class="c-bayrak">-çevir</span> dosya.pars <span class="c-yorum"># Python karşılığını göster</span></div>
-					<div><span class="c-komut">pars</span> <span class="c-bayrak">-kontrol</span> dosya.pars <span class="c-yorum"># sözdizimi kontrolü</span></div>
-					<div><span class="c-komut">pars derle</span> dosya.pars <span class="c-yorum"># Python'a derle</span></div>
-					<div><span class="c-komut">pars</span> <span class="c-bayrak">--denetle</span> dosya.pars <span class="c-yorum"># tip denetimi</span></div>
-					<div><span class="c-komut">pars güncelle</span> <span class="c-bayrak">--kontrol-et</span> <span class="c-yorum"># kendi kendini güncelle</span></div>
-					<div><span class="c-komut">parskur yükle</span> requests <span class="c-yorum"># paket yükle (pip yerine)</span></div>
-					<div><span class="c-komut">parspy</span> dosya.py <span class="c-yorum"># Python çalıştır (python yerine)</span></div>
-				</div>
-			</div>
-		</section>
-
-		<section class="pars-kesit">
-			<div class="pars-konteyner pars-haber-grid">
-				<div>
-					<div class="pars-baslik-satir belir">
-						<h2>Sürüm notları</h2>
-						<a href="https://github.com/mrcbrbn5361/Pars/releases">Tümü →</a>
-					</div>
-					<ul class="pars-haber-listesi belir">
-						{surumler.map(([tarih, etiket, not]) => (
-							<li>
-								<time>{tarih}</time>
-								<a href={`https://github.com/mrcbrbn5361/Pars/releases/tag/${etiket}`}>
-									{etiket} — {not}
-								</a>
-							</li>
+					<ul>
+						{sürümler.map(([sürüm, açıklama]) => (
+							<li><a href={`${github}/releases/tag/v${sürüm}`}>PARS {sürüm}</a><span>{açıklama}</span></li>
 						))}
 					</ul>
-				</div>
-				<div>
-					<div class="pars-baslik-satir belir">
-						<h2>Değişiklik günlüğü</h2>
-						<a href={y('aciklamalar/topluluk/')}>Tümü →</a>
-					</div>
-					<ul class="pars-haber-listesi belir">
-						<li><time>1.0.7</time><a href={y('aciklamalar/hakkinda/')}>Python 3.0–3.15 uyumluluk doğrulama ve test seti</a></li>
-						<li><time>1.0.6</time><a href={y('ozellikler/')}>Türkçe/Unicode çekirdek, 35. standart modül ve sürüme bağlı sözdizimi</a></li>
-						<li><time>1.0.5</time><a href={y('komutlar/')}>Kendi kendini güncelleme, tip denetimi ve UTF-8 temeli</a></li>
-						<li><time>1.0.4</time><a href={y('basvuru/standart-kutuphane/')}>parsc C11 derleyici çekirdeği ve genişleyen standart kütüphane</a></li>
-						<li>
-							<time>1.0.3</time>
-							<a href={y('aciklamalar/topluluk/')}>Python 3.15 desteği, %81 kapsam ve Diátaxis yapısı</a>
-						</li>
-						<li>
-							<time>1.0.2</time>
-							<a href={y('komutlar/')}>Türkçe komut yüzeyi ve UTF-8 düzeltmesi</a>
-						</li>
-						<li>
-							<time>0.1.0</time>
-							<a href={y('paketler/pars-ornek-merhaba/')}>Örnek paket ve Paket İndeksi MVP</a>
-						</li>
-						<li>
-							<time>v1</time>
-							<a href={y('basvuru/')}>Dil referansı ve standart kütüphane</a>
-						</li>
+				</section>
+				<section class="liste" aria-labelledby="topluluk-baslik">
+					<div class="liste-baslik"><h2 id="topluluk-baslik">Topluluk</h2></div>
+					<ul>
+						{topluluk.map(([ad, açıklama, hedef]) => (
+							<li><a href={hedef}>{ad}</a><span>{açıklama}</span></li>
+						))}
 					</ul>
-				</div>
+				</section>
 			</div>
-		</section>
+		</div>
 
-		<section id="katkı-sağla" class="pars-cta">
-			<div class="pars-konteyner pars-cta__ic belir">
-				<div>
-					<div class="pars-cta__on">&gt;&gt;&gt;</div>
-					<h2>PARS açık kaynak</h2>
-					<p>Hata bildir, doküman yaz, paket yayımla. MIT lisansıyla geliştiriliyor.</p>
-				</div>
-				<div class="pars-hero__butonlar" style="margin: 0">
-					<a class="pars-btn pars-btn--amber" href="https://github.com/mrcbrbn5361/Pars">
-						GitHub'da katkı sağla
-					</a>
-					<a class="pars-btn pars-btn--cizgi" href={y('belgeler/')}>Belgeleri oku</a>
-				</div>
-			</div>
-		</section>
-
-		<footer class="pars-footer">
-			<div class="pars-konteyner">
-				<div class="pars-footer__kolonlar">
-					<div>
-						<h3>Dil</h3>
-						<ul>
-							<li><a href={y('hizli-baslangic/')}>Başlangıç</a></li>
-							<li><a href={y('basvuru/')}>Belgeler</a></li>
-							<li><a href={y('baslangic/genel-bakis/')}>Özellikler</a></li>
-							<li><a href={y('komutlar/')}>Komutlar</a></li>
-						</ul>
-					</div>
-					<div>
-						<h3>Paketler</h3>
-						<ul>
-							<li><a href={y('paketler/')}>Paket indeksi</a></li>
-							<li><a href={y('paketler/')}>parskur</a></li>
-							<li><a href={y('paketler/pars-ornek-merhaba/')}>Yayımlama</a></li>
-						</ul>
-					</div>
-					<div>
-						<h3>Topluluk</h3>
-						<ul>
-							<li><a href="https://github.com/mrcbrbn5361/Pars">GitHub</a></li>
-							<li><a href={y('aciklamalar/topluluk/')}>Katkı</a></li>
-							<li><a href="https://github.com/mrcbrbn5361/Pars/issues">Hata bildir</a></li>
-						</ul>
-					</div>
-					<div>
-						<h3>Kaynaklar</h3>
-						<ul>
-							<li><a href="https://pypi.org/project/pars-turkce-dil/">PyPI</a></li>
-							<li><a href="https://github.com/mrcbrbn5361/Pars/releases">Sürüm notları</a></li>
-							<li><a href={y('aciklamalar/hakkinda/')}>Lisans (MIT)</a></li>
-						</ul>
-					</div>
-					<div>
-						<h3>İletişim</h3>
-						<ul>
-							<li><a href="mailto:miracbirben@gmail.com">miracbirben@gmail.com</a></li>
-							<li><a href="https://github.com/mrcbrbn5361">@mrcbrbn5361</a></li>
-						</ul>
-					</div>
-				</div>
-				<div class="pars-footer__alt">
-					<span>© {yil} PARS · Açık kaynak · MIT</span>
-					<a href="#_top">Yukarı dön ▲</a>
-				</div>
+		<footer class="alt">
+			<div class="kapsayici">
+				<a class="alt-marka" href={yol()}>PARS</a>
+				<nav aria-label="Alt menü">
+					<a href={yol('komutlar/')}>Komutlar</a>
+					<a href={yol('ozellikler/')}>Özellikler</a>
+					<a href={github}>GitHub</a>
+					<a href={`${github}/blob/main/LICENSE`}>MIT Lisansı</a>
+				</nav>
 			</div>
 		</footer>
 	</div>
 </StarlightPage>
 
-<script>
-	const azalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-	if (!azalt && 'IntersectionObserver' in window) {
-		const gozlemci = new IntersectionObserver(
-			(girisler) => {
-				for (const giris of girisler) {
-					if (!giris.isIntersecting) continue;
-					giris.target.classList.add('gorundu');
-					gozlemci.unobserve(giris.target);
-				}
-			},
-			{ threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
-		);
-
-		document.querySelectorAll<HTMLElement>('.belir').forEach((oge) => {
-			oge.classList.add('belir--hazir');
-			gozlemci.observe(oge);
-		});
-	}
-
-	if (!azalt && window.matchMedia('(pointer: fine)').matches) {
-		document.querySelectorAll<HTMLElement>('[data-egik]').forEach((panel) => {
-			panel.addEventListener('pointermove', (olay) => {
-				const kutu = panel.getBoundingClientRect();
-				const x = (olay.clientX - kutu.left) / kutu.width - 0.5;
-				const y = (olay.clientY - kutu.top) / kutu.height - 0.5;
-				panel.style.setProperty('--egik-y', `${(x * 6).toFixed(2)}deg`);
-				panel.style.setProperty('--egik-x', `${(-y * 6).toFixed(2)}deg`);
-			});
-			panel.addEventListener('pointerleave', () => {
-				panel.style.setProperty('--egik-x', '0deg');
-				panel.style.setProperty('--egik-y', '0deg');
-			});
-		});
-	}
-</script>
-
 <style>
-	/* Bu sayfada Starlight'ın varsayılan footer'ını gizle (kendi footer'ımız var). */
-	:global(body:has(.pars-footer) .sl-flex.kudos) {
-		display: none;
+	.pars-ana { --sari: #ffd375; --acik-mavi: #b9cee4; line-height: 1.55; }
+	.kapsayici { width: min(100% - 4rem, 72rem); margin-inline: auto; }
+	.giris { background: linear-gradient(126deg, #18283f 0%, #1c3652 65%, #254760 100%); color: #f5f8ff; padding-top: 1rem; }
+	.gezinme { display: grid; grid-template-columns: repeat(6, 1fr); background: #284661; border: 1px solid #52708a; border-radius: .45rem; }
+	.gezinme a { display: grid; place-items: center; margin: 0; min-height: 3.15rem; padding: .55rem; text-align: center; color: inherit; font-weight: 700; text-decoration: none; }
+	.gezinme a + a { border-inline-start: 1px solid #52708a; }
+	.gezinme a:hover, .gezinme a:focus-visible { background: #385b79; }
+	.tanitim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3rem, 6vw, 5rem); }
+	.surum { display: inline-flex; gap: .55rem; align-items: center; color: #ffe3a5; font-weight: 700; font-size: .92rem; text-decoration: none; border-bottom: 1px solid #b29b68; }
+	.tanitim h1 { color: #fafcff; font-size: clamp(2.85rem, 5.55vw, 5rem); font-weight: 700; line-height: .99; letter-spacing: -.045em; margin: 1rem 0; }
+	.tanitim h1 span { color: var(--sari); }
+	.tanitim p { color: #deebf8; font-size: clamp(1.075rem, 1.8vw, 1.3rem); max-width: 29rem; margin: 1.2rem 0 0; }
+	.eylemler { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.65rem; }
+	.eylemler a { margin: 0; font-weight: 700; }
+	.dugme { display: inline-flex; align-items: center; gap: 1rem; background: var(--sari); color: #24231e; padding: .68rem 1.05rem; border-radius: .35rem; text-decoration: none; }
+	.dugme:hover { background: #ffe3a5; }
+	.ikincil { color: #f5f8ff; text-underline-offset: .25em; }
+	.kod { min-width: 0; margin: 0; border: 1px solid #597189; border-radius: .55rem; background: #0c1930; overflow: hidden; box-shadow: .65rem .65rem 0 #0c193048; }
+	.kod figcaption, .cikti { display: flex; gap: 1rem; justify-content: space-between; padding: .8rem 1.1rem; margin: 0; color: var(--acik-mavi); font-size: .9rem; background: #132944; }
+	.kod figcaption span:first-child { color: #edf4ff; font-family: var(--sl-font-mono); }
+	.kod pre { margin: 0; padding: 1.2rem 1.1rem; border: 0; border-radius: 0; background: transparent; color: #edf4ff; overflow-x: auto; }
+	.kod pre code { font-size: clamp(.77rem, 1.3vw, .98rem); line-height: 1.75; }
+	.y-kelime { color: #a7c9ff; }
+	.y-metin { color: #b9e5ae; }
+	.y-fonksiyon { color: var(--sari); }
+	.cikti { justify-content: flex-start; align-items: baseline; border-top: 1px solid #354f6b; }
+	.cikti samp { color: #e2edf7; margin: 0; font-size: .84rem; }
+	.kaynaklar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; padding-block: 2rem; }
+	.kaynaklar article { display: flex; flex-direction: column; margin: 0; padding: 1.1rem; border: 1px solid var(--line); border-top: 3px solid #5f7993; border-radius: .25rem; background: var(--surface); }
+	.kaynaklar h2, .liste h2 { font-size: 1.45rem; line-height: 1.2; color: var(--ink); margin: 0; letter-spacing: -.02em; }
+	.kaynaklar p { color: var(--ink-muted); margin: .55rem 0 .75rem; }
+	.kaynaklar article > code { display: block; margin: 0 0 .8rem; overflow-wrap: anywhere; font-size: .77rem; }
+	.kaynaklar a { display: inline-block; align-self: flex-start; margin-top: auto; }
+	.kaynaklar a, .liste a { font-weight: 700; text-underline-offset: .2em; }
+	.guncel { margin: 0; padding-block: 2rem 2.4rem; background: var(--surface-alt); border-block: 1px solid var(--line); }
+	.guncel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+	.liste { margin: 0; }
+	.liste-baslik { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; border-bottom: 2px solid #5f7993; padding-bottom: .65rem; }
+	.liste-baslik a { font-size: .88rem; }
+	.liste ul { list-style: none; margin: 0; padding: 0; }
+	.liste li { display: flex; flex-wrap: wrap; gap: .18rem .8rem; margin: 0; padding: .68rem 0; border-bottom: 1px solid var(--line); }
+	.liste li a { flex: 0 0 8.8rem; }
+	.liste li span { flex: 1 1 9rem; color: var(--ink-muted); margin: 0; }
+	.alt { margin: 0; background: #142338; color: #e6eff9; padding-block: 1.25rem; }
+	.alt > div, .alt nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.35rem; }
+	.alt > div { justify-content: space-between; }
+	.alt a { color: inherit; margin: 0; }
+	.alt-marka { font-size: 1.25rem; font-weight: 700; text-decoration: none; letter-spacing: .12em; }
+	.pars-ana a:focus-visible { outline: 2px solid #d28324; outline-offset: 3px; }
+	@media (max-width: 60rem) {
+		.kaynaklar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 45rem) {
+		.kapsayici { width: calc(100% - 2rem); }
+		.tanitim, .guncel-grid { grid-template-columns: minmax(0, 1fr); }
+		.gezinme { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.gezinme a:nth-child(4) { border-inline-start: 0; }
+		.gezinme a:nth-child(n+4) { border-top: 1px solid #52708a; }
+		.tanitim { gap: 1.7rem; }
+	}
+	@media (max-width: 28rem) {
+		.kaynaklar { grid-template-columns: minmax(0, 1fr); }
 	}
 </style>

@@ -11,7 +11,7 @@ PARS Etkileşimli Konsol (REPL)
 """
 
 import code
-from . import kodlama
+from . import kodlama, metot_koprusu
 from .ceviri import cevir
 from .hatalar import hata_goster
 from .yurutucu import ad_alani_olustur, PARS_SURUM
@@ -174,7 +174,7 @@ def repl_baslat() -> None:
 
         # ifade olarak değerlendir (sonucu yazdır)
         try:
-            derlenmis = compile(python_kodu, '<repl>', 'eval')
+            derlenmis = compile(metot_koprusu.uygula(python_kodu, mod='eval'), '<repl>', 'eval')
             sonuc = eval(derlenmis, alan)
             if sonuc is not None:
                 print(_goster(sonuc))
@@ -187,7 +187,7 @@ def repl_baslat() -> None:
 
         # ifade değilse çalıştır
         try:
-            derlenmis = compile(python_kodu, '<repl>', 'exec')
+            derlenmis = compile(metot_koprusu.uygula(python_kodu), '<repl>', 'exec')
             exec(derlenmis, alan)
         except SystemExit:
             break

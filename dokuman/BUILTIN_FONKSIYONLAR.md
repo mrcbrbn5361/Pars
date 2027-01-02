@@ -67,6 +67,7 @@ envanter `.autopilot/INVENTORY.json` → `yerlesik_eslesmesi`).
 | PARS | Python |
 |---|---|
 | `mutlak(x)` | `abs(x)` |
+| `bölüm_kalan(sayı, bölen)` | `divmod(sayı, bölen)` |
 | `yuvarlak(x)` | `round(x)` |
 | `toplam(l)` | `sum(l)` |
 | `maksimum(l)` | `max(l)` |

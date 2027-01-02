@@ -1,8 +1,21 @@
 # Değişiklik Günlüğü
 
-Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini ve
-[Semantic Versioning](https://semver.org/lang/tr/) ilkelerini izler.
+Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini izler.
 Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md)
+
+## [1.0.8] - 2027-01-02
+
+### Eklenen
+
+- `bölüm_kalan(sayı, bölen)`, Python `divmod` ile aynı bölüm ve kalan demetini döndürür.
+- `ön_eki_kaldır` ve `son_eki_kaldır` çağrıları, Python `removeprefix` ve
+  `removesuffix` işlemlerine erişir. Nesnenin kendi Türkçe metodu varsa o çağrılır.
+- Etkileşimli konsol, dosya çalıştırma yoluyla aynı Türkçe metot köprüsünü kullanır.
+- Sürüm denetimi, çekirdek ve VS Code uzantısıyla birlikte otopilot kayıtlarını da doğrular.
+
+### Değişen
+
+- Astro ana sayfası, dil kaynaklarına ve son sürümlere doğrudan erişim sunan yeni düzene geçti.
 
 ## [1.0.7] - 2026-12-25
 

@@ -261,6 +261,7 @@ PARS_BUILTINS: Dict[str, Any] = {
 
     # ── MATEMATİK ─────────────────────────────────────────────────────────
     'mutlak':               abs,
+    'bölüm_kalan':          divmod,
     'yuvarlak':             round,
     'toplam':               sum,
     'maksimum':             max,
@@ -437,6 +438,7 @@ METOT_ESLEME = {
     'böl': 'split', 'birleştir': 'join', 'kırp': 'strip',
     'değiştir': 'replace', 'büyüt': 'upper', 'küçült': 'lower',
     'başlıyor_mu': 'startswith', 'bitiyor_mu': 'endswith',
+    'ön_eki_kaldır': 'removeprefix', 'son_eki_kaldır': 'removesuffix',
     'anahtarlar': 'keys', 'değerler': 'values', 'öğeler': 'items',
     'al': 'get', 'satır_oku': 'readline', 'satırları_oku': 'readlines',
     'büyük_harf': 'upper', 'küçük_harf': 'lower',

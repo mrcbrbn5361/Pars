@@ -18,7 +18,9 @@ from typing import Tuple
 from .esleme import KELIME_ESLEME, METOT_ESLEME, PARS_ISTISNALAR
 from .tokenizer import tokenize
 
-_KOPRU_ILE_COZULEN_METOTLAR = frozenset(('ekle', 'sil', 'güncelle'))
+_KOPRU_ILE_COZULEN_METOTLAR = frozenset((
+    'ekle', 'sil', 'güncelle', 'ön_eki_kaldır', 'son_eki_kaldır',
+))
 
 _ONEK_RE = re.compile(r'^([rRbBuUfF]{0,2})(.*)$', re.DOTALL)
 

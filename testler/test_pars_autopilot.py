@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """PARS otopilot sürüm, durum, envanter, CLI ve katalog testleri.
 
-Tüm testler geçicidir (``tmp_path``) ve gerçek ``.autopilot/`` dizinine
-yazmaz; katalog testleri yalnızca depodaki ``PYTHON_KATALOGU.json``
-dosyasını okur. Ağ çağrısı yapılmaz.
+Testler gerçek ``.autopilot/`` dizinine yazmaz. Sürüm kayıtları ve katalog
+depodan okunur. Ağ çağrısı yapılmaz.
 """
 
 import json
@@ -126,14 +125,28 @@ def otopilot_dizini(tmp_path, monkeypatch):
 
 # ── versioning ───────────────────────────────────────────────────────────
 
+def test_depodaki_surum_kayitlari():
+    mevcut = cli._pars_surumu()
+    sonraki = versioning.sonraki_surum_metni(mevcut)
+    surum = state.json_oku('VERSION', GERCEK_AUTOPILOT)
+    assert surum['mevcut'] == mevcut
+    assert surum['sonraki'] == surum['hedef'] == sonraki
+    for dosya in ('STATE', 'ROADMAP'):
+        veri = state.json_oku(dosya, GERCEK_AUTOPILOT)
+        assert veri['mevcut_surum'] == mevcut
+        assert veri['hedef_surum'] == sonraki
+
+
 @pytest.mark.parametrize('mevcut,beklenen', [
     ('1.0.0', '1.0.1'),
+    ('1.0.7', '1.0.8'),
     ('1.0.8', '1.0.9'),
     ('1.0.9', '1.1.0'),
     ('1.1.0', '1.1.1'),
     ('1.1.9', '1.2.0'),
     ('1.8.9', '1.9.0'),
     ('1.9.9', '2.0.0'),
+    ('2.0.0', '2.0.1'),
     ('2.9.9', '3.0.0'),
     ('9.9.9', '10.0.0'),
     ('10.0.0', '10.0.1'),

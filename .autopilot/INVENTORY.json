@@ -19,11 +19,13 @@
     "satır_oku": "readline",
     "satırları_oku": "readlines",
     "sil": "remove",
+    "son_eki_kaldır": "removesuffix",
     "sırala": "sort",
     "temizle": "clear",
     "ters_çevir": "reverse",
     "uzat": "extend",
     "çıkar": "pop",
+    "ön_eki_kaldır": "removeprefix",
     "öğeler": "items"
   },
   "metot_kapsami": {
@@ -53,6 +55,8 @@
         "lower",
         "pop",
         "remove",
+        "removeprefix",
+        "removesuffix",
         "replace",
         "reverse",
         "split",
@@ -60,7 +64,7 @@
         "strip",
         "upper"
       ],
-      "eslenen_sayisi": 15,
+      "eslenen_sayisi": 17,
       "eslenmeyen_metotlar": [
         "capitalize",
         "center",
@@ -84,8 +88,6 @@
         "lstrip",
         "maketrans",
         "partition",
-        "removeprefix",
-        "removesuffix",
         "rfind",
         "rindex",
         "rjust",
@@ -98,7 +100,7 @@
         "translate",
         "zfill"
       ],
-      "kapsam_orani": 0.3,
+      "kapsam_orani": 0.34,
       "python_metot_sayisi": 50
     },
     "bytes": {
@@ -106,13 +108,15 @@
         "endswith",
         "join",
         "lower",
+        "removeprefix",
+        "removesuffix",
         "replace",
         "split",
         "startswith",
         "strip",
         "upper"
       ],
-      "eslenen_sayisi": 8,
+      "eslenen_sayisi": 10,
       "eslenmeyen_metotlar": [
         "capitalize",
         "center",
@@ -135,8 +139,6 @@
         "lstrip",
         "maketrans",
         "partition",
-        "removeprefix",
-        "removesuffix",
         "rfind",
         "rindex",
         "rjust",
@@ -149,7 +151,7 @@
         "translate",
         "zfill"
       ],
-      "kapsam_orani": 0.1905,
+      "kapsam_orani": 0.2381,
       "python_metot_sayisi": 42
     },
     "complex": {
@@ -312,13 +314,15 @@
         "endswith",
         "join",
         "lower",
+        "removeprefix",
+        "removesuffix",
         "replace",
         "split",
         "startswith",
         "strip",
         "upper"
       ],
-      "eslenen_sayisi": 8,
+      "eslenen_sayisi": 10,
       "eslenmeyen_metotlar": [
         "capitalize",
         "casefold",
@@ -346,8 +350,6 @@
         "lstrip",
         "maketrans",
         "partition",
-        "removeprefix",
-        "removesuffix",
         "rfind",
         "rindex",
         "rjust",
@@ -360,7 +362,7 @@
         "translate",
         "zfill"
       ],
-      "kapsam_orani": 0.1702,
+      "kapsam_orani": 0.2128,
       "python_metot_sayisi": 47
     },
     "tuple": {
@@ -655,6 +657,7 @@
     "bicimle",
     "biçimle",
     "buyuk_harf",
+    "bölüm_kalan",
     "büyük_harf",
     "cagrılabilir_mi",
     "calistir_kod",
@@ -1987,7 +1990,6 @@
     "UserWarning",
     "ValueError",
     "Warning",
-    "WindowsError",
     "ZeroDivisionError",
     "abs",
     "aiter",
@@ -2335,8 +2337,8 @@
       "veriler/python_surumleri.json",
       "veriler/pypi_kategorileri.json"
     ],
-    "platform": "Windows",
-    "python_surumu": "3.12.10"
+    "platform": "Linux",
+    "python_surumu": "3.12.14"
   },
   "turkce_eslemeler": {
     "anahtar_kelimeler": {
@@ -2503,8 +2505,8 @@
       "anahtar_kelime": 62,
       "dinamik_kopru": 50,
       "istisna": 66,
-      "metot": 25,
-      "yerlesik": 125
+      "metot": 27,
+      "yerlesik": 126
     },
     "sayisi": 62,
     "turkce_karakterli_sayisi": 21
@@ -2513,12 +2515,12 @@
     "anahtar_kelime_sayisi": 62,
     "benzersiz_python_istisna_sayisi": 32,
     "dinamik_kopru": true,
-    "eslenen_pars_yerlesik_sayisi": 112,
-    "eslenen_python_metot_sayisi": 23,
-    "eslenen_python_yerlesik_sayisi": 68,
+    "eslenen_pars_yerlesik_sayisi": 113,
+    "eslenen_python_metot_sayisi": 25,
+    "eslenen_python_yerlesik_sayisi": 69,
     "istisna_sayisi": 66,
-    "metot_esleme_sayisi": 25,
-    "ortalama_metot_kapsam_orani": 0.2291,
+    "metot_esleme_sayisi": 27,
+    "ortalama_metot_kapsam_orani": 0.2555,
     "pars_durum_sayilari": {
       "destekleniyor": 13,
       "kismi": 20,
@@ -2526,15 +2528,15 @@
       "uyumluluk": 41
     },
     "pars_standart_all_sayisi": 35,
-    "pars_yerlesik_sayisi": 125,
+    "pars_yerlesik_sayisi": 126,
     "pypi_kategori_sayisi": 15,
     "pypi_paket_sayisi": 75,
     "python_ozellik_sayisi": 91,
     "python_surum_sayisi": 16,
-    "python_surumu": "3.12.10",
-    "python_yerlesik_sayisi": 150,
+    "python_surumu": "3.12.14",
+    "python_yerlesik_sayisi": 149,
     "standart_modul_sayisi": 35,
-    "yerlesik_kapsam_orani": 0.4533
+    "yerlesik_kapsam_orani": 0.4631
   },
   "yerlesik_eslesmesi": {
     "acik": "open",
@@ -2548,6 +2550,7 @@
     "bellek_görünümü": "memoryview",
     "bicimle": "format",
     "biçimle": "format",
+    "bölüm_kalan": "divmod",
     "cagrılabilir_mi": "callable",
     "calistir_kod": "exec",
     "cikis": "quit",
@@ -2651,8 +2654,8 @@
     "özellikler": "vars"
   },
   "yerlesik_kapsami": {
-    "eslenen_pars_yerlesik_sayisi": 112,
-    "eslenen_python_yerlesik_sayisi": 68,
+    "eslenen_pars_yerlesik_sayisi": 113,
+    "eslenen_python_yerlesik_sayisi": 69,
     "eslenmeyen_pars_yerlesikler": [
       "baslik_harf",
       "başlık_harf",
@@ -2739,7 +2742,6 @@
       "UserWarning",
       "ValueError",
       "Warning",
-      "WindowsError",
       "ZeroDivisionError",
       "aiter",
       "anext",
@@ -2747,17 +2749,16 @@
       "breakpoint",
       "copyright",
       "credits",
-      "divmod",
       "exit",
       "globals",
       "hash",
       "license",
       "locals"
     ],
-    "pars_kapsam_orani": 0.896,
-    "pars_yerlesik_sayisi": 125,
-    "python_kapsam_orani": 0.4533,
-    "python_yerlesik_sayisi": 150,
+    "pars_kapsam_orani": 0.8968,
+    "pars_yerlesik_sayisi": 126,
+    "python_kapsam_orani": 0.4631,
+    "python_yerlesik_sayisi": 149,
     "sarmalayicilar": {
       "importlib.import_module": [
         "modul_al",

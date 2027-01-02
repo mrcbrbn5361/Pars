@@ -3,7 +3,7 @@ REPL testleri
 """
 
 from pars import __version__
-from pars.cekirdek.repl import PARS_SURUM, BANNER, YARDIM
+from pars.cekirdek.repl import PARS_SURUM, BANNER, YARDIM, repl_baslat
 
 
 class TestREPL:
@@ -21,3 +21,13 @@ class TestREPL:
         assert "fonksiyon" in YARDIM
         assert "yaz" in YARDIM
         assert ".yardim" in YARDIM or ".yardım" in YARDIM
+
+    def test_turkce_metot_cagrilari(self, monkeypatch, capsys):
+        girisler = iter([
+            'metin = "ön-metin-son".ön_eki_kaldır("ön-")',
+            'metin.son_eki_kaldır("-son")',
+            '.çıkış',
+        ])
+        monkeypatch.setattr("builtins.input", lambda _: next(girisler))
+        repl_baslat()
+        assert "'metin'" in capsys.readouterr().out.splitlines()

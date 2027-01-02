@@ -1,9 +1,14 @@
 ---
 title: Özellikler
-description: PARS 1.0.7 temel yetenekleri.
+description: PARS dilinin temel yetenekleri ve sürümlere göre eklenen özellikler.
 ---
 
-PARS 1.0.7'nin temel yetenekleri.
+## Türkçe yerleşik ve metotlar (1.0.8)
+
+- `bölüm_kalan(17, 5)` bölümü ve kalanı `(3, 2)` olarak döndürür.
+- `"ön-metin".ön_eki_kaldır("ön-")` ve `"metin-son".son_eki_kaldır("-son")`
+  çağrıları `"metin"` değerini döndürür.
+- Bu çağrılar PARS dosyalarında ve etkileşimli konsolda kullanılabilir.
 
 ## Türkçe/Unicode çekirdek (1.0.6)
 
