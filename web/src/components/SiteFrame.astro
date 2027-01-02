@@ -1,0 +1,60 @@
+---
+import PageFrame from '@astrojs/starlight/components/PageFrame.astro';
+
+const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
+const github = 'https://github.com/mrcbrbn5361/Pars';
+---
+
+<div class="pars-site-frame">
+	<PageFrame>
+		<slot name="header" slot="header" />
+		<slot name="sidebar" slot="sidebar" />
+		<slot />
+	</PageFrame>
+
+	<footer class="pars-site-footer">
+		<div class="pars-shell">
+			<a class="marka" href={`${taban}/`}>PARS</a>
+			<nav aria-label="Alt menü">
+				<a href={`${taban}/komutlar/`}>Komutlar</a>
+				<a href={`${taban}/ozellikler/`}>Özellikler</a>
+				<a href={github}>GitHub</a>
+				<a href={`${github}/blob/main/LICENSE`}>MIT Lisansı</a>
+			</nav>
+		</div>
+	</footer>
+</div>
+
+<style>
+	.pars-site-frame {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+	.pars-site-frame > :global(.page) {
+		flex: 1;
+		min-height: 0;
+	}
+	.pars-site-footer {
+		position: relative;
+		z-index: var(--sl-z-index-toc);
+		background: #142338;
+		color: #e6eff9;
+		padding-block: 1.25rem;
+	}
+	.pars-site-footer > div,
+	.pars-site-footer nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: .6rem 1.35rem;
+	}
+	.pars-site-footer > div { justify-content: space-between; }
+	.pars-site-footer a { color: inherit; }
+	.marka {
+		font-size: 1.25rem;
+		font-weight: 700;
+		text-decoration: none;
+		letter-spacing: .12em;
+	}
+</style>

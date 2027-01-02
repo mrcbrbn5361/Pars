@@ -49,6 +49,8 @@ export default defineConfig({
 			},
 			customCss: ['./src/styles/tema.css'],
 			components: {
+				Header: './src/components/SiteHeader.astro',
+				PageFrame: './src/components/SiteFrame.astro',
 				TableOfContents: './src/components/TableOfContents.astro',
 				MobileTableOfContents: './src/components/MobileTableOfContents.astro',
 			},
@@ -69,11 +71,10 @@ export default defineConfig({
 				},
 			],
 			sidebar: [
-				{ label: 'Hızlı Başlangıç ve Sözdizimi Özeti', slug: 'hizli-baslangic' },
+				{ label: 'Hızlı Başlangıç', slug: 'hizli-baslangic' },
 				{
 					label: 'Giriş',
 					items: [
-						{ label: 'Başlangıç', link: '/hizli-baslangic/' },
 						{ label: 'Belgeler', slug: 'belgeler' },
 						{ label: 'Özellikler', slug: 'ozellikler' },
 						{ label: 'Komutlar', slug: 'komutlar' },
@@ -92,7 +93,6 @@ export default defineConfig({
 					items: [
 						{ label: 'Kurulum', slug: 'nasil-yapilir/kurulum' },
 						{ label: 'Etkileşimli Mod (REPL)', slug: 'nasil-yapilir/repl' },
-						{ label: 'Komut Satırı', link: '/komutlar/' },
 					],
 				},
 				{

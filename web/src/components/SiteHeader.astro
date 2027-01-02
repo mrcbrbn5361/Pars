@@ -1,0 +1,91 @@
+---
+import Header from '@astrojs/starlight/components/Header.astro';
+
+const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
+const yol = Astro.url.pathname.slice(taban.length).replace(/^\/+|\/+$/g, '');
+
+const menu = [
+	{ ad: 'Hakkında', hedef: 'aciklamalar/hakkinda', yollar: ['aciklamalar/hakkinda'] },
+	{ ad: 'Kurulum', hedef: 'nasil-yapilir/kurulum', yollar: ['nasil-yapilir/kurulum'] },
+	{
+		ad: 'Belgeler',
+		hedef: 'belgeler',
+		yollar: ['belgeler', 'baslangic', 'basvuru', 'hizli-baslangic', 'nasil-yapilir', 'komutlar', 'ozellikler'],
+	},
+	{ ad: 'Paketler', hedef: 'paketler', yollar: ['paketler'] },
+	{ ad: 'Topluluk', hedef: 'aciklamalar/topluluk', yollar: ['aciklamalar/topluluk'] },
+	{ ad: 'Katkı Sağla', hedef: 'katki-sagla', yollar: ['katki-sagla'] },
+];
+
+const etkin = menu.find(({ hedef }) => yol === hedef || yol.startsWith(hedef + '/'))
+	?? menu.find(({ yollar }) => yollar.some((parça) => yol === parça || yol.startsWith(parça + '/')));
+---
+
+<div class="pars-site-bar">
+	<div class="pars-shell"><Header /></div>
+</div>
+<div class="pars-menu-band">
+	<nav class="pars-shell pars-menu" aria-label="Ana menü">
+		{menu.map((madde) => (
+			<a
+				href={`${taban}/${madde.hedef}/`}
+				aria-current={madde === etkin ? (yol === madde.hedef ? 'page' : 'location') : undefined}
+			>{madde.ad}</a>
+		))}
+	</nav>
+</div>
+
+<style>
+	.pars-site-bar {
+		background: var(--pars-navy-900);
+		border-bottom: 1px solid #35455d;
+	}
+	.pars-site-bar > div {
+		height: var(--pars-bar-height);
+		--sl-nav-height: var(--pars-bar-height);
+	}
+	.pars-menu-band {
+		background: var(--pars-band);
+		padding-block: .5rem;
+	}
+	.pars-menu {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		overflow: hidden;
+		border: 1px solid #52708a;
+		border-radius: .45rem;
+		background: #284661;
+	}
+	.pars-menu a {
+		display: grid;
+		place-items: center;
+		min-height: var(--pars-menu-row);
+		padding: .35rem .15rem;
+		color: #f5f8ff;
+		font-size: .95rem;
+		font-weight: 700;
+		line-height: 1.2;
+		text-align: center;
+		text-decoration: none;
+	}
+	.pars-menu a + a {
+		border-inline-start: 1px solid #52708a;
+	}
+	.pars-menu a:hover,
+	.pars-menu a:focus-visible {
+		background: #385b79;
+	}
+	.pars-menu a:focus-visible {
+		outline-offset: -3px;
+	}
+	.pars-menu a[aria-current] {
+		color: #ffe3a5;
+		background: #192e45;
+		box-shadow: inset 0 -2px #ffd375;
+	}
+	@media (max-width: 45rem) {
+		.pars-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.pars-menu a:nth-child(4) { border-inline-start: 0; }
+		.pars-menu a:nth-child(n+4) { border-top: 1px solid #52708a; }
+	}
+</style>

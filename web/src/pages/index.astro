@@ -6,15 +6,6 @@ const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
 const yol = (parça = '') => `${taban}/${parça}`;
 const github = 'https://github.com/mrcbrbn5361/Pars';
 
-const menü = [
-	['Hakkında', yol('aciklamalar/hakkinda/')],
-	['Kurulum', yol('nasil-yapilir/kurulum/')],
-	['Belgeler', yol('belgeler/')],
-	['Paketler', yol('paketler/')],
-	['Topluluk', yol('aciklamalar/topluluk/')],
-	['Katkı Sağla', yol('katki-sagla/')],
-];
-
 const kaynaklar = [
 	{
 		başlık: 'İlk programın',
@@ -63,10 +54,7 @@ const topluluk = [
 }}>
 	<div class="pars-ana">
 		<div class="giris">
-			<nav class="kapsayici gezinme" aria-label="Ana menü">
-				{menü.map(([ad, hedef]) => <a href={hedef}>{ad}</a>)}
-			</nav>
-			<section class="kapsayici tanitim" aria-labelledby="ana-baslik">
+			<section class="pars-shell tanitim" aria-labelledby="ana-baslik">
 				<div class="tanitim-metin">
 					<a class="surum" href={`${github}/releases/tag/v${parSürümü}`}>PARS {parSürümü} <span aria-hidden="true">↗︎</span></a>
 					<h1 id="ana-baslik">Türkçe yaz.<br /> <span>PARS ile çalıştır.</span></h1>
@@ -88,7 +76,7 @@ const topluluk = [
 			</section>
 		</div>
 
-		<section class="kapsayici kaynaklar" aria-label="PARS kaynakları">
+		<section class="pars-shell kaynaklar" aria-label="PARS kaynakları">
 			{kaynaklar.map((kaynak) => (
 				<article>
 					<h2>{kaynak.başlık}</h2>
@@ -100,7 +88,7 @@ const topluluk = [
 		</section>
 
 		<div class="guncel">
-			<div class="kapsayici guncel-grid">
+			<div class="pars-shell guncel-grid">
 				<section class="liste" aria-labelledby="surum-baslik">
 					<div class="liste-baslik">
 						<h2 id="surum-baslik">Son sürümler</h2>
@@ -123,28 +111,12 @@ const topluluk = [
 			</div>
 		</div>
 
-		<footer class="alt">
-			<div class="kapsayici">
-				<a class="alt-marka" href={yol()}>PARS</a>
-				<nav aria-label="Alt menü">
-					<a href={yol('komutlar/')}>Komutlar</a>
-					<a href={yol('ozellikler/')}>Özellikler</a>
-					<a href={github}>GitHub</a>
-					<a href={`${github}/blob/main/LICENSE`}>MIT Lisansı</a>
-				</nav>
-			</div>
-		</footer>
 	</div>
 </StarlightPage>
 
 <style>
 	.pars-ana { --sari: #ffd375; --acik-mavi: #b9cee4; line-height: 1.55; }
-	.kapsayici { width: min(100% - 4rem, 72rem); margin-inline: auto; }
-	.giris { background: linear-gradient(126deg, #18283f 0%, #1c3652 65%, #254760 100%); color: #f5f8ff; padding-top: 1rem; }
-	.gezinme { display: grid; grid-template-columns: repeat(6, 1fr); background: #284661; border: 1px solid #52708a; border-radius: .45rem; }
-	.gezinme a { display: grid; place-items: center; margin: 0; min-height: 3.15rem; padding: .55rem; text-align: center; color: inherit; font-weight: 700; text-decoration: none; }
-	.gezinme a + a { border-inline-start: 1px solid #52708a; }
-	.gezinme a:hover, .gezinme a:focus-visible { background: #385b79; }
+	.giris { background: var(--pars-band); color: #f5f8ff; }
 	.tanitim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3rem, 6vw, 5rem); }
 	.surum { display: inline-flex; gap: .55rem; align-items: center; color: #ffe3a5; font-weight: 700; font-size: .92rem; text-decoration: none; border-bottom: 1px solid #b29b68; }
 	.tanitim h1 { color: #fafcff; font-size: clamp(2.85rem, 5.55vw, 5rem); font-weight: 700; line-height: .99; letter-spacing: -.045em; margin: 1rem 0; }
@@ -181,21 +153,12 @@ const topluluk = [
 	.liste li { display: flex; flex-wrap: wrap; gap: .18rem .8rem; margin: 0; padding: .68rem 0; border-bottom: 1px solid var(--line); }
 	.liste li a { flex: 0 0 8.8rem; }
 	.liste li span { flex: 1 1 9rem; color: var(--ink-muted); margin: 0; }
-	.alt { margin: 0; background: #142338; color: #e6eff9; padding-block: 1.25rem; }
-	.alt > div, .alt nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.35rem; }
-	.alt > div { justify-content: space-between; }
-	.alt a { color: inherit; margin: 0; }
-	.alt-marka { font-size: 1.25rem; font-weight: 700; text-decoration: none; letter-spacing: .12em; }
 	.pars-ana a:focus-visible { outline: 2px solid #d28324; outline-offset: 3px; }
 	@media (max-width: 60rem) {
 		.kaynaklar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 	@media (max-width: 45rem) {
-		.kapsayici { width: calc(100% - 2rem); }
 		.tanitim, .guncel-grid { grid-template-columns: minmax(0, 1fr); }
-		.gezinme { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-		.gezinme a:nth-child(4) { border-inline-start: 0; }
-		.gezinme a:nth-child(n+4) { border-top: 1px solid #52708a; }
 		.tanitim { gap: 1.7rem; }
 	}
 	@media (max-width: 28rem) {
