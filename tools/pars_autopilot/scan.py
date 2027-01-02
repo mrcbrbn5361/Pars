@@ -9,10 +9,18 @@ import keyword
 import sys
 from pathlib import Path
 
-from pars.cekirdek.esleme import KELIME_ESLEME, METOT_ESLEME, PARS_BUILTINS, PARS_ISTISNALAR
-from pars.cekirdek.tokenizer import tokenize
-
 KOK = Path(__file__).resolve().parents[2]
+# Otopilot taraması paket kurulmadan önce doğrudan çağrılabilir.
+# Çalışma dizininden değil, betiğin bulunduğu yerden depo kökünü seç.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(KOK))
+
+from pars.cekirdek import esleme  # noqa: E402
+from pars.cekirdek.esleme import (  # noqa: E402
+    KELIME_ESLEME, METOT_ESLEME, PARS_BUILTINS, PARS_ISTISNALAR,
+)
+from pars.cekirdek.tokenizer import tokenize  # noqa: E402
+
 DOKUMAN = KOK / "dokuman" / "PYTHON_SOZDIZIMI_KAPSAMI.md"
 
 
@@ -109,7 +117,6 @@ def rapor_olustur() -> dict:
         pars_surum = "bilinmiyor"
 
     yerlesikler = sorted(dir(builtins))
-    pars_builtin_degerleri = tuple(PARS_BUILTINS.values())
     # PARS'ın davranış eşdeğeri sarmalayıcıları, Python built-in'leriyle
     # açıkça eşleştir; yalnızca nesne kimliği karşılaştırması yeterli değildir.
     builtin_sarmalayicilari = {
@@ -118,15 +125,18 @@ def rapor_olustur() -> dict:
         "open": "_utf8_acik",
         "range": "_aralik",
     }
-    pars_esleme_degerleri = set(pars_builtin_degerleri)
-    pars_esleme_degerleri.update(
-        vars(__import__("pars.cekirdek.esleme", fromlist=["_yaz"]))[ad]
-        for ad in builtin_sarmalayicilari.values()
-    )
+    # builtins.__spec__ gibi nesneler hashlenebilir değildir; nesne
+    # kimliğini karşılaştırarak hem hatayı hem eşitlik kaynaklı yanlış
+    # eşleşmeleri önle. Sarmalayıcı gerçekten sunuluyorsa adı kapsanır.
+    pars_esleme_kimlikleri = {id(nesne) for nesne in PARS_BUILTINS.values()}
+    karsilanan_sarmalayicilar = {
+        ad for ad, sarmalayici in builtin_sarmalayicilari.items()
+        if id(getattr(esleme, sarmalayici, None)) in pars_esleme_kimlikleri
+    }
     builtin_karsilananlar = sorted(
         ad for ad, nesne in vars(builtins).items()
-        if nesne in pars_esleme_degerleri
-        or ad in builtin_sarmalayicilari
+        if id(nesne) in pars_esleme_kimlikleri
+        or ad in karsilanan_sarmalayicilar
     )
     builtin_karsilanmayanlar = sorted(
         ad for ad in yerlesikler if ad not in builtin_karsilananlar
@@ -209,11 +219,13 @@ def main() -> int:
         for satir in bekleyen
     )
     turkce = veri["turkce_dil_yuzeyi"]
+    taninan_harfler = (turkce["turk_alfabesi_toplam_bicim_sayisi"]
+                       - len(turkce["desteklenmeyen_harfler"]))
     md.extend([
         "",
         "## Türkçe dil yüzeyi",
         "",
-        f"- Türk alfabesi: {turkce['turk_alfabesi_toplam_bicim_sayisi']}/58 harf biçimi tokenizer tarafından tanınıyor.",
+        f"- Türk alfabesi: {taninan_harfler}/58 harf biçimi tokenizer tarafından tanınıyor.",
         f"- Anahtar sözcük eşlemesi: {turkce['anahtar_sozcuk_esleme_sayisi']}",
         f"- Yerleşik ad: {turkce['yerlesik_ad_sayisi']}",
         f"- Metot eşlemesi: {turkce['metot_esleme_sayisi']}",

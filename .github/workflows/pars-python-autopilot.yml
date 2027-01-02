@@ -100,6 +100,8 @@ jobs:
     steps:
       - name: Depoyu al
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Aday yamayı indir
         uses: actions/download-artifact@v4
@@ -109,6 +111,7 @@ jobs:
 
       - name: Yama uygulanabilirliğini denetle
         run: |
+          python tools/pars_autopilot/propose.py --validate-patch candidate/candidate.patch
           git apply --check candidate/candidate.patch
           git apply candidate/candidate.patch
 
@@ -171,9 +174,12 @@ jobs:
         env:
           OZET: ${{ needs.propose.outputs.summary }}
         run: |
+          # Yayınlama işinde model tarafından değiştirilen PARS kodunu
+          # içe aktarma veya yürütme. Sürümü güvenilir araçtan doğrudan al.
+          python tools/pars_autopilot/propose.py --validate-patch candidate/candidate.patch
+          git apply --check candidate/candidate.patch
           git apply candidate/candidate.patch
-          python tools/pars_autopilot/versioning.py --bump --summary "$OZET"
-          VERSION="$(python -c 'import pars; print(pars.__version__)')"
+          VERSION="$(python -I tools/pars_autopilot/versioning.py --bump --summary "$OZET")"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "branch=automation/pars-v$VERSION" >> "$GITHUB_OUTPUT"
 

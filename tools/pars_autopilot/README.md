@@ -11,8 +11,10 @@ otomasyon tarama raporunu üretir ve kod PR'ı açmadan durur.
    sözcüklerini, AST düğümlerini ve standart kütüphane modüllerini tarar.
 2. PYTHON_SOZDIZIMI_KAPSAMI.md içindeki açık/test bekleyen özellikleri raporlar.
 3. GitHub Models üzerinden tek bir küçük uyarlama ve test yaması ister.
-4. Yama dosya izin listesiyle doğrulanır; sürüm, workflow ve yayın dosyalarına
-   modelin dokunmasına izin verilmez.
+4. Yama, Git'in ayrıştırdığı gerçek dosya yollarıyla doğrulanır; yalnızca
+   izinli dizinlerdeki düzenli Python, PARS ve Markdown dosyaları kabul edilir.
+   Sürüm, workflow, yapılandırma ve yayın dosyalarına modelin dokunmasına
+   izin verilmez.
 5. Yama Python 3.10 ve 3.15 üzerinde lint, tip kontrolü, pytest ve parsc testinden
    geçirilir.
 6. Testler geçerse 9-devri kuralına göre sonraki sürüm hazırlanır ve taslak PR açılır.
@@ -47,8 +49,11 @@ pytest testler/test_surum.py
 
 - Model yalnızca dar bir dosya listesi için diff üretebilir.
 - AI çıktısı test edilmeden PR'a alınmaz.
-- Model çağrısı ve kod testi ayrı job'larda çalışır; test job'unda yazma token'ı yoktur.
-- Yayınlama job'ı kodu çalıştırmaz, yalnızca test edilmiş yamayı ve sürüm metadatasını
-  ayrı bir dalda commit eder.
+- Model çağrısı ve kod testi ayrı job'larda çalışır; test job'unda yazma token'ı
+  yoktur ve checkout erişim bilgilerini kalıcı saklamaz.
+- Doğrulama ve yayınlama işlerinde yama dosya izinleri tekrar denetlenir.
+- Yayınlama job'ı modelin ürettiği PARS kodunu içe aktarmaz veya çalıştırmaz;
+  sürümü güvenilir versioning aracından alır ve test edilmiş yamayı ayrı bir
+  dalda commit eder.
 - Otomasyon main dalına doğrudan yazmaz, otomatik merge veya PyPI yayını yapmaz.
 - PyPI yayını mevcut tag tabanlı yayın workflow'unda kalır.

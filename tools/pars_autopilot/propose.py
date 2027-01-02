@@ -65,22 +65,63 @@ def yanit_icerigi(veri: dict) -> str:
 def yama_yollarini_dogrula(yama: str) -> None:
     yollar = []
     for satir in yama.splitlines():
+        # Yalnız düzenli metin dosyası ekleme/değiştirme: yeniden adlandırma,
+        # sembolik bağ, çalıştırılabilir dosya ve ikili yama kabul edilmez.
+        if satir.startswith((
+            "old mode ", "new mode ", "deleted file mode ", "rename from ", "rename to ",
+            "copy from ", "copy to ", "GIT binary patch", "Binary files ",
+        )):
+            raise ValueError("Yama yalnızca düzenli metin dosyalarını değiştirebilir.")
+        if satir.startswith("new file mode ") and satir != "new file mode 100644":
+            raise ValueError("İzin verilmeyen yeni dosya kipi.")
         if satir.startswith("diff --git "):
-            eslesme = re.match(r"diff --git a/(.+) b/(.+)$", satir)
-            if not eslesme:
+            eslesme = re.fullmatch(r"diff --git a/(.+) b/(.+)", satir)
+            if not eslesme or eslesme.group(1) != eslesme.group(2):
                 raise ValueError("Yama dosya yolu çözümlenemedi.")
-            yollar.extend(eslesme.groups())
-    if not yollar:
-        raise ValueError("Model geçerli unified diff üretmedi.")
-    for yol in yollar:
-        if yol.startswith("/") or ".." in Path(yol).parts:
+            yollar.append(eslesme.group(1))
+    if not yollar or len(yollar) != len(set(yollar)):
+        raise ValueError("Model geçerli ve benzersiz dosya yolları üretmedi.")
+
+    # diff --git başlığı tek başına yeterli değildir. Git'in gerçekten
+    # uygulayacağı yolları yazma yapmayan numstat ayrıştırıcısından al.
+    sonuc = subprocess.run(
+        ["git", "apply", "--numstat", "-z", "-"],
+        cwd=KOK, input=yama.encode("utf-8"), capture_output=True, check=False,
+    )
+    if sonuc.returncode != 0:
+        raise ValueError("Git yamayı ayrıştıramadı.")
+    gercek_yollar = []
+    try:
+        for kayit in sonuc.stdout.split(b"\0"):
+            if not kayit:
+                continue
+            eklenen, silinen, yol = kayit.split(b"\t", maxsplit=2)
+            if not eklenen.isdigit() or not silinen.isdigit() or not yol:
+                raise ValueError("İkili veya yeniden adlandırılan dosya reddedildi.")
+            gercek_yollar.append(yol.decode("utf-8"))
+    except (UnicodeError, ValueError) as hata:
+        raise ValueError("Git yama yolları çözümlenemedi.") from hata
+    if sorted(gercek_yollar) != sorted(yollar):
+        raise ValueError("Git yama yolları, bildirilmiş başlıklarla uyuşmuyor.")
+
+    for yol in gercek_yollar:
+        parcalar = yol.split("/")
+        if ("\\" in yol or any(ord(harf) < 32 for harf in yol)
+                or any(not parca or parca.startswith(".") for parca in parcalar)):
             raise ValueError(f"Güvensiz dosya yolu reddedildi: {yol}")
         if yol in KORUNAN or not yol.startswith(IZINLI_ON_EKLER):
             raise ValueError(f"İzin verilmeyen dosya değişikliği reddedildi: {yol}")
-    if not any(yol.startswith("pars/") for yol in yollar):
+        if Path(yol).suffix not in {".py", ".pars", ".md"}:
+            raise ValueError(f"İzin verilmeyen dosya türü: {yol}")
+        hedef = KOK / yol
+        if hedef.is_symlink() or any(
+            ust.is_symlink() for ust in hedef.parents if KOK in ust.parents
+        ):
+            raise ValueError(f"Sembolik bağ üzerinden dosya değişikliği reddedildi: {yol}")
+    if not any(yol.startswith("pars/") and yol.endswith(".py") for yol in gercek_yollar):
         raise ValueError("Yama gerçek PARS kaynak kodunu değiştirmiyor.")
-    if not any(yol.startswith("testler/") for yol in yollar):
-        raise ValueError("Yama en az bir regresyon testi içermelidir.")
+    if not any(yol.startswith("testler/") and yol.endswith(".py") for yol in gercek_yollar):
+        raise ValueError("Yama en az bir Python regresyon testi içermelidir.")
 
 
 def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
@@ -181,11 +222,21 @@ def modelden_yama_al(rapor: dict, model: str) -> tuple[str, dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--report", required=True)
+    parser.add_argument("--report")
+    parser.add_argument("--validate-patch", type=Path,
+                        help="Bir yerel yamayı model çağrısı yapmadan doğrula.")
     parser.add_argument("--output", default="candidate.patch")
     parser.add_argument("--metadata", default="candidate.json")
     parser.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
     args = parser.parse_args()
+    if args.validate_patch:
+        try:
+            yama_yollarini_dogrula(args.validate_patch.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as hata:
+            parser.error(str(hata))
+        return 0
+    if not args.report:
+        parser.error("--report veya --validate-patch gereklidir.")
 
     rapor = json.loads(Path(args.report).read_text(encoding="utf-8"))
     model = os.environ.get("PARS_AI_MODEL", "openai/gpt-4.1-mini")
