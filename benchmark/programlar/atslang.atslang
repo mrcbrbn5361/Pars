@@ -1,0 +1,7 @@
+var toplam = 0
+var sayac = 0
+iken sayac < 10000 {
+    toplam = toplam + sayac * sayac
+    sayac = sayac + 1
+}
+yaz(toplam)

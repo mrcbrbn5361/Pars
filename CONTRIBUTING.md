@@ -15,6 +15,9 @@ pip install -e ".[dev]"
 
 ## Kontroller
 
+Sürüm hazırlarken [Test ve Sürüm Planı](dokuman/TEST_VE_SURUM_PLANI.md) dosyasına
+numaralı sürüm kaydını ekleyin ve ortak benchmark çıktısını commit'e alın.
+
 ```bash
 python -m pytest -q
 python -m flake8 pars/ --max-line-length=100 --extend-ignore=E501,W503,E241

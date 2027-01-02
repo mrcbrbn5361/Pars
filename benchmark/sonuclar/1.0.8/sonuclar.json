@@ -1,0 +1,202 @@
+{
+  "sürüm": "1.0.8",
+  "iş_yükü": "kareler-toplami-10000",
+  "beklenen": "333283335000",
+  "imaj": "python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
+  "mimari": "x86_64",
+  "sistem": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "zaman_utc": "2027-01-02T13:22:40+00:00",
+  "tekrar": 7,
+  "girdi_sha256": "46c9712c95d89732c8f353abc4bd5c0a00cd9f1aaf4c030030433da6d1e547be",
+  "hedefler": [
+    {
+      "ad": "CPython",
+      "durum": "geçti",
+      "örnekler_ms": [
+        17.381,
+        14.962,
+        17.696,
+        14.342,
+        16.498,
+        15.417,
+        14.524
+      ],
+      "medyan_ms": 15.417
+    },
+    {
+      "ad": "PARS",
+      "durum": "geçti",
+      "örnekler_ms": [
+        715.822,
+        763.195,
+        622.814,
+        641.905,
+        625.076,
+        647.69,
+        633.388
+      ],
+      "medyan_ms": 641.905
+    },
+    {
+      "ad": "ATSLang",
+      "depo": "DEVEymen/ATSLang",
+      "commit": "5428772641fa5f541c3139b6dbf3a180d76f8c00",
+      "durum": "geçti",
+      "örnekler_ms": [
+        367.752,
+        362.568,
+        360.804,
+        381.881,
+        437.83,
+        333.416,
+        364.542
+      ],
+      "medyan_ms": 364.542
+    },
+    {
+      "ad": "Kahin",
+      "depo": "kahinl/kahin-lang",
+      "commit": "8dfdf72bc57ae51ab2b7426055a059be4b142ce5",
+      "durum": "geçti",
+      "örnekler_ms": [
+        160.116,
+        140.397,
+        130.308,
+        140.419,
+        155.174,
+        163.253,
+        153.815
+      ],
+      "medyan_ms": 153.815
+    },
+    {
+      "ad": "Petek",
+      "depo": "muratboy/petek",
+      "commit": "20d5aeb819875b96bc9dabe3155a1bb4a2ab4adc",
+      "durum": "geçti",
+      "örnekler_ms": [
+        734.698,
+        627.037,
+        614.636,
+        738.742,
+        579.367,
+        690.537,
+        613.223
+      ],
+      "medyan_ms": 627.037
+    },
+    {
+      "ad": "Morpik",
+      "depo": "ddogukanagca/morpik-dili",
+      "commit": "9a4b17af771208665a3983b23a77db9344dc37e0",
+      "durum": "geçti",
+      "örnekler_ms": [
+        256.974,
+        254.272,
+        213.833,
+        248.999,
+        208.31,
+        236.52,
+        224.057
+      ],
+      "medyan_ms": 236.52
+    },
+    {
+      "ad": "Nüve",
+      "depo": "YunusTAS13/nuve",
+      "commit": "b1ff5d1ad06fb5b26cddb5082215fad40edea6f4",
+      "durum": "geçti",
+      "örnekler_ms": [
+        323.143,
+        313.499,
+        255.229,
+        291.832,
+        289.649,
+        300.997,
+        283.077
+      ],
+      "medyan_ms": 291.832
+    },
+    {
+      "ad": "Kavun",
+      "depo": "DemieroX/kavun",
+      "commit": "963cafa8fa2f131e4b40549c371fb69f8f6e5c16",
+      "durum": "geçti",
+      "örnekler_ms": [
+        1042.132,
+        1104.425,
+        998.565,
+        975.419,
+        994.059,
+        1061.252,
+        1084.828
+      ],
+      "medyan_ms": 1042.132
+    },
+    {
+      "ad": "CenkScript3",
+      "depo": "CENKBABA/CenkScript3",
+      "commit": "d6c8c01487ca95e6ae9a8965cb81d87cca53c28e",
+      "durum": "geçti",
+      "örnekler_ms": [
+        418.431,
+        431.557,
+        361.598,
+        372.205,
+        398.943,
+        421.887,
+        447.714
+      ],
+      "medyan_ms": 418.431
+    },
+    {
+      "ad": "Yakamoz",
+      "depo": "waasiq/yakamoz",
+      "commit": "47df20efb7d2ec9380a30730822335e3a7a66c1f",
+      "durum": "geçti",
+      "örnekler_ms": [
+        390.591,
+        285.904,
+        293.679,
+        320.73,
+        376.286,
+        305.633,
+        311.268
+      ],
+      "medyan_ms": 311.268
+    },
+    {
+      "ad": "Türkçe Python",
+      "depo": "mchtyldzx/TurkcePython",
+      "commit": "b02211659f98d43174365fa66a11e3a76c38da4f",
+      "durum": "geçti",
+      "örnekler_ms": [
+        117.114,
+        102.036,
+        108.583,
+        122.658,
+        100.853,
+        101.617,
+        112.764
+      ],
+      "medyan_ms": 108.583
+    },
+    {
+      "ad": "Ekin",
+      "depo": "kivi-man/ekin",
+      "commit": "bc655146e06e8fe20d3319204455b3a1ff5ac799",
+      "durum": "geçti",
+      "örnekler_ms": [
+        271.916,
+        224.042,
+        265.989,
+        245.251,
+        241.436,
+        304.117,
+        245.92
+      ],
+      "medyan_ms": 245.92
+    }
+  ],
+  "grafik_sha256": "29b7d529da0bc7b9454c98633cf20f6132d7d9498e1274279ee784060b2b87fc"
+}

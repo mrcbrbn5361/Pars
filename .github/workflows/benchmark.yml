@@ -1,0 +1,42 @@
+name: PARS Ortak Benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'benchmark/sonuclar/**'
+      - '.github/workflows/benchmark.yml'
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.12'
+
+    - name: Sürüm planını ve depodaki benchmark kaydını doğrula
+      run: python -m tools.pars_benchmark --dogrula
+
+    - name: Grafik bağımlılığını kur
+      run: python -m pip install -r benchmark/requirements.txt
+
+    - name: Ortak benchmark'ı çalıştır
+      run: python -m tools.pars_benchmark --cikti "${{ runner.temp }}/pars-benchmark"
+
+    - name: CI benchmark sonucunu arşivle
+      if: success() || failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: pars-benchmark-ci
+        path: ${{ runner.temp }}/pars-benchmark/
+        if-no-files-found: ignore

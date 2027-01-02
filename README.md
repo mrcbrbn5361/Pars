@@ -216,6 +216,9 @@ Ek olarak `ornekler/cocuklar/` altında 10 adet `.kolay` örneği vardır.
 
 ## Geliştirme
 
+Sürüm doğrulama adımları, test kapsamı, sonraki sürüm öncelikleri ve ortak
+Türkçe dil benchmark'ı [Test ve Sürüm Planı](dokuman/TEST_VE_SURUM_PLANI.md) içinde tutulur.
+
 ```bash
 git clone https://github.com/mrcbrbn5361/Pars.git
 cd pars

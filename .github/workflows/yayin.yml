@@ -11,7 +11,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  benchmark:
+    uses: ./.github/workflows/benchmark.yml
+    permissions:
+      contents: read
+
   publish:
+    needs: benchmark
     runs-on: ubuntu-latest
     environment: pypi
     timeout-minutes: 15
@@ -47,6 +53,7 @@ jobs:
         print(f'Paket: {ad} {surum} | Etiket: {etiket or "(yok)"} | Yayın: {uygun}')
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
             f.write(f'uygun={str(uygun).lower()}\n')
+            f.write(f'surum={surum}\n')
         if not uygun:
             print('::warning::Etiket/sürüm ya da paket adı uyuşmuyor; yayın adımları atlanacak.')
         PY
@@ -82,7 +89,10 @@ jobs:
       uses: softprops/action-gh-release@v3
       with:
         body_path: surum-notlari.md
-        files: dist/*
+        files: |
+          dist/*
+          benchmark/sonuclar/${{ steps.kontrol.outputs.surum }}/benchmark.png
+          benchmark/sonuclar/${{ steps.kontrol.outputs.surum }}/sonuclar.json
         fail_on_unmatched_files: true
 
     - name: PyPI'ye yükle (API token)

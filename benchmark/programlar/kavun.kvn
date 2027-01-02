@@ -1,0 +1,7 @@
+toplam eşittir 0
+sayac eşittir 0
+sayac küçüktür 10000 iken:
+    toplam eşittir toplam + sayac * sayac
+    sayac eşittir sayac + 1
+bitir
+toplam yaz

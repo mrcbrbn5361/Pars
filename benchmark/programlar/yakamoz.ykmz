@@ -1,0 +1,7 @@
+oyleki toplam = 0
+oyleki sayac = 0
+while sayac < 10000 ise
+    oyleki toplam = toplam + sayac * sayac
+    oyleki sayac = sayac + 1
+son
+yazdir(toplam)

@@ -61,7 +61,9 @@ prosedürdür ve tamamlanma ve CI koşulları karşılandığında geçerlidir.
    `vscode-uzantisi/package.json` eşitlenir ve `CHANGELOG.md` sürüm girişi tamamlanır.
 3. `python -m tools.pars_autopilot surum --yaz` ile `VERSION.json` güncellenir
    ve `python -m tools.pars_autopilot kontrol` temiz çıkar.
-4. `v<surum>` etiketi oluşturulup uzak depoya itilir.
+4. [Test ve Sürüm Planı](TEST_VE_SURUM_PLANI.md) ilgili sürüm için güncellenir.
+   Ortak benchmark'ın doğrulanmış PNG ve JSON çıktıları sürüm commit'ine eklenir.
+   Ardından `v<surum>` etiketi oluşturulup uzak depoya itilir.
 5. [`.github/workflows/yayin.yml`](../.github/workflows/yayin.yml) etiket
    tetiklemesiyle `pyproject.toml` paket adını (`pars-turkce-dil`) ve
    `__version__` ↔ etiket eşleşmesini doğrular; `python -m build` ve

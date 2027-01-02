@@ -1,0 +1,140 @@
+{
+  "is_yuku": "kareler-toplami-10000",
+  "beklenen": "333283335000",
+  "imaj": "python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
+  "hedefler": [
+    {
+      "ad": "CPython",
+      "dosya": "cpython.py",
+      "komut": [
+        "python"
+      ],
+      "pythonpath": "/project"
+    },
+    {
+      "ad": "PARS",
+      "dosya": "pars.pars",
+      "komut": [
+        "python",
+        "-m",
+        "pars"
+      ],
+      "pythonpath": "/project"
+    },
+    {
+      "ad": "ATSLang",
+      "dosya": "atslang.atslang",
+      "komut": [
+        "python",
+        "-m",
+        "atslang"
+      ],
+      "pythonpath": "/project/src",
+      "depo": "DEVEymen/ATSLang",
+      "commit": "5428772641fa5f541c3139b6dbf3a180d76f8c00"
+    },
+    {
+      "ad": "Kahin",
+      "dosya": "kahin.kahin",
+      "komut": [
+        "python",
+        "/project/kahin_cli.py"
+      ],
+      "pythonpath": "/project",
+      "depo": "kahinl/kahin-lang",
+      "commit": "8dfdf72bc57ae51ab2b7426055a059be4b142ce5"
+    },
+    {
+      "ad": "Petek",
+      "dosya": "petek.bal",
+      "komut": [
+        "python",
+        "/project/ana.py"
+      ],
+      "pythonpath": "/project",
+      "depo": "muratboy/petek",
+      "commit": "20d5aeb819875b96bc9dabe3155a1bb4a2ab4adc"
+    },
+    {
+      "ad": "Morpik",
+      "dosya": "morpik.mp",
+      "komut": [
+        "python",
+        "/project/morpik.py"
+      ],
+      "pythonpath": "/project",
+      "depo": "ddogukanagca/morpik-dili",
+      "commit": "9a4b17af771208665a3983b23a77db9344dc37e0"
+    },
+    {
+      "ad": "Nüve",
+      "dosya": "nuve.nv",
+      "komut": [
+        "python",
+        "/project/nuve.py"
+      ],
+      "pythonpath": "/project",
+      "depo": "YunusTAS13/nuve",
+      "commit": "b1ff5d1ad06fb5b26cddb5082215fad40edea6f4"
+    },
+    {
+      "ad": "Kavun",
+      "dosya": "kavun.kvn",
+      "komut": [
+        "python",
+        "/project/interpreter/interpreter.py"
+      ],
+      "pythonpath": "/project:/suite/deps/colorama-0.4.6-py2.py3-none-any.whl",
+      "depo": "DemieroX/kavun",
+      "commit": "963cafa8fa2f131e4b40549c371fb69f8f6e5c16"
+    },
+    {
+      "ad": "CenkScript3",
+      "dosya": "cenkscript.cenk",
+      "komut": [
+        "python",
+        "/project/dosya.py",
+        "{dosya}",
+        "türkçe"
+      ],
+      "pythonpath": "/project",
+      "depo": "CENKBABA/CenkScript3",
+      "commit": "d6c8c01487ca95e6ae9a8965cb81d87cca53c28e"
+    },
+    {
+      "ad": "Yakamoz",
+      "dosya": "yakamoz.ykmz",
+      "komut": [
+        "python",
+        "/suite/programlar/yakamoz_cli.py"
+      ],
+      "pythonpath": "/project/web/backend",
+      "depo": "waasiq/yakamoz",
+      "commit": "47df20efb7d2ec9380a30730822335e3a7a66c1f"
+    },
+    {
+      "ad": "Türkçe Python",
+      "dosya": "turkce-python.trpy",
+      "cikti_bicimi": "türkçe-python",
+      "komut": [
+        "python",
+        "/project/turkcepython.py"
+      ],
+      "pythonpath": "/project:/suite/deps/colorama-0.4.6-py2.py3-none-any.whl",
+      "depo": "mchtyldzx/TurkcePython",
+      "commit": "b02211659f98d43174365fa66a11e3a76c38da4f"
+    },
+    {
+      "ad": "Ekin",
+      "dosya": "ekin.ekin",
+      "komut": [
+        "python",
+        "/project/ekin.py",
+        "çalıştır"
+      ],
+      "pythonpath": "/project",
+      "depo": "kivi-man/ekin",
+      "commit": "bc655146e06e8fe20d3319204455b3a1ff5ac799"
+    }
+  ]
+}
